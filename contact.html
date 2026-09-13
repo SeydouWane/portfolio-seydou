@@ -67,8 +67,16 @@
     .nav-cta { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--bg); background: var(--accent); padding: 0.55rem 1.4rem; border-radius: 100px; text-decoration: none; transition: opacity 0.2s; }
     .nav-cta:hover { opacity: 0.85; }
 
+    /* ─── ROLE SWITCH ───────────────────────────── */
+    .role-switch { position: relative; margin-top: 64px; background: rgba(8,12,16,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 0.85rem 2.5rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .role-switch-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; }
+    .role-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .role-pill { font-family: var(--font-body); font-size: 0.76rem; font-weight: 600; color: var(--muted); background: transparent; border: 1px solid var(--border); padding: 0.4rem 0.9rem; border-radius: 100px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .role-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .role-pill.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
     /* ─── PAGE HEADER ───────────────────────────── */
-    .page-header { padding: 8rem 2.5rem 4rem; background: var(--surface); border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+    .page-header { padding: 3rem 2.5rem 4rem; background: var(--surface); border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
     .page-header::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
     .page-header::before { content: ''; position: absolute; top: 0; right: -5%; width: 600px; height: 400px; background: radial-gradient(ellipse, rgba(0,229,160,0.06) 0%, transparent 70%); pointer-events: none; }
     .page-header-inner { max-width: 1200px; margin: 0 auto; }
@@ -259,7 +267,7 @@
 
     /* ─── RESPONSIVE ────────────────────────────── */
     @media (max-width: 1024px) { .contact-layout { grid-template-columns: 1fr; gap: 3rem; } .sidebar { position: static; } }
-    @media (max-width: 768px) { nav { padding: 1rem 1.5rem; } .nav-links { display: none; } .contact-layout { padding: 2.5rem 1.5rem; } .page-header { padding: 7rem 1.5rem 3rem; } .form-card { padding: 2rem 1.5rem; } .form-row { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { nav { padding: 1rem 1.5rem; } .nav-links { display: none; } .contact-layout { padding: 2.5rem 1.5rem; } .page-header { padding: 2.5rem 1.5rem 3rem; } .form-card { padding: 2rem 1.5rem; } .form-row { grid-template-columns: 1fr; } .role-switch { margin-top: 56px; padding: 0.75rem 1.5rem; } .role-switch-label { width: 100%; } }
   </style>
 </head>
 <body>
@@ -275,6 +283,19 @@
     </ul>
     <a href="https://wa.me/221774532238" target="_blank" rel="noopener" class="nav-cta">WhatsApp direct</a>
   </nav>
+
+  <!-- ── ROLE SWITCH ─────────────────────────── -->
+  <div class="role-switch" id="roleSwitch">
+    <span class="role-switch-label">Je consulte ce profil en tant que :</span>
+    <div class="role-pills">
+      <button class="role-pill active" data-role="all">Vue complète</button>
+      <button class="role-pill" data-role="fullstack">Dev Full Stack Python</button>
+      <button class="role-pill" data-role="data-analyst">Data Analyst</button>
+      <button class="role-pill" data-role="bi">Business Analyst BI</button>
+      <button class="role-pill" data-role="data-scientist">Data Scientist</button>
+      <button class="role-pill" data-role="data-engineer">Data Engineer</button>
+    </div>
+  </div>
 
   <!-- ── PAGE HEADER ─────────────────────────── -->
   <div class="page-header">
@@ -436,7 +457,7 @@
           <span class="channel-icon">🏆</span>
           <div class="channel-info">
             <div class="channel-name">Zindi Africa</div>
-            <div class="channel-handle">PapaSeydouWANE · 2ème au Sénégal</div>
+            <div class="channel-handle">PapaSeydouWANE · 3ème au Sénégal</div>
           </div>
           <span class="channel-arrow">↗</span>
         </a>
@@ -452,15 +473,15 @@
       </div>
 
       <span class="sb-label reveal">Ce que je peux faire pour vous</span>
-      <div class="services-list reveal">
-        <div class="service-item">Analyse de données & Tableaux de bord Power BI</div>
-        <div class="service-item">Développement de solutions IA / ML</div>
-        <div class="service-item">API Python & Applications Web (Flask, FastAPI)</div>
-        <div class="service-item">Chatbot NLP / LLM / RAG</div>
-        <div class="service-item">Collecte & Pipeline de données</div>
-        <div class="service-item">Formation Excel, Power BI, Python</div>
-        <div class="service-item">Géodonnées Africaines — API AfricaGeo</div>
-        <div class="service-item">Plateforme d'incubation & Module IA FODE</div>
+      <div class="services-list reveal" id="servicesList">
+        <div class="service-item" data-roles="data-analyst bi">Analyse de données & Tableaux de bord Power BI</div>
+        <div class="service-item" data-roles="data-scientist">Développement de solutions IA / ML</div>
+        <div class="service-item" data-roles="fullstack">API Python & Applications Web (Flask, FastAPI)</div>
+        <div class="service-item" data-roles="data-scientist">Chatbot NLP / LLM / RAG</div>
+        <div class="service-item" data-roles="data-engineer data-analyst">Collecte & Pipeline de données</div>
+        <div class="service-item" data-roles="bi data-analyst">Formation Excel, Power BI, Python</div>
+        <div class="service-item" data-roles="fullstack data-engineer">Géodonnées Africaines — API AfricaGeo</div>
+        <div class="service-item" data-roles="fullstack data-engineer data-scientist">Plateforme d'incubation & Module IA FODE</div>
       </div>
 
     </aside>
@@ -477,6 +498,7 @@
     </div>
   </footer>
 
+  <script src="js/roles.js"></script>
   <script>
     /* ═══════════════════════════════════════════════════════
        EMAILJS CONFIGURATION
@@ -521,6 +543,15 @@
       });
     }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+    /* ── Role switch — met en avant les services pertinents ── */
+    function refreshRoleUI(role) {
+      PSWRoles.reorder('#servicesList', '.service-item', role);
+    }
+    const currentRole = PSWRoles.get();
+    PSWRoles.applyPills(currentRole);
+    refreshRoleUI(currentRole);
+    PSWRoles.initPillBar('#roleSwitch', refreshRoleUI);
 
     /* ── Character counter ───────────────────── */
     const msgArea = document.getElementById('inp-message');

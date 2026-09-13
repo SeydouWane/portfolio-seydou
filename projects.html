@@ -86,9 +86,18 @@
     }
     .nav-cta:hover { opacity: 0.85; }
 
+    /* ─── ROLE SWITCH ───────────────────────────── */
+    .role-switch { position: relative; margin-top: 64px; background: rgba(8,12,16,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 0.85rem 2.5rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .role-switch-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; }
+    .role-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .role-pill { font-family: var(--font-body); font-size: 0.76rem; font-weight: 600; color: var(--muted); background: transparent; border: 1px solid var(--border); padding: 0.4rem 0.9rem; border-radius: 100px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .role-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .role-pill.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .role-featured { box-shadow: 0 0 0 2px rgba(0,229,160,0.35); }
+
     /* ─── PAGE HEADER ───────────────────────────── */
     .page-header {
-      padding: 8rem 2.5rem 4rem;
+      padding: 3rem 2.5rem 4rem;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       position: relative; overflow: hidden;
@@ -149,7 +158,11 @@
     .projects-container {
       max-width: 1200px; margin: 0 auto;
       padding: 3rem 2.5rem 6rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
     }
+    .projects-container > .span-2 { grid-column: 1 / -1; }
 
     /* ── FEATURED (full width) ── */
     .project-featured {
@@ -157,7 +170,6 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       overflow: hidden;
-      margin-bottom: 2rem;
       display: grid;
       grid-template-columns: 1fr 1fr;
       min-height: 360px;
@@ -350,14 +362,6 @@
     }
     .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* ── PROJECTS GRID (2 col) ── */
-    .proj-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-
     .proj-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -441,7 +445,6 @@
       overflow: hidden;
       display: grid;
       grid-template-columns: 200px 1fr;
-      margin-bottom: 1.5rem;
       transition: border-color 0.25s, transform 0.25s;
     }
     .proj-wide:hover { border-color: rgba(0,229,160,0.3); transform: translateY(-3px); }
@@ -516,7 +519,6 @@
       border: 1px solid rgba(245,158,11,0.2);
       border-radius: 20px;
       overflow: hidden;
-      margin-bottom: 1.5rem;
       display: grid;
       grid-template-columns: 1fr 1.1fr;
       min-height: 420px;
@@ -672,7 +674,6 @@
       border: 1px solid rgba(232,121,249,0.2);
       border-radius: 20px;
       overflow: hidden;
-      margin-bottom: 1.5rem;
       display: grid;
       grid-template-columns: 1fr 1.1fr;
       min-height: 400px;
@@ -837,9 +838,9 @@
 
     /* ─── RESPONSIVE ────────────────────────────── */
     @media (max-width: 900px) {
+      .projects-container { grid-template-columns: 1fr; }
       .project-featured { grid-template-columns: 1fr; }
       .project-featured-visual { min-height: 220px; }
-      .proj-grid { grid-template-columns: 1fr; }
       .proj-wide { grid-template-columns: 1fr; }
       .proj-wide-visual { min-height: 120px; }
       .proj-fode { grid-template-columns: 1fr; }
@@ -857,6 +858,8 @@
       .fode-content { padding: 2rem 1.5rem; }
       .awatrap-content { padding: 2rem 1.5rem; }
       .btn-awatrap { white-space: normal; text-align: center; justify-content: center; }
+      .role-switch { margin-top: 56px; padding: 0.75rem 1.5rem; }
+      .role-switch-label { width: 100%; }
     }
   </style>
 </head>
@@ -874,12 +877,25 @@
     <a href="contact.html" class="nav-cta">Travaillons ensemble</a>
   </nav>
 
+  <!-- ── ROLE SWITCH ─────────────────────────── -->
+  <div class="role-switch" id="roleSwitch">
+    <span class="role-switch-label">Je consulte ce profil en tant que :</span>
+    <div class="role-pills">
+      <button class="role-pill active" data-role="all">Vue complète</button>
+      <button class="role-pill" data-role="fullstack">Dev Full Stack Python</button>
+      <button class="role-pill" data-role="data-analyst">Data Analyst</button>
+      <button class="role-pill" data-role="bi">Business Analyst BI</button>
+      <button class="role-pill" data-role="data-scientist">Data Scientist</button>
+      <button class="role-pill" data-role="data-engineer">Data Engineer</button>
+    </div>
+  </div>
+
   <!-- ── PAGE HEADER ─────────────────────────── -->
   <div class="page-header">
     <div class="page-header-inner">
       <div class="page-eyebrow">Portfolio</div>
       <h1 class="page-title">Mes Projets</h1>
-      <p class="page-subtitle">Des solutions concrètes à l'intersection de l'IA, du Big Data et du développement web — au service de l'Afrique et au-delà.</p>
+      <p class="page-subtitle" id="pageSubtitle">Des solutions concrètes à l'intersection de l'IA, du Big Data et du développement web — au service de l'Afrique et au-delà.</p>
     </div>
   </div>
 
@@ -894,10 +910,10 @@
   </div>
 
   <!-- ── PROJECTS ────────────────────────────── -->
-  <div class="projects-container">
+  <div class="projects-container" id="projectsGrid">
 
     <!-- ── FEATURED : AfricaGeo API ── -->
-    <div class="project-featured reveal">
+    <div class="project-featured reveal span-2" data-roles="fullstack data-engineer">
       <div class="featured-badge">✦ Nouveau · 2025</div>
 
       <div class="project-featured-visual">
@@ -961,11 +977,8 @@
       </div>
     </div>
 
-    <!-- ── GRID 2 COL ── -->
-    <div class="proj-grid">
-
       <!-- SmartRH -->
-      <div class="proj-card reveal">
+      <div class="proj-card reveal" data-roles="fullstack data-scientist">
         <div class="proj-card-visual blue">🤝</div>
         <div class="proj-card-body">
           <div class="proj-card-category">IA · RH · ATS</div>
@@ -989,7 +1002,7 @@
       </div>
 
       <!-- Chatbot LLM/RAG -->
-      <div class="proj-card reveal">
+      <div class="proj-card reveal" data-roles="data-scientist fullstack">
         <div class="proj-card-visual purple">💬</div>
         <div class="proj-card-body">
           <div class="proj-card-category">NLP · LLM · RAG</div>
@@ -1012,20 +1025,42 @@
         </div>
       </div>
 
-    </div>
+      <!-- PredAgri-RAG -->
+      <div class="proj-card reveal" data-roles="data-scientist data-engineer">
+        <div class="proj-card-visual green">🌾</div>
+        <div class="proj-card-body">
+          <div class="proj-card-category">ML · RAG · AgriTech</div>
+          <div class="proj-card-title">PredAgri-RAG — Aide à la Décision Agricole</div>
+          <p class="proj-card-desc">
+            Système hybride <strong>ML + IA Générative</strong> : comparaison de 6 modèles (Random Forest, XGBoost, LSTM, SVR, KNN, Régression Linéaire) pour prédire les rendements agricoles (<strong>Random Forest, R² ≈ 0,987</strong>), couplé à un pipeline <strong>RAG</strong> indexant plus de 100 documents FAO/ISRA/CGIAR pour générer des itinéraires techniques adaptés au Sahel.
+          </p>
+          <div class="proj-card-tags">
+            <span class="proj-card-tag">Random Forest</span>
+            <span class="proj-card-tag">XGBoost</span>
+            <span class="proj-card-tag">RAG</span>
+            <span class="proj-card-tag">ChromaDB</span>
+            <span class="proj-card-tag">BGE-m3</span>
+          </div>
+          <div class="proj-card-links">
+            <a href="https://github.com/SeydouWane" target="_blank" class="proj-card-link">
+              ⌨️ GitHub ↗
+            </a>
+          </div>
+        </div>
+      </div>
 
     <!-- ── Imagerie Médicale (wide) ── -->
-    <div class="proj-wide reveal">
+    <div class="proj-wide reveal span-2" data-roles="data-scientist">
       <div class="proj-wide-visual">🧠</div>
       <div class="proj-wide-body">
         <div class="proj-card-category">Deep Learning · Santé · Computer Vision</div>
         <div class="proj-card-title" style="font-size: 1.2rem; margin-bottom: 0.75rem;">Deep Learning Appliqué à l'Imagerie Médicale</div>
         <p class="proj-card-desc">
-          Deux axes de recherche : (1) <strong>Détection de la Tuberculose</strong> sur frottis sanguins — collecte, annotation sur Roboflow et algorithme de débruitage. (2) <strong>Prédiction de tumeur cérébrale sur IRM</strong> avec modèle 3D U-Net. Ces travaux ont abouti à une <strong>publication scientifique</strong>.
+          Trois axes de recherche : (1) <strong>Prédiction de tumeur cérébrale sur IRM</strong> avec un modèle 3D U-Net optimisé pour des environnements à ressources limitées. (2) <strong>Détection de la Tuberculose</strong> sur frottis sanguins — collecte, annotation sur Roboflow et algorithme de débruitage. (3) Co-auteur de <strong>SKDrepaData</strong>, un jeu de données multisite ouest-africain pour la détection automatisée de la drépanocytose (1 861 images, 33 832 cellules annotées). Ces travaux ont abouti à <strong>deux publications scientifiques</strong>.
         </p>
         <div style="background: rgba(0,229,160,0.06); border: 1px solid rgba(0,229,160,0.18); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem;">
-          <span style="font-size: 0.75rem; color: var(--accent); font-weight: 700; letter-spacing: 0.06em;">📄 ARTICLE PUBLIÉ ·</span>
-          <span style="font-size: 0.82rem; color: var(--muted); font-style: italic;"> SenTumorNet: A Lightweight 3D U-Net Model for Brain Tumor Segmentation in Sub-Saharan African MRI Data</span>
+          <span style="font-size: 0.75rem; color: var(--accent); font-weight: 700; letter-spacing: 0.06em;">📄 ARTICLES PUBLIÉS ·</span>
+          <span style="font-size: 0.82rem; color: var(--muted); font-style: italic;"> SenTumorNet: A Lightweight 3D U-Net Model for Brain Tumor Segmentation in Sub-Saharan African MRI Data · SKDrepaData: A Multisite West African Blood Smear Dataset for Automated Sickle Cell Disease Detection and Classification</span>
         </div>
         <div class="proj-card-tags">
           <span class="proj-card-tag">PyTorch</span>
@@ -1042,11 +1077,8 @@
       </div>
     </div>
 
-    <!-- ── GRID 2 COL row 2 ── -->
-    <div class="proj-grid">
-
       <!-- Plateforme Vote ALUMNI -->
-      <div class="proj-card reveal">
+      <div class="proj-card reveal" data-roles="fullstack">
         <div class="proj-card-visual green">🗳️</div>
         <div class="proj-card-body">
           <div class="proj-card-category">Dev Web · Python</div>
@@ -1069,7 +1101,7 @@
       </div>
 
       <!-- Global Africa -->
-      <div class="proj-card reveal">
+      <div class="proj-card reveal" data-roles="fullstack data-engineer">
         <div class="proj-card-visual amber">🌐</div>
         <div class="proj-card-body">
           <div class="proj-card-category">Dev Web · Data</div>
@@ -1091,10 +1123,8 @@
         </div>
       </div>
 
-    </div>
-
     <!-- ── FODE Platform (featured wide) ── -->
-    <div class="proj-fode reveal">
+    <div class="proj-fode reveal span-2" data-roles="fullstack data-engineer data-scientist">
 
       <!-- Left : visual -->
       <div class="fode-visual">
@@ -1206,7 +1236,7 @@
     </div>
 
     <!-- ── AwaTrap — Projet Fun ── -->
-    <div class="proj-awatrap reveal">
+    <div class="proj-awatrap reveal span-2" data-always="last">
 
       <!-- Left : visual animé -->
       <div class="awatrap-visual">
@@ -1319,7 +1349,7 @@
     </div>
 
     <!-- ── GitHub CTA ── -->
-    <div style="text-align: center; margin-top: 2rem;" class="reveal">
+    <div style="text-align: center; margin-top: 2rem;" class="reveal span-2" data-always="last">
       <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 1.25rem;">Retrouvez tous mes projets Data, Cloud, ML/DL sur GitHub</p>
       <a href="https://github.com/SeydouWane" target="_blank" class="btn-primary">
         ⌨️ Voir mon GitHub complet ↗
@@ -1352,6 +1382,7 @@
     </div>
   </footer>
 
+  <script src="js/roles.js"></script>
   <script>
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((e, i) => {
@@ -1367,6 +1398,16 @@
         btn.classList.add('active');
       });
     });
+
+    // Role switch — adapte le sous-titre et l'ordre des projets au profil ciblé
+    function refreshRoleUI(role) {
+      PSWRoles.applyText('pageSubtitle', role, 'projectsSubtitle');
+      PSWRoles.reorder('#projectsGrid', '#projectsGrid > *', role);
+    }
+    const currentRole = PSWRoles.get();
+    PSWRoles.applyPills(currentRole);
+    refreshRoleUI(currentRole);
+    PSWRoles.initPillBar('#roleSwitch', refreshRoleUI);
   </script>
 </body>
 </html>

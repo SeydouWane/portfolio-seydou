@@ -71,9 +71,18 @@
     .nav-cta { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--bg); background: var(--accent); border: none; padding: 0.55rem 1.4rem; border-radius: 100px; text-decoration: none; transition: opacity 0.2s; }
     .nav-cta:hover { opacity: 0.85; }
 
+    /* ─── ROLE SWITCH ───────────────────────────── */
+    .role-switch { position: relative; margin-top: 64px; background: rgba(8,12,16,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 0.85rem 2.5rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .role-switch-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; }
+    .role-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .role-pill { font-family: var(--font-body); font-size: 0.76rem; font-weight: 600; color: var(--muted); background: transparent; border: 1px solid var(--border); padding: 0.4rem 0.9rem; border-radius: 100px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .role-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .role-pill.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .role-featured { border-color: var(--border-hover) !important; box-shadow: 0 0 0 1px rgba(0,229,160,0.15); }
+
     /* ─── PAGE HEADER ───────────────────────────── */
     .page-header {
-      padding: 8rem 2.5rem 4rem;
+      padding: 3rem 2.5rem 4rem;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       position: relative; overflow: hidden;
@@ -97,7 +106,7 @@
     .rs-title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
 
     /* ─── TIMELINE ──────────────────────────────── */
-    .timeline { position: relative; }
+    .timeline { position: relative; display: flex; flex-direction: column; }
     .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 0; width: 1px; background: var(--border); }
     .tl-item { position: relative; padding-left: 2rem; margin-bottom: 2.5rem; }
     .tl-item::before { content: ''; position: absolute; left: -4px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); box-shadow: 0 0 0 3px rgba(0,229,160,0.15); }
@@ -271,7 +280,7 @@
 
     /* ─── RESPONSIVE ────────────────────────────── */
     @media (max-width: 1024px) { .resume-layout { grid-template-columns: 1fr; gap: 3rem; } .sidebar { position: static; } }
-    @media (max-width: 768px) { nav { padding: 1rem 1.5rem; } .nav-links { display: none; } .resume-layout { padding: 2.5rem 1.5rem; } .page-header { padding: 7rem 1.5rem 3rem; } }
+    @media (max-width: 768px) { nav { padding: 1rem 1.5rem; } .nav-links { display: none; } .resume-layout { padding: 2.5rem 1.5rem; } .page-header { padding: 2.5rem 1.5rem 3rem; } .role-switch { margin-top: 56px; padding: 0.75rem 1.5rem; } .role-switch-label { width: 100%; } }
   </style>
 </head>
 <body>
@@ -288,13 +297,26 @@
     <a href="CV Papa Seydou WANE OCTOBRE 2025.pdf" target="_blank" class="nav-cta">↓ Télécharger CV</a>
   </nav>
 
+  <!-- ── ROLE SWITCH ─────────────────────────── -->
+  <div class="role-switch" id="roleSwitch">
+    <span class="role-switch-label">Je consulte ce profil en tant que :</span>
+    <div class="role-pills">
+      <button class="role-pill active" data-role="all">Vue complète</button>
+      <button class="role-pill" data-role="fullstack">Dev Full Stack Python</button>
+      <button class="role-pill" data-role="data-analyst">Data Analyst</button>
+      <button class="role-pill" data-role="bi">Business Analyst BI</button>
+      <button class="role-pill" data-role="data-scientist">Data Scientist</button>
+      <button class="role-pill" data-role="data-engineer">Data Engineer</button>
+    </div>
+  </div>
+
   <!-- ── PAGE HEADER ─────────────────────────── -->
   <div class="page-header">
     <div class="page-header-inner">
       <div>
         <div class="page-eyebrow">Curriculum Vitae</div>
         <h1 class="page-title">Mon Expérience<br>& Compétences</h1>
-        <p class="page-subtitle">Développeur Python · Data Analyst · Data Scientist · Formateur — Basé à Mbour, Sénégal 🇸🇳</p>
+        <p class="page-subtitle" id="pageSubtitle">Développeur Python · Data Analyst · Data Scientist · Formateur — Basé à Mbour, Sénégal 🇸🇳</p>
       </div>
       <a href="CV Papa Seydou WANE OCTOBRE 2025.pdf" target="_blank" class="download-btn">
         ↓ Télécharger le CV (PDF)
@@ -313,33 +335,37 @@
         <div class="rs-label">Parcours</div>
         <h2 class="rs-title">Expériences Professionnelles</h2>
 
-        <div class="timeline">
+        <div class="timeline" id="expTimeline">
 
           <!-- FORCE-N Consultant -->
-          <div class="tl-item">
+          <div class="tl-item" data-roles="data-scientist data-analyst fullstack">
             <div class="tl-card">
               <div class="tl-header">
                 <div class="tl-role">Data Scientist & Analyst · Consultant</div>
                 <div class="tl-period current">Avril 2025 → Aujourd'hui</div>
               </div>
-              <div class="tl-org">FORCE-N</div>
+              <div class="tl-org">FORCE-N (UNCHK + Mastercard Foundation)</div>
               <div class="tl-location">📍 Sénégal</div>
               <ul class="tl-tasks">
-                <li>Mise en place de solutions <strong>IA</strong> pour les RH (ATS – classement automatique de CV)</li>
-                <li>Création d'interfaces de <strong>CV intelligents</strong> aux normes ATS pour les apprenants</li>
-                <li>Modélisation prédictive avec <strong>Scikit-learn</strong> et <strong>PyTorch</strong></li>
-                <li>Tableaux de bord dynamiques <strong>Power BI</strong> et collecte de données</li>
-                <li>Administration des bases de données <strong>FODE</strong> et capitalisation des connaissances</li>
+                <li>Mise en place de solutions <strong>IA</strong> pour les RH : système <strong>ATS</strong> de scoring automatique de CV et classement des candidats par compétences</li>
+                <li>Conception et mise en production d'un <strong>chatbot d'IA conversationnelle</strong> pour le programme FORCE-N</li>
+                <li><strong>RAG</strong> plutôt que fine-tuning sur les procédures internes : chunking, embeddings, base vectorielle (<strong>FAISS, Chroma, pgvector</strong>), reranking, qualité des embeddings en français</li>
+                <li>Traitement de documents hétérogènes : <strong>PDF scannés, Word, OCR</strong></li>
+                <li>Pipelines reproductibles (scikit-learn Pipeline), versioning des modèles/expériences avec <strong>MLflow, DVC</strong></li>
+                <li>Exposition des modèles via <strong>FastAPI / Docker</strong>, monitoring du drift et de la dégradation des performances</li>
+                <li>Tableaux de bord dynamiques <strong>Power BI</strong> pour le suivi des KPI</li>
+                <li>Projets & plateformes digitales <strong>OnlyCodeur</strong> : Manakaan (tests de personnalité, en cours), plateforme d'entrepreneuriat numérique, plateforme de vote sécurisée et plateforme de hackathon</li>
               </ul>
               <div class="tl-tags">
                 <span class="tl-tag">Python</span><span class="tl-tag">PyTorch</span><span class="tl-tag">Scikit-learn</span>
                 <span class="tl-tag">Power BI</span><span class="tl-tag">PostgreSQL</span><span class="tl-tag">LLM/RAG</span>
+                <span class="tl-tag">MLflow</span><span class="tl-tag">DVC</span><span class="tl-tag">Docker</span><span class="tl-tag">FastAPI</span>
               </div>
             </div>
           </div>
 
           <!-- LASPAD -->
-          <div class="tl-item">
+          <div class="tl-item" data-roles="data-analyst bi">
             <div class="tl-card">
               <div class="tl-header">
                 <div class="tl-role">Data Analyst</div>
@@ -362,7 +388,7 @@
           </div>
 
           <!-- FORCE-N Stage -->
-          <div class="tl-item">
+          <div class="tl-item" data-roles="data-engineer data-scientist">
             <div class="tl-card">
               <div class="tl-header">
                 <div class="tl-role">Data Engineer — Stage</div>
@@ -390,8 +416,30 @@
             </div>
           </div>
 
+          <!-- Africa Blue Interaction -->
+          <div class="tl-item" data-roles="data-engineer">
+            <div class="tl-card">
+              <div class="tl-header">
+                <div class="tl-role">Intégration & Traitement de Données Transactionnelles</div>
+                <div class="tl-period">Durée : 1 an</div>
+              </div>
+              <div class="tl-org">Africa Blue Interaction</div>
+              <div class="tl-location">📍 Sénégal</div>
+              <ul class="tl-tasks">
+                <li>Conception d'un <strong>pipeline de collecte et validation</strong> de données structurées via <strong>API REST</strong> (contrôle de doublons, validation de schémas)</li>
+                <li><strong>Normalisation et transformation</strong> de données au format <strong>UBL</strong> pour la cohérence des échanges inter-systèmes</li>
+                <li>Mise en place du <strong>suivi asynchrone</strong> des transactions avec traçabilité complète des flux de données</li>
+                <li>Garantie de la qualité, l'intégrité et la fiabilité des données échangées entre systèmes d'information</li>
+              </ul>
+              <div class="tl-tags">
+                <span class="tl-tag">API REST</span><span class="tl-tag">UBL</span>
+                <span class="tl-tag">ETL</span><span class="tl-tag">Qualité de données</span>
+              </div>
+            </div>
+          </div>
+
           <!-- LASPAD Stage -->
-          <div class="tl-item">
+          <div class="tl-item" data-roles="fullstack data-analyst">
             <div class="tl-card">
               <div class="tl-header">
                 <div class="tl-role">Développeur Python & Data — Stage</div>
@@ -403,9 +451,9 @@
                 <li>Administration de la base de données</li>
                 <li>Collecte, gestion et analyse statistique des données</li>
                 <li>Mise en place de tableaux de bord dynamiques <strong>Power BI</strong></li>
-                <li>Développement de la plateforme <strong>Global Africa</strong></li>
-                <li>Mise en place d'un <strong>chatbot</strong></li>
-                <li>Capitalisation et gestion des connaissances</li>
+                <li>Développement de la plateforme <strong>Global Africa</strong> (en équipe) & de la <strong>plateforme de podcast du Labo</strong></li>
+                <li>Mise en place d'un <strong>chatbot</strong> du laboratoire</li>
+                <li>Événementiel <strong>Only Coder</strong> et capitalisation des connaissances</li>
               </ul>
               <a href="https://santaane.mansatoulo.fr/" target="_blank" class="tl-link">
                 🔗 santaane.mansatoulo.fr ↗
@@ -418,7 +466,7 @@
           </div>
 
           <!-- GROW ACADEMY -->
-          <div class="tl-item">
+          <div class="tl-item" data-roles="bi data-analyst">
             <div class="tl-card">
               <div class="tl-header">
                 <div class="tl-role">Formateur en Informatique</div>
@@ -440,7 +488,7 @@
           </div>
 
           <!-- Assistant IT -->
-          <div class="tl-item">
+          <div class="tl-item" data-always="last">
             <div class="tl-card">
               <div class="tl-header">
                 <div class="tl-role">Assistant IT — Salle Informatique</div>
@@ -466,11 +514,24 @@
         <h2 class="rs-title">Formations Académiques</h2>
 
         <div class="edu-card">
+          <div class="edu-icon">🔬</div>
+          <div>
+            <div class="edu-degree">Doctorat — Système Intelligent Multimodal de Diagnostic Automatisé des Maladies Hématologiques</div>
+            <div class="edu-school">École Doctorale · Université Assane Seck de Ziguinchor</div>
+            <div class="edu-period">2026 – 2029</div>
+            <div class="edu-details">
+              Analyse conjointe d'images microscopiques et de données cliniques. Collecte d'images microscopiques de cellules sanguines via des partenariats avec des centres de santé, réseaux de neurones convolutionnels (CNN) pour le traitement d'image, fusion de données par techniques d'analyse avancées et modèles prédictifs.<br><br>
+              <strong style="color: var(--text);">Équipe d'encadrement :</strong> Pr Edouard Ngor Sarr (encadreur principal) · Pr Mamadou Soumboundou · Pr Cheikh Sall · Pr Ousmane Sall (co-encadreurs) · Dr Dieu-Donné Okalas Ossami (USTM, Gabon)
+            </div>
+          </div>
+        </div>
+
+        <div class="edu-card">
           <div class="edu-icon">🎓</div>
           <div>
             <div class="edu-degree">Master — Big Data Analytics</div>
             <div class="edu-school">Université Numérique Cheikh Hamidou Kane (UNCHK)</div>
-            <div class="edu-period">2021 – 2024</div>
+            <div class="edu-period">2021 – 2023</div>
             <div class="edu-details">
               Réseaux de neurones et Deep Learning · Traitement de données avec QGIS, R & Python · 
               Base de données NoSQL · Machine Learning · Programmation fonctionnelle avancée (Scala, Spark, Hadoop, MapReduce) · Langage R & Python<br><br>
@@ -572,7 +633,7 @@
                 <div class="tl-period">Jan 2025</div>
               </div>
               <ul class="tl-tasks">
-                <li><strong>2ème au Sénégal</strong> sur la plateforme de compétitions ZINDI</li>
+                <li><strong>3ème au Sénégal</strong> sur la plateforme de compétitions ZINDI</li>
               </ul>
             </div>
           </div>
@@ -589,37 +650,41 @@
       <div class="sidebar-section reveal">
         <div class="sb-title">Compétences Techniques</div>
         <div class="skill-bars">
-          <div class="skill-bar-item">
+          <div class="skill-bar-item" data-roles="fullstack data-scientist data-engineer">
             <div class="skill-bar-top"><span class="skill-bar-name">Python & Data Science</span><span class="skill-bar-pct">95%</span></div>
             <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.95"></div></div>
           </div>
-          <div class="skill-bar-item">
+          <div class="skill-bar-item" data-roles="data-scientist">
             <div class="skill-bar-top"><span class="skill-bar-name">Machine Learning / DL</span><span class="skill-bar-pct">88%</span></div>
             <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.88"></div></div>
           </div>
-          <div class="skill-bar-item">
+          <div class="skill-bar-item" data-roles="data-analyst bi">
             <div class="skill-bar-top"><span class="skill-bar-name">Power BI & Visualisation</span><span class="skill-bar-pct">90%</span></div>
             <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.90"></div></div>
           </div>
-          <div class="skill-bar-item">
+          <div class="skill-bar-item" data-roles="data-scientist">
             <div class="skill-bar-top"><span class="skill-bar-name">NLP / LLM / RAG</span><span class="skill-bar-pct">82%</span></div>
             <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.82"></div></div>
           </div>
-          <div class="skill-bar-item">
+          <div class="skill-bar-item" data-roles="data-engineer fullstack">
             <div class="skill-bar-top"><span class="skill-bar-name">SQL / NoSQL</span><span class="skill-bar-pct">85%</span></div>
             <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.85"></div></div>
           </div>
-          <div class="skill-bar-item">
+          <div class="skill-bar-item" data-roles="fullstack">
             <div class="skill-bar-top"><span class="skill-bar-name">Développement Web (Flask/FastAPI)</span><span class="skill-bar-pct">80%</span></div>
             <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.80"></div></div>
           </div>
-          <div class="skill-bar-item">
+          <div class="skill-bar-item" data-roles="data-engineer">
             <div class="skill-bar-top"><span class="skill-bar-name">Big Data (Spark, Hadoop)</span><span class="skill-bar-pct">75%</span></div>
             <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.75"></div></div>
           </div>
-          <div class="skill-bar-item">
+          <div class="skill-bar-item" data-roles="data-engineer fullstack">
             <div class="skill-bar-top"><span class="skill-bar-name">Cloud (AWS, Huawei, Oracle)</span><span class="skill-bar-pct">78%</span></div>
             <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.78"></div></div>
+          </div>
+          <div class="skill-bar-item" data-roles="data-engineer data-scientist">
+            <div class="skill-bar-top"><span class="skill-bar-name">MLOps (MLflow, DVC, Docker)</span><span class="skill-bar-pct">76%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.76"></div></div>
           </div>
         </div>
       </div>
@@ -648,6 +713,10 @@
       <div class="sidebar-section reveal">
         <div class="sb-title">Certifications</div>
         <div class="certif-list">
+          <div class="certif-item">
+            <span class="certif-icon">🔐</span>
+            <div><div class="certif-name">X-Road® Central Server Administrator</div><div class="certif-org">Nordic Institute for Interoperability Solutions</div></div>
+          </div>
           <div class="certif-item">
             <span class="certif-icon">☁️</span>
             <div><div class="certif-name">Oracle Cloud Infrastructure 2024 — Generative AI Professional</div><div class="certif-org">Oracle · 1Z0-1127-24</div></div>
@@ -701,7 +770,7 @@
           <a href="https://portfolio-seydouwane.onrender.com/" target="_blank" class="contact-item"><span>🌐</span><span>portfolio-seydouwane.onrender.com</span></a>
           <a href="https://github.com/SeydouWane" target="_blank" class="contact-item"><span>⌨️</span><span>github.com/SeydouWane</span></a>
           <a href="https://www.linkedin.com/in/papa-seydou-wane-37abaa1a1/" target="_blank" class="contact-item"><span>💼</span><span>LinkedIn</span></a>
-          <a href="https://zindi.africa/users/PapaSeydouWANE" target="_blank" class="contact-item"><span>🏆</span><span>Zindi — 2ème au Sénégal</span></a>
+          <a href="https://zindi.africa/users/PapaSeydouWANE" target="_blank" class="contact-item"><span>🏆</span><span>Zindi — 3ème au Sénégal</span></a>
         </div>
       </div>
 
@@ -719,6 +788,7 @@
     </div>
   </footer>
 
+  <script src="js/roles.js"></script>
   <script>
     // Scroll reveal
     const observer = new IntersectionObserver((entries) => {
@@ -729,6 +799,17 @@
       });
     }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Role switch — adapte le sous-titre, les compétences et l'expérience mise en avant
+    function refreshRoleUI(role) {
+      PSWRoles.applyText('pageSubtitle', role, 'resumeSubtitle');
+      PSWRoles.reorder('.skill-bars', '.skill-bar-item', role);
+      PSWRoles.reorder('#expTimeline', '.tl-item', role);
+    }
+    const currentRole = PSWRoles.get();
+    PSWRoles.applyPills(currentRole);
+    refreshRoleUI(currentRole);
+    PSWRoles.initPillBar('#roleSwitch', refreshRoleUI);
 
     // Animate skill bars when visible
     const barObserver = new IntersectionObserver((entries) => {

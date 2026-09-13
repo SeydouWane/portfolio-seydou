@@ -104,12 +104,50 @@
     }
     .nav-cta:hover { opacity: 0.85; }
 
-    /* ─── HERO ──────────────────────────────────── */
-    .hero {
-      min-height: 100vh;
+    /* ─── ROLE SWITCH ───────────────────────────── */
+    .role-switch {
+      position: relative;
+      margin-top: 64px;
+      background: rgba(8,12,16,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 2.5rem;
       display: flex;
       align-items: center;
-      padding: 8rem 2.5rem 4rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .role-switch-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .role-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .role-pill {
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.9rem;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .role-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .role-pill.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .role-featured { border-color: rgba(0,229,160,0.4) !important; box-shadow: 0 0 0 1px rgba(0,229,160,0.15); }
+
+    /* ─── HERO ──────────────────────────────────── */
+    .hero {
+      min-height: calc(100vh - 130px);
+      display: flex;
+      align-items: center;
+      padding: 3rem 2.5rem 4rem;
       position: relative;
       overflow: hidden;
     }
@@ -135,11 +173,14 @@
       gap: 4rem;
       align-items: center;
     }
+    .hero-content { min-width: 0; }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      max-width: min(480px, 90vw);
+      box-sizing: border-box;
       font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.12em;
@@ -152,6 +193,8 @@
       margin-bottom: 1.5rem;
       animation: fadeUp 0.6s ease both;
     }
+
+    .hero-badge #heroBadge { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 
     .hero-badge::before {
       content: '';
@@ -245,6 +288,8 @@
     /* Hero Stats */
     .hero-stats {
       display: flex;
+      flex-wrap: wrap;
+      row-gap: 1.25rem;
       gap: 2rem;
       margin-top: 3rem;
       padding-top: 2rem;
@@ -564,6 +609,7 @@
     }
 
     .achiev-card {
+      min-width: 0;
       padding: 2rem 1.5rem;
       background: var(--surface2);
       border: 1px solid var(--border);
@@ -739,6 +785,8 @@
       .skills-grid { grid-template-columns: 1fr; }
       .achiev-grid { grid-template-columns: 1fr 1fr; }
       .info-cards { grid-template-columns: 1fr; }
+      .role-switch { margin-top: 56px; padding: 0.75rem 1.5rem; }
+      .role-switch-label { width: 100%; }
     }
   </style>
 </head>
@@ -756,17 +804,30 @@
     <a href="contact.html" class="nav-cta">Travaillons ensemble</a>
   </nav>
 
+  <!-- ── ROLE SWITCH ─────────────────────────── -->
+  <div class="role-switch" id="roleSwitch">
+    <span class="role-switch-label">Je consulte ce profil en tant que :</span>
+    <div class="role-pills">
+      <button class="role-pill active" data-role="all">Vue complète</button>
+      <button class="role-pill" data-role="fullstack">Dev Full Stack Python</button>
+      <button class="role-pill" data-role="data-analyst">Data Analyst</button>
+      <button class="role-pill" data-role="bi">Business Analyst BI</button>
+      <button class="role-pill" data-role="data-scientist">Data Scientist</button>
+      <button class="role-pill" data-role="data-engineer">Data Engineer</button>
+    </div>
+  </div>
+
   <!-- ── HERO ────────────────────────────────── -->
   <section class="hero">
     <div class="hero-grid">
       <div class="hero-content">
-        <div class="hero-badge">Disponible · Sénégal 🇸🇳</div>
+        <div class="hero-badge"><span id="heroBadge">Disponible · Sénégal 🇸🇳</span></div>
         <h1 class="hero-name">
           Papa Seydou<br>
           <span class="highlight">WANE</span>
         </h1>
-        <p class="hero-title">Développeur Python · Data Analyst · Data Scientist</p>
-        <p class="hero-desc">
+        <p class="hero-title" id="heroTitle">Développeur Python · Data Analyst · Data Scientist</p>
+        <p class="hero-desc" id="heroDesc">
           Je construis des <strong>solutions intelligentes</strong> à l'intersection du Big Data, de l'IA et de la visualisation. Passionné par l'impact technologique en <strong>Afrique</strong>.
         </p>
         <div class="hero-actions">
@@ -779,15 +840,15 @@
         </div>
         <div class="hero-stats">
           <div class="stat-item">
-            <div class="stat-num">3<span>+</span></div>
+            <div class="stat-num">5<span>+</span></div>
             <div class="stat-label">ans d'expérience</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num">5<span>+</span></div>
+            <div class="stat-num">20<span>+</span></div>
             <div class="stat-label">projets livrés</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num">2<span>ème</span></div>
+            <div class="stat-num">3<span>ème</span></div>
             <div class="stat-label">au Sénégal – Zindi</div>
           </div>
           <div class="stat-item">
@@ -821,18 +882,18 @@
           </div>
         </div>
         <div class="tech-cloud">
-          <span class="tech-pill">Python</span>
-          <span class="tech-pill">PyTorch</span>
-          <span class="tech-pill">TensorFlow</span>
-          <span class="tech-pill">Scikit-learn</span>
-          <span class="tech-pill">Power BI</span>
-          <span class="tech-pill">Flask</span>
-          <span class="tech-pill">FastAPI</span>
-          <span class="tech-pill">PostgreSQL</span>
-          <span class="tech-pill">Spark</span>
-          <span class="tech-pill">Hadoop</span>
-          <span class="tech-pill">AWS</span>
-          <span class="tech-pill">Huawei Cloud</span>
+          <span class="tech-pill" data-roles="fullstack data-analyst bi data-scientist data-engineer">Python</span>
+          <span class="tech-pill" data-roles="data-scientist">PyTorch</span>
+          <span class="tech-pill" data-roles="data-scientist">TensorFlow</span>
+          <span class="tech-pill" data-roles="data-scientist">Scikit-learn</span>
+          <span class="tech-pill" data-roles="data-analyst bi">Power BI</span>
+          <span class="tech-pill" data-roles="fullstack">Flask</span>
+          <span class="tech-pill" data-roles="fullstack data-engineer">FastAPI</span>
+          <span class="tech-pill" data-roles="fullstack data-engineer">PostgreSQL</span>
+          <span class="tech-pill" data-roles="data-engineer">Spark</span>
+          <span class="tech-pill" data-roles="data-engineer">Hadoop</span>
+          <span class="tech-pill" data-roles="data-engineer">AWS</span>
+          <span class="tech-pill" data-roles="data-engineer">Huawei Cloud</span>
         </div>
       </div>
     </div>
@@ -853,7 +914,7 @@
               J'interviens sur toute la chaîne de valeur de la donnée : de la <strong>collecte et l'ingestion</strong> jusqu'à la <strong>modélisation IA</strong> et la <strong>visualisation</strong>, en passant par le développement de plateformes web avec Python.
             </p>
             <p>
-              Compétiteur sur <strong>Zindi</strong> (2ème au Sénégal), participant à <strong>Deep Learning Indaba 2024</strong> et lauréat <strong>Huawei ICT Competition</strong>, je pousse constamment mes limites dans l'écosystème IA mondial.
+              Compétiteur sur <strong>Zindi</strong> (3ème au Sénégal), participant à <strong>Deep Learning Indaba 2024</strong> et lauréat <strong>Huawei ICT Competition</strong>, je pousse constamment mes limites dans l'écosystème IA mondial.
             </p>
             <p>
               Formateur engagé, j'ai accompagné des <strong>dizaines de jeunes</strong> (dont des femmes via GROW ACADEMY) à maîtriser Excel, Power BI et Python pour décrocher leur autonomie numérique.
@@ -865,14 +926,14 @@
               <div class="hi-icon">🎓</div>
               <div>
                 <div class="hi-title">Master Big Data Analytics</div>
-                <div class="hi-sub">Université Numérique Cheikh Hamidou Kane · 2021–2024</div>
+                <div class="hi-sub">Université Numérique Cheikh Hamidou Kane · 2021–2023</div>
               </div>
             </div>
             <div class="highlight-item">
               <div class="hi-icon">📰</div>
               <div>
-                <div class="hi-title">Article publié – SenTumorNet</div>
-                <div class="hi-sub">Modèle 3D U-Net pour la segmentation de tumeurs cérébrales (données IRM africaines)</div>
+                <div class="hi-title">2 publications scientifiques</div>
+                <div class="hi-sub">SenTumorNet (segmentation de tumeurs cérébrales, IRM africaines) & SKDrepaData (détection de la drépanocytose)</div>
               </div>
             </div>
             <div class="highlight-item">
@@ -901,7 +962,7 @@
             </div>
             <div class="info-card">
               <div class="info-card-label">Expérience</div>
-              <div class="info-card-value">2+ ans</div>
+              <div class="info-card-value">5+ ans</div>
             </div>
             <div class="info-card">
               <div class="info-card-label">Téléphone</div>
@@ -909,7 +970,7 @@
             </div>
             <div class="info-card">
               <div class="info-card-label">Email</div>
-              <div class="info-card-value" style="font-size: 0.78rem;">papaseydou<br>@gmail.com</div>
+              <div class="info-card-value" style="font-size: 0.72rem;">papaseydou.wane<br>@unchk.edu.sn</div>
             </div>
           </div>
 
@@ -929,17 +990,17 @@
               <a href="https://zindi.africa/users/PapaSeydouWANE" target="_blank" class="social-link">
                 <span class="social-icon">🏆</span>
                 <span>Zindi</span>
-                <span class="social-handle">PapaSeydouWANE · 2ème SN</span>
+                <span class="social-handle">PapaSeydouWANE · 3ème SN</span>
               </a>
               <a href="https://wa.me/221774532238" target="_blank" class="social-link">
                 <span class="social-icon">💬</span>
                 <span>WhatsApp</span>
                 <span class="social-handle">+221 77 453 2238</span>
               </a>
-              <a href="mailto:papaseydou.wane@gmail.com" class="social-link">
+              <a href="mailto:papaseydou.wane@unchk.edu.sn" class="social-link">
                 <span class="social-icon">📧</span>
                 <span>Email direct</span>
-                <span class="social-handle">papaseydou.wane@gmail.com</span>
+                <span class="social-handle">papaseydou.wane@unchk.edu.sn</span>
               </a>
             </div>
           </div>
@@ -954,7 +1015,7 @@
       <p class="section-label reveal">Compétences</p>
       <h2 class="section-title reveal">Ce que je maîtrise</h2>
       <div class="skills-grid">
-        <div class="skill-card reveal">
+        <div class="skill-card reveal" data-roles="fullstack data-engineer">
           <div class="skill-card-icon">🐍</div>
           <div class="skill-card-title">Développement Python</div>
           <div class="skill-tags">
@@ -967,7 +1028,7 @@
             <span class="skill-tag">NumPy</span>
           </div>
         </div>
-        <div class="skill-card reveal">
+        <div class="skill-card reveal" data-roles="data-scientist">
           <div class="skill-card-icon">🤖</div>
           <div class="skill-card-title">Machine Learning & Deep Learning</div>
           <div class="skill-tags">
@@ -980,7 +1041,7 @@
             <span class="skill-tag">Embeddings</span>
           </div>
         </div>
-        <div class="skill-card reveal">
+        <div class="skill-card reveal" data-roles="data-analyst bi">
           <div class="skill-card-icon">📊</div>
           <div class="skill-card-title">Data Analytics & BI</div>
           <div class="skill-tags">
@@ -993,7 +1054,7 @@
             <span class="skill-tag">QGIS</span>
           </div>
         </div>
-        <div class="skill-card reveal">
+        <div class="skill-card reveal" data-roles="data-engineer fullstack">
           <div class="skill-card-icon">🗄️</div>
           <div class="skill-card-title">Bases de données & Cloud</div>
           <div class="skill-tags">
@@ -1005,7 +1066,7 @@
             <span class="skill-tag">Oracle Cloud</span>
           </div>
         </div>
-        <div class="skill-card reveal">
+        <div class="skill-card reveal" data-roles="data-engineer data-scientist">
           <div class="skill-card-icon">⚡</div>
           <div class="skill-card-title">Big Data</div>
           <div class="skill-tags">
@@ -1016,7 +1077,7 @@
             <span class="skill-tag">R</span>
           </div>
         </div>
-        <div class="skill-card reveal">
+        <div class="skill-card reveal" data-roles="data-analyst data-scientist">
           <div class="skill-card-icon">🛠️</div>
           <div class="skill-card-title">Collecte & Annotation</div>
           <div class="skill-tags">
@@ -1025,6 +1086,19 @@
             <span class="skill-tag">Roboflow</span>
             <span class="skill-tag">CRM</span>
             <span class="skill-tag">TTS / NLP</span>
+          </div>
+        </div>
+        <div class="skill-card reveal" data-roles="data-engineer data-scientist">
+          <div class="skill-card-icon">🧩</div>
+          <div class="skill-card-title">MLOps & IA en production</div>
+          <div class="skill-tags">
+            <span class="skill-tag">MLflow</span>
+            <span class="skill-tag">DVC</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">FastAPI</span>
+            <span class="skill-tag">Monitoring drift</span>
+            <span class="skill-tag">RAG</span>
+            <span class="skill-tag">FAISS / Chroma / pgvector</span>
           </div>
         </div>
       </div>
@@ -1050,7 +1124,7 @@
         </div>
         <div class="achiev-card">
           <div class="achiev-icon">🌍</div>
-          <div class="achiev-num">2ème</div>
+          <div class="achiev-num">3ème</div>
           <div class="achiev-label">Au Sénégal<br>Plateforme Zindi (jan. 2025)</div>
         </div>
         <div class="achiev-card">
@@ -1085,7 +1159,7 @@
             <div class="comp-year">Janv 2025</div>
           </div>
           <div class="comp-name">Zindi Africa</div>
-          <div class="comp-result">2ème au Sénégal</div>
+          <div class="comp-result">3ème au Sénégal</div>
           <div class="comp-detail">Plateforme de compétitions Data Science dédiée aux défis africains. Classement national.</div>
         </div>
       </div>
@@ -1118,6 +1192,7 @@
     </div>
   </footer>
 
+  <script src="js/roles.js"></script>
   <script>
     // Scroll reveal
     const observer = new IntersectionObserver((entries) => {
@@ -1129,6 +1204,17 @@
     }, { threshold: 0.1 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Role switch — adapte le hero, les tags et les compétences au profil ciblé
+    function refreshRoleUI(role) {
+      PSWRoles.applyHero(role);
+      PSWRoles.reorder('.tech-cloud', '.tech-pill', role);
+      PSWRoles.reorder('.skills-grid', '.skill-card', role);
+    }
+    const currentRole = PSWRoles.get();
+    PSWRoles.applyPills(currentRole);
+    refreshRoleUI(currentRole);
+    PSWRoles.initPillBar('#roleSwitch', refreshRoleUI);
   </script>
 </body>
 </html>
