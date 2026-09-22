@@ -417,23 +417,31 @@
           </div>
 
           <!-- Africa Blue Interaction -->
-          <div class="tl-item" data-roles="data-engineer">
+          <div class="tl-item" data-roles="data-engineer fullstack">
             <div class="tl-card">
               <div class="tl-header">
-                <div class="tl-role">Intégration & Traitement de Données Transactionnelles</div>
-                <div class="tl-period">Durée : 1 an</div>
+                <div class="tl-role">Ingénieur Intégration & Infrastructure X-Road</div>
+                <div class="tl-period current">Depuis 2025 · En cours (~1 an)</div>
               </div>
-              <div class="tl-org">Africa Blue Interaction</div>
+              <div class="tl-org" style="display:flex; align-items:center; gap:0.6rem;">
+                <img src="assets/abi-logo.png" alt="Africa Blue Interaction" style="height:20px; width:auto; background:#fff; border-radius:5px; padding:3px 6px;" />
+                Africa Blue Interaction — Intégration & Traitement de Données Transactionnelles
+              </div>
               <div class="tl-location">📍 Sénégal</div>
               <ul class="tl-tasks">
-                <li>Conception d'un <strong>pipeline de collecte et validation</strong> de données structurées via <strong>API REST</strong> (contrôle de doublons, validation de schémas)</li>
-                <li><strong>Normalisation et transformation</strong> de données au format <strong>UBL</strong> pour la cohérence des échanges inter-systèmes</li>
-                <li>Mise en place du <strong>suivi asynchrone</strong> des transactions avec traçabilité complète des flux de données</li>
-                <li>Garantie de la qualité, l'intégrité et la fiabilité des données échangées entre systèmes d'information</li>
+                <li>Conception et déploiement d'une <strong>infrastructure X-Road privée</strong> (instance identifier ABI) : Central Server, <strong>4 Security Servers</strong> (Fayma, Partenaire, Medicis, SamaRDV), CA de test et service de timestamping — entièrement <strong>containerisée sous Docker</strong></li>
+                <li><strong>Administration X-Road</strong> : enregistrement des membres, gestion des certificats AUTH/SIGN, OCSP, configuration globale, droits d'accès et gestion des clés PIN</li>
+                <li>Développement d'un <strong>middleware FastAPI (Python)</strong> exposant une API REST pour l'import de factures au format <strong>UBL 2.1</strong> dans la plateforme Fayma e-Invoice — intégration <strong>Keycloak (OAuth2)</strong>, validation XML, résolution contrat/BDC</li>
+                <li>Intégration <strong>Medicis ↔ SamaRDV via X-Road</strong> : exposition de 3 services REST (recherche patient, création RDV, annulation RDV)</li>
+                <li>Rédaction de la <strong>documentation technique d'intégration</strong> à destination des partenaires</li>
               </ul>
               <div class="tl-tags">
-                <span class="tl-tag">API REST</span><span class="tl-tag">UBL</span>
-                <span class="tl-tag">ETL</span><span class="tl-tag">Qualité de données</span>
+                <span class="tl-tag">X-Road 7.4.0</span><span class="tl-tag">Docker</span>
+                <span class="tl-tag">FastAPI</span><span class="tl-tag">Python</span>
+                <span class="tl-tag">PostgreSQL</span><span class="tl-tag">Keycloak</span>
+                <span class="tl-tag">UBL 2.1</span><span class="tl-tag">REST</span>
+                <span class="tl-tag">Spring Boot</span><span class="tl-tag">Java</span>
+                <span class="tl-tag">Ubuntu 22.04</span><span class="tl-tag">OVH VPS</span>
               </div>
             </div>
           </div>
@@ -705,7 +713,9 @@
           <span class="tool-chip">KoboToolbox</span><span class="tool-chip">Jotform</span>
           <span class="tool-chip">AWS</span><span class="tool-chip">Huawei Cloud</span>
           <span class="tool-chip">Oracle Cloud</span><span class="tool-chip">Tailwind CSS</span>
-          <span class="tool-chip">Git / GitHub</span>
+          <span class="tool-chip">Git / GitHub</span><span class="tool-chip">Docker</span>
+          <span class="tool-chip">X-Road</span><span class="tool-chip">Keycloak</span>
+          <span class="tool-chip">Java / Spring Boot</span>
         </div>
       </div>
 
@@ -716,6 +726,10 @@
           <div class="certif-item">
             <span class="certif-icon">🔐</span>
             <div><div class="certif-name">X-Road® Central Server Administrator</div><div class="certif-org">Nordic Institute for Interoperability Solutions</div></div>
+          </div>
+          <div class="certif-item">
+            <span class="certif-icon">🔐</span>
+            <div><div class="certif-name">X-Road® Fundamentals</div><div class="certif-org">Nordic Institute for Interoperability Solutions</div></div>
           </div>
           <div class="certif-item">
             <span class="certif-icon">☁️</span>
