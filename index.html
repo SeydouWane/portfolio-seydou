@@ -1,1220 +1,806 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Papa Seydou WANE – Développeur Python, Data Analyst & Data Scientist basé au Sénégal. Big Data, IA, Visualisation." />
-  <title>Papa Seydou WANE — Data & IA</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #080c10;
-      --surface: #0d1117;
-      --surface2: #131b24;
-      --border: rgba(255,255,255,0.07);
-      --accent: #00e5a0;
-      --accent2: #0ea5e9;
-      --accent3: #f59e0b;
-      --text: #e8edf3;
-      --muted: #6b7fa3;
-      --font-display: 'Syne', sans-serif;
-      --font-body: 'DM Sans', sans-serif;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    /* ─── NOISE OVERLAY ─────────────────────────── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.4;
-    }
-
-    /* ─── NAV ───────────────────────────────────── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 1.25rem 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(8,12,16,0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      text-decoration: none;
-    }
-    .nav-logo span { color: var(--accent); }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
-    .nav-links a {
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--accent); }
-
-    .nav-cta {
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--bg);
-      background: var(--accent);
-      border: none;
-      padding: 0.55rem 1.4rem;
-      border-radius: 100px;
-      text-decoration: none;
-      transition: opacity 0.2s;
-    }
-    .nav-cta:hover { opacity: 0.85; }
-
-    /* ─── ROLE SWITCH ───────────────────────────── */
-    .role-switch {
-      position: relative;
-      margin-top: 64px;
-      background: rgba(8,12,16,0.92);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.85rem 2.5rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .role-switch-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .role-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .role-pill {
-      font-family: var(--font-body);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: transparent;
-      border: 1px solid var(--border);
-      padding: 0.4rem 0.9rem;
-      border-radius: 100px;
-      cursor: pointer;
-      transition: all 0.2s;
-      white-space: nowrap;
-    }
-    .role-pill:hover { border-color: var(--accent); color: var(--accent); }
-    .role-pill.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-    .role-featured { border-color: rgba(0,229,160,0.4) !important; box-shadow: 0 0 0 1px rgba(0,229,160,0.15); }
-
-    /* ─── HERO ──────────────────────────────────── */
-    .hero {
-      min-height: calc(100vh - 130px);
-      display: flex;
-      align-items: center;
-      padding: 3rem 2.5rem 4rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Gradient orbs */
-    .hero::after {
-      content: '';
-      position: absolute;
-      top: -15%;
-      right: -10%;
-      width: 700px;
-      height: 700px;
-      background: radial-gradient(circle, rgba(0,229,160,0.08) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-    .hero-content { min-width: 0; }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      max-width: min(480px, 90vw);
-      box-sizing: border-box;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid rgba(0,229,160,0.25);
-      background: rgba(0,229,160,0.06);
-      padding: 0.4rem 1rem;
-      border-radius: 100px;
-      margin-bottom: 1.5rem;
-      animation: fadeUp 0.6s ease both;
-    }
-
-    .hero-badge #heroBadge { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
-
-    .hero-badge::before {
-      content: '';
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      animation: pulse 2s ease infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.7); }
-    }
-
-    .hero-name {
-      font-family: var(--font-display);
-      font-size: clamp(2.8rem, 5vw, 4.5rem);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.5rem;
-      animation: fadeUp 0.6s 0.1s ease both;
-    }
-
-    .hero-name .highlight {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.1rem, 2vw, 1.5rem);
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-      animation: fadeUp 0.6s 0.15s ease both;
-    }
-
-    .hero-desc {
-      font-size: 1.05rem;
-      font-weight: 300;
-      color: var(--muted);
-      max-width: 500px;
-      margin-bottom: 2.5rem;
-      animation: fadeUp 0.6s 0.2s ease both;
-    }
-
-    .hero-desc strong { color: var(--text); font-weight: 500; }
-
-    .hero-actions {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      animation: fadeUp 0.6s 0.25s ease both;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--bg);
-      background: var(--accent);
-      padding: 0.85rem 2rem;
-      border-radius: 100px;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 0 30px rgba(0,229,160,0.2);
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(0,229,160,0.35); }
-
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text);
-      background: transparent;
-      border: 1px solid var(--border);
-      padding: 0.85rem 2rem;
-      border-radius: 100px;
-      text-decoration: none;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* Hero Stats */
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      row-gap: 1.25rem;
-      gap: 2rem;
-      margin-top: 3rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-      animation: fadeUp 0.6s 0.3s ease both;
-    }
-    .stat-item { text-align: left; }
-    .stat-num {
-      font-family: var(--font-display);
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1;
-    }
-    .stat-num span { color: var(--accent); }
-    .stat-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-      margin-top: 0.2rem;
-    }
-
-    /* Hero Right – Profile Visual */
-    .hero-visual {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      animation: fadeIn 0.8s 0.3s ease both;
-      position: relative;
-    }
-
-    .profile-frame {
-      position: relative;
-      width: 280px;
-      height: 280px;
-    }
-
-    .profile-ring {
-      position: absolute;
-      inset: -12px;
-      border-radius: 50%;
-      border: 1.5px solid transparent;
-      background: linear-gradient(135deg, var(--accent), var(--accent2)) border-box;
-      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: destination-out;
-      mask-composite: exclude;
-      animation: spin 8s linear infinite;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .profile-img-wrap {
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      overflow: hidden;
-      background: var(--surface2);
-      border: 2px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 5rem;
-    }
-
-    .profile-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* Floating badges around profile */
-    .float-badge {
-      position: absolute;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.6rem 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      white-space: nowrap;
-      backdrop-filter: blur(10px);
-    }
-
-    .float-badge .dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-    }
-
-    .badge-1 { top: 10px; right: -60px; animation: float 4s ease-in-out infinite; }
-    .badge-1 .dot { background: var(--accent); }
-    .badge-2 { bottom: 20px; right: -70px; animation: float 4s 1.5s ease-in-out infinite; }
-    .badge-2 .dot { background: var(--accent2); }
-    .badge-3 { bottom: 30px; left: -70px; animation: float 4s 0.8s ease-in-out infinite; }
-    .badge-3 .dot { background: var(--accent3); }
-    .badge-4 { top: 30px; left: -60px; animation: float 4s 2s ease-in-out infinite; }
-    .badge-4 .dot { background: #e879f9; }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-
-    /* Tech stack pills */
-    .tech-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      justify-content: center;
-      margin-top: 2rem;
-      max-width: 340px;
-    }
-
-    .tech-pill {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      padding: 0.3rem 0.8rem;
-      border-radius: 100px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      background: var(--surface);
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .tech-pill:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* ─── SECTION WRAPPER ───────────────────────── */
-    section { padding: 6rem 2.5rem; }
-    .container { max-width: 1200px; margin: 0 auto; }
-
-    .section-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 3.5vw, 2.8rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: 1.25rem;
-    }
-
-    /* ─── ABOUT ─────────────────────────────────── */
-    .about { background: var(--surface); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: start;
-    }
-
-    .about-text p {
-      font-size: 1.05rem;
-      color: var(--muted);
-      margin-bottom: 1.25rem;
-      font-weight: 300;
-    }
-    .about-text p strong { color: var(--text); font-weight: 500; }
-
-    .about-highlights {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
-    .highlight-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      padding: 1.25rem;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      transition: border-color 0.2s;
-    }
-    .highlight-item:hover { border-color: rgba(0,229,160,0.3); }
-
-    .hi-icon {
-      font-size: 1.4rem;
-      min-width: 2.5rem;
-      text-align: center;
-      margin-top: 0.1rem;
-    }
-    .hi-title {
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--text);
-      margin-bottom: 0.2rem;
-    }
-    .hi-sub { font-size: 0.82rem; color: var(--muted); }
-
-    /* Socials */
-    .socials-block { margin-top: 2rem; }
-    .socials-title {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-    .socials-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .social-link {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.9rem 1.25rem;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .social-link:hover { border-color: var(--accent); color: var(--accent); }
-    .social-icon { font-size: 1.1rem; width: 1.5rem; text-align: center; }
-    .social-handle { font-size: 0.78rem; color: var(--muted); margin-left: auto; }
-
-    /* Info cards */
-    .info-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .info-card {
-      padding: 1.25rem;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-    .info-card-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.3rem;
-    }
-    .info-card-value {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    /* ─── SKILLS OVERVIEW ──────────────────────── */
-    .skills-section { background: var(--bg); }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .skill-card {
-      padding: 2rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      transition: border-color 0.25s, transform 0.25s;
-    }
-    .skill-card:hover { border-color: rgba(0,229,160,0.3); transform: translateY(-4px); }
-
-    .skill-card-icon {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-    }
-    .skill-card-title {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.75rem;
-    }
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-    .skill-tag {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      background: rgba(255,255,255,0.05);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    /* ─── ACHIEVEMENTS ─────────────────────────── */
-    .achievements { background: var(--surface); }
-
-    .achiev-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .achiev-card {
-      min-width: 0;
-      padding: 2rem 1.5rem;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      text-align: center;
-      transition: border-color 0.25s;
-    }
-    .achiev-card:hover { border-color: rgba(0,229,160,0.35); }
-
-    .achiev-icon { font-size: 2.2rem; margin-bottom: 1rem; }
-    .achiev-num {
-      font-family: var(--font-display);
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 0.25rem;
-    }
-    .achiev-label { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
-
-    /* Competition cards */
-    .comp-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    .comp-card {
-      padding: 1.75rem;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      transition: border-color 0.25s;
-    }
-    .comp-card:hover { border-color: rgba(14,165,233,0.4); }
-
-    .comp-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1rem;
-    }
-    .comp-medal {
-      font-size: 1.8rem;
-    }
-    .comp-year {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      background: var(--surface);
-      padding: 0.3rem 0.7rem;
-      border-radius: 100px;
-      border: 1px solid var(--border);
-    }
-    .comp-name {
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.4rem;
-    }
-    .comp-result {
-      font-size: 0.82rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-    .comp-detail { font-size: 0.8rem; color: var(--muted); }
-
-    /* ─── CTA ───────────────────────────────────── */
-    .cta-section {
-      background: var(--bg);
-      text-align: center;
-    }
-
-    .cta-box {
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 4rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      position: relative;
-      overflow: hidden;
-    }
-    .cta-box::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle at 50% 50%, rgba(0,229,160,0.05) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    .cta-label { color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
-    .cta-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 3vw, 2.4rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 1rem;
-    }
-    .cta-sub { font-size: 1rem; color: var(--muted); margin-bottom: 2rem; }
-
-    .cta-actions {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    /* ─── FOOTER ────────────────────────────────── */
-    footer {
-      padding: 2rem 2.5rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .footer-brand {
-      font-family: var(--font-display);
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .footer-brand span { color: var(--accent); }
-    .footer-copy { font-size: 0.78rem; color: var(--muted); }
-    .footer-links { display: flex; gap: 1.5rem; }
-    .footer-links a { font-size: 0.78rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--accent); }
-
-    /* ─── ANIMATIONS ─────────────────────────────── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    /* Scroll reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* ─── RESPONSIVE ────────────────────────────── */
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-visual { display: none; }
-      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
-      .skills-grid { grid-template-columns: 1fr 1fr; }
-      .achiev-grid { grid-template-columns: 1fr 1fr; }
-      .comp-grid { grid-template-columns: 1fr; }
-      nav { padding: 1rem 1.5rem; }
-      .nav-links { gap: 1.5rem; }
-    }
-
-    @media (max-width: 600px) {
-      nav .nav-links { display: none; }
-      section { padding: 4rem 1.5rem; }
-      .skills-grid { grid-template-columns: 1fr; }
-      .achiev-grid { grid-template-columns: 1fr 1fr; }
-      .info-cards { grid-template-columns: 1fr; }
-      .role-switch { margin-top: 56px; padding: 0.75rem 1.5rem; }
-      .role-switch-label { width: 100%; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Papa Seydou WANE — Data Analyst & ingénieur IA · Consultant et formateur</title>
+  <meta name="description" content="Data Analyst et ingénieur IA basé au Sénégal. Consultance data & IA générative, missions et contrats, formations Excel, Power BI, Python, Machine Learning et IA. Assistant IA en production auprès de 10 000+ utilisateurs.">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="canonical" href="https://portfolio-seydouwane.onrender.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Papa Seydou WANE">
+  <meta property="og:title" content="Papa Seydou WANE — Data Analyst & ingénieur IA">
+  <meta property="og:description" content="Consultance data & IA, missions, formations. Des données fiables, une IA utile, des équipes autonomes.">
+  <meta property="og:url" content="https://portfolio-seydouwane.onrender.com/">
+  <meta property="og:image" content="https://portfolio-seydouwane.onrender.com/assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="preload" as="image" href="assets/img/portrait-960.webp" type="image/webp">
+  <link rel="stylesheet" href="css/site.css">
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('psw-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;}catch(e){d.dataset.theme='light';}})();</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script defer src="js/site.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Papa Seydou WANE",
+    "jobTitle": "Data Analyst & ingénieur IA — consultant et formateur",
+    "url": "https://portfolio-seydouwane.onrender.com/",
+    "image": "https://portfolio-seydouwane.onrender.com/assets/img/avatar-480.jpg",
+    "email": "mailto:papaseydou.wane@unchk.edu.sn",
+    "address": { "@type": "PostalAddress", "addressLocality": "Mbour", "addressCountry": "SN" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Université Numérique Cheikh Hamidou Kane" },
+    "knowsLanguage": ["fr", "en"],
+    "knowsAbout": ["Data Analytics", "Business Intelligence", "Power BI", "SQL", "Python", "Machine Learning", "IA générative", "RAG", "Data Engineering"],
+    "sameAs": [
+      "https://www.linkedin.com/in/papa-seydou-wane-37abaa1a1/",
+      "https://github.com/SeydouWane",
+      "https://www.kaggle.com/papaseydouwane",
+      "https://zindi.africa/users/PapaSeydouWANE"
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
 
-  <!-- ── NAV ─────────────────────────────────── -->
-  <nav>
-    <a href="index.html" class="nav-logo">PSW<span>.</span></a>
-    <ul class="nav-links">
-      <li><a href="index.html">Accueil</a></li>
-      <li><a href="resume.html">CV</a></li>
-      <li><a href="projects.html">Projets</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <a href="contact.html" class="nav-cta">Travaillons ensemble</a>
-  </nav>
-
-  <!-- ── ROLE SWITCH ─────────────────────────── -->
-  <div class="role-switch" id="roleSwitch">
-    <span class="role-switch-label">Je consulte ce profil en tant que :</span>
-    <div class="role-pills">
-      <button class="role-pill active" data-role="all">Vue complète</button>
-      <button class="role-pill" data-role="fullstack">Dev Full Stack Python</button>
-      <button class="role-pill" data-role="data-analyst">Data Analyst</button>
-      <button class="role-pill" data-role="bi">Business Analyst BI</button>
-      <button class="role-pill" data-role="data-scientist">Data Scientist</button>
-      <button class="role-pill" data-role="data-engineer">Data Engineer</button>
-    </div>
-  </div>
-
-  <!-- ── HERO ────────────────────────────────── -->
-  <section class="hero">
-    <div class="hero-grid">
-      <div class="hero-content">
-        <div class="hero-badge"><span id="heroBadge">Disponible · Sénégal 🇸🇳</span></div>
-        <h1 class="hero-name">
-          Papa Seydou<br>
-          <span class="highlight">WANE</span>
-        </h1>
-        <p class="hero-title" id="heroTitle">Développeur Python · Data Analyst · Data Scientist</p>
-        <p class="hero-desc" id="heroDesc">
-          Je construis des <strong>solutions intelligentes</strong> à l'intersection du Big Data, de l'IA et de la visualisation. Passionné par l'impact technologique en <strong>Afrique</strong>.
-        </p>
-        <div class="hero-actions">
-          <a href="resume.html" class="btn-primary">
-            Voir mon CV ↗
-          </a>
-          <a href="projects.html" class="btn-ghost">
-            Mes projets
-          </a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <div class="stat-num">5<span>+</span></div>
-            <div class="stat-label">ans d'expérience</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">20<span>+</span></div>
-            <div class="stat-label">projets livrés</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">3<span>ème</span></div>
-            <div class="stat-label">au Sénégal – Zindi</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">1<span>er</span></div>
-            <div class="stat-label">Huawei ICT Sénégal</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="profile-frame">
-          <div class="profile-ring"></div>
-          <div class="profile-img-wrap">
-            <img src="assets/test.png" alt="Papa Seydou WANE" onerror="this.style.display='none'; this.parentElement.innerHTML='👤'" />
-          </div>
-          <div class="float-badge badge-1">
-            <div class="dot"></div>
-            Python · ML
-          </div>
-          <div class="float-badge badge-2">
-            <div class="dot"></div>
-            Power BI
-          </div>
-          <div class="float-badge badge-3">
-            <div class="dot"></div>
-            Deep Learning
-          </div>
-          <div class="float-badge badge-4">
-            <div class="dot"></div>
-            NLP · LLM
-          </div>
-        </div>
-        <div class="tech-cloud">
-          <span class="tech-pill" data-roles="fullstack data-analyst bi data-scientist data-engineer">Python</span>
-          <span class="tech-pill" data-roles="data-scientist">PyTorch</span>
-          <span class="tech-pill" data-roles="data-scientist">TensorFlow</span>
-          <span class="tech-pill" data-roles="data-scientist">Scikit-learn</span>
-          <span class="tech-pill" data-roles="data-analyst bi">Power BI</span>
-          <span class="tech-pill" data-roles="fullstack">Flask</span>
-          <span class="tech-pill" data-roles="fullstack data-engineer">FastAPI</span>
-          <span class="tech-pill" data-roles="fullstack data-engineer">PostgreSQL</span>
-          <span class="tech-pill" data-roles="data-engineer">Spark</span>
-          <span class="tech-pill" data-roles="data-engineer">Hadoop</span>
-          <span class="tech-pill" data-roles="data-engineer">AWS</span>
-          <span class="tech-pill" data-roles="data-engineer">Huawei Cloud</span>
-        </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Papa Seydou WANE — accueil">
+        <span class="brand-mark" aria-hidden="true">PS</span>
+        <span class="brand-text"><strong>Papa Seydou WANE</strong><span>Data &amp; IA · Consultant</span></span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="#services">Services</a></li>
+          <li><a href="projects.html">Réalisations</a></li>
+          <li><a href="formations.html">Formations</a></li>
+          <li><a href="resume.html">Parcours</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="nav-cta-mobile"><a class="btn btn--primary btn--block" href="#contact">Discutons de votre projet</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Changer de thème">
+          <svg class="i i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="i i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm header-cta" href="#contact">Discutons de votre projet</a>
+        <button class="icon-btn menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Ouvrir le menu">
+          <svg class="i i-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="i i-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ── ABOUT ────────────────────────────────── -->
-  <section class="about">
-    <div class="container">
-      <div class="about-grid">
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
         <div>
-          <p class="section-label">À propos</p>
-          <h2 class="section-title">Construire l'IA<br>au service de l'Afrique</h2>
+          <span class="status"><span class="status-dot" aria-hidden="true"></span>Disponible · consultance, missions &amp; formations</span>
+          <h1 class="hero-title" id="hero-title">Des données fiables, une IA <em>utile</em>, des équipes autonomes.</h1>
+          <p class="hero-sub">Je suis <strong>Papa Seydou WANE</strong>, Data Analyst et ingénieur IA. J'aide les organisations à fiabiliser leurs données, à piloter par les indicateurs et à mettre en production des solutions d'IA générative, puis je forme leurs équipes pour qu'elles prennent le relais.</p>
+          <div class="hero-cta">
+            <a class="btn btn--primary btn--lg" href="#contact">Discutons de votre projet <svg class="i i--move" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn--ghost btn--lg" href="projects.html">Voir mes réalisations</a>
+          </div>
+          <ul class="hero-meta">
+            <li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Mbour, Sénégal · sur site ou à distance</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>Français · English</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Réponse sous 24 h</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="portrait">
+            <picture>
+              <source type="image/webp" srcset="assets/img/portrait-560.webp 560w, assets/img/portrait-960.webp 960w" sizes="(max-width: 960px) 400px, 440px">
+              <img src="assets/img/portrait-960.jpg" width="960" height="1198" alt="Portrait de Papa Seydou WANE" fetchpriority="high">
+            </picture>
+          </div>
+          <div class="float-card float-card--kpi" aria-hidden="true">
+            <div class="mono-label">Assistant IA · en production</div>
+            <div class="kpi-value">10&nbsp;000+<small>utilisateurs</small></div>
+            <div class="kpi-bars"><span style="height:28%"></span><span style="height:36%"></span><span style="height:34%"></span><span style="height:50%"></span><span style="height:58%"></span><span style="height:66%"></span><span style="height:84%"></span><span style="height:100%"></span></div>
+          </div>
+          <div class="float-card float-card--pub" aria-hidden="true">
+            <span class="pub-icon"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span>
+            <span class="pub-text"><strong>SenTumorNet</strong><span>Publié chez Springer · 2026</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRUST ============ -->
+    <section class="trust" aria-label="Organisations avec lesquelles j'ai travaillé">
+      <div class="container trust-inner">
+        <span class="mono-label trust-label">Ils m'ont fait confiance</span>
+        <ul class="trust-list">
+          <li>FORCE-N</li>
+          <li>UNCHK</li>
+          <li>Fondation Mastercard</li>
+          <li>Africa Blue Interaction</li>
+          <li>LASPAD · UGB</li>
+          <li>GrowAcademy</li>
+          <li>ISM</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ COLLABORER ============ -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Travailler ensemble</span>
+          <h2 class="h-section" id="services-title">Trois façons de <em>collaborer</em>.</h2>
+          <p class="lead">Une mission ponctuelle, un renfort durable dans votre équipe ou une montée en compétences : je m'adapte à votre besoin et à votre façon de travailler.</p>
+        </div>
+
+        <div class="engage-grid">
+          <article class="engage-card engage-card--featured reveal">
+            <div class="engage-top">
+              <span class="engage-icon"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg></span>
+              <span class="badge">Forfait ou régie</span>
+            </div>
+            <h3>Consultance Data &amp; IA</h3>
+            <p>Un besoin précis, un livrable clair. J'interviens du cadrage à la mise en production, puis je documente pour que vos équipes restent autonomes.</p>
+            <ul class="checklist">
+              <li><strong>Diagnostic</strong> de vos données et de vos indicateurs</li>
+              <li>Pipelines, tableaux de bord, API ou <strong>assistant IA</strong> livrés en production</li>
+              <li>Documentation et <strong>transfert</strong> de compétences</li>
+            </ul>
+            <a class="btn btn--accent" href="contact.html?objet=consultance">Demander un devis <svg class="i i--move" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </article>
+
+          <article class="engage-card reveal">
+            <div class="engage-top">
+              <span class="engage-icon"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+              <span class="badge badge--neutral">CDD · CDI · freelance</span>
+            </div>
+            <h3>Mission ou contrat</h3>
+            <p>Un renfort qui s'intègre vite à votre équipe, sur site ou à distance, sur un poste data ou IA.</p>
+            <ul class="checklist">
+              <li>Data Analyst / BI, Data Scientist, Data Engineer, développeur Python</li>
+              <li>Opérationnel rapidement : <strong>SQL, Python, Power BI, Docker</strong></li>
+              <li>Habitué aux projets <strong>multi-partenaires</strong> (programmes, entreprises, recherche)</li>
+            </ul>
+            <div class="card-foot">
+              <a class="btn btn--primary" href="contact.html?objet=mission">Proposer une mission</a>
+              <a class="link-arrow" href="contact.html?objet=mission&amp;demande=cv">Demander mon CV <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </article>
+
+          <article class="engage-card reveal">
+            <div class="engage-top">
+              <span class="engage-icon"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span>
+              <span class="badge badge--neutral">Présentiel · en ligne</span>
+            </div>
+            <h3>Formation &amp; coaching</h3>
+            <p>Des équipes qui deviennent autonomes sur la donnée et l'IA, à partir de leurs propres cas d'usage.</p>
+            <ul class="checklist">
+              <li>Excel &amp; Power BI, Python pour la data, SQL</li>
+              <li>Machine Learning et <strong>IA générative</strong> appliqués</li>
+              <li>Déjà formé pour <strong>GrowAcademy, UNCHK, ISM, FORCE-N</strong></li>
+            </ul>
+            <div class="card-foot">
+              <a class="btn btn--primary" href="formations.html">Voir le catalogue</a>
+              <a class="link-arrow" href="contact.html?objet=formation&amp;demande=formation">Programme sur mesure <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ METRICS ============ -->
+    <section class="metrics section--tight" aria-label="Chiffres clés">
+      <div class="container metrics-grid">
+        <div class="metric reveal">
+          <div class="metric-value"><span data-count="10000">10&nbsp;000</span><span class="unit">+</span></div>
+          <p class="metric-label">utilisateurs de l'assistant IA que j'ai mis en production</p>
+        </div>
+        <div class="metric reveal">
+          <div class="metric-value"><span data-count="800">800</span><span class="unit">+</span></div>
+          <p class="metric-label">porteurs de projets financés via la plateforme FODE et son module IA</p>
+        </div>
+        <div class="metric reveal">
+          <div class="metric-value"><span data-count="2">2</span></div>
+          <p class="metric-label">publications scientifiques (Springer, OpenReview)</p>
+        </div>
+        <div class="metric reveal">
+          <div class="metric-value">3<sup class="unit">e</sup></div>
+          <p class="metric-label">au Sénégal sur Zindi · 2<sup>e</sup> national Huawei ICT Competition</p>
+        </div>
+        <div class="metric reveal">
+          <div class="metric-value"><span data-count="10">10</span><span class="unit">+</span></div>
+          <p class="metric-label">certifications : Oracle, NVIDIA, AWS, X-Road, PMI…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERTISES ============ -->
+    <section class="section" id="expertises" aria-labelledby="expertises-title">
+      <div class="container expertise-layout">
+        <div class="expertise-intro reveal">
+          <span class="eyebrow">Expertises</span>
+          <h2 class="h-section" id="expertises-title">Toute la chaîne de la donnée, <em>de la collecte à l'IA</em>.</h2>
+          <p class="lead">Je relie l'ingénierie, l'analyse et l'IA : des données propres en amont, des indicateurs partagés au milieu, et des modèles utiles en bout de chaîne.</p>
+          <div><a class="link-arrow" href="resume.html">Voir mon parcours détaillé <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        </div>
+
+        <div class="expertise-list">
+          <article class="expertise reveal">
+            <span class="expertise-num">01</span>
+            <div>
+              <h3>Data Analytics &amp; Business Intelligence</h3>
+              <p>Transformer des données dispersées en indicateurs fiables, définis une seule fois et partagés par toute l'organisation.</p>
+              <div class="chips">
+                <span class="chip chip--accent">Modèle de données</span>
+                <span class="chip chip--accent">Tableaux de bord KPI</span>
+                <span class="chip chip--accent">Reporting automatisé</span>
+                <span class="chip chip--accent">Couche sémantique</span>
+              </div>
+              <p class="stack-line">SQL avancé · PostgreSQL · Power BI · Looker / LookML · Excel · pandas</p>
+            </div>
+          </article>
+
+          <article class="expertise reveal">
+            <span class="expertise-num">02</span>
+            <div>
+              <h3>IA générative &amp; assistants LLM</h3>
+              <p>Des assistants qui répondent à partir de vos documents, avec des garde-fous pour protéger vos utilisateurs et vos données.</p>
+              <div class="chips">
+                <span class="chip chip--accent">Chatbot RAG</span>
+                <span class="chip chip--accent">Scoring &amp; classement IA</span>
+                <span class="chip chip--accent">Extraction de documents</span>
+                <span class="chip chip--accent">Garde-fous LLM</span>
+              </div>
+              <p class="stack-line">LLM · RAG · embeddings FR (BGE-m3) · reranking · FAISS / ChromaDB / pgvector · OCR · FastAPI</p>
+            </div>
+          </article>
+
+          <article class="expertise reveal">
+            <span class="expertise-num">03</span>
+            <div>
+              <h3>Machine Learning &amp; recherche appliquée</h3>
+              <p>Des modèles prédictifs évalués rigoureusement, de l'expérimentation à la production, avec un suivi dans la durée.</p>
+              <div class="chips">
+                <span class="chip chip--accent">Modèles prédictifs</span>
+                <span class="chip chip--accent">Vision par ordinateur</span>
+                <span class="chip chip--accent">Pipelines reproductibles</span>
+                <span class="chip chip--accent">Suivi de dérive</span>
+              </div>
+              <p class="stack-line">scikit-learn · XGBoost · PyTorch · TensorFlow · MLflow · DVC · Docker</p>
+            </div>
+          </article>
+
+          <article class="expertise reveal">
+            <span class="expertise-num">04</span>
+            <div>
+              <h3>Data Engineering &amp; intégration</h3>
+              <p>Des flux de données propres, sécurisés et documentés entre vos systèmes et ceux de vos partenaires.</p>
+              <div class="chips">
+                <span class="chip chip--accent">Pipelines ETL</span>
+                <span class="chip chip--accent">API REST</span>
+                <span class="chip chip--accent">Interopérabilité X-Road</span>
+                <span class="chip chip--accent">Contrôles qualité</span>
+              </div>
+              <p class="stack-line">Python · FastAPI · PostgreSQL · Docker · Keycloak (OAuth2) · X-Road · UBL 2.1</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CASE STUDIES ============ -->
+    <section class="section section--alt" id="realisations" aria-labelledby="cases-title">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div style="display:grid; gap:18px;">
+            <span class="eyebrow">Réalisations</span>
+            <h2 class="h-section" id="cases-title">Des projets <em>en production</em>, pas des maquettes.</h2>
+          </div>
+          <a class="btn btn--ghost" href="projects.html">Toutes les réalisations <svg class="i i--move" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+
+        <div class="cases">
+          <!-- Assistant FORCE-N -->
+          <article class="case reveal">
+            <div class="case-visual" aria-hidden="true">
+              <div class="mock">
+                <div class="mock-bar"><i></i><i></i><i></i><span>assistant · force-n</span></div>
+                <div class="mock-body">
+                  <div class="msg msg--user">Comment s'inscrire à une formation du programme ?</div>
+                  <div class="msg msg--bot">Les inscriptions se font en ligne, via le formulaire officiel. Voici les étapes et les pièces à préparer…
+                    <div class="msg-sources"><span>Guide du programme</span><span>FAQ officielle</span></div>
+                  </div>
+                  <div class="msg msg--user">Et si je n'ai pas encore de diplôme ?</div>
+                  <div class="typing"><i></i><i></i><i></i></div>
+                </div>
+                <div class="mock-foot"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Garde-fous actifs · données personnelles masquées</div>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="case-meta"><span class="project-cat">IA générative · FORCE-N</span><span class="badge badge--live">En production</span></div>
+              <h3>Assistant conversationnel LLM + RAG pour un programme national</h3>
+              <p>Pour le programme FORCE-N (UNCHK × Fondation Mastercard), j'ai conçu et mis en production un assistant qui répond aux utilisateurs à partir des documents officiels du programme.</p>
+              <div class="case-facts">
+                <div><div class="fact-value">10&nbsp;000+</div><div class="fact-label">utilisateurs</div></div>
+                <div><div class="fact-value">RAG</div><div class="fact-label">plutôt que fine-tuning</div></div>
+                <div><div class="fact-value">Docker</div><div class="fact-label">exposé via FastAPI</div></div>
+              </div>
+              <ul class="checklist">
+                <li>Chunking, <strong>embeddings français</strong>, indexation vectorielle et reranking</li>
+                <li>Garde-fous : injection de prompt, <strong>masquage des données personnelles</strong>, gestion des échecs</li>
+                <li>Traitement de documents hétérogènes : PDF scannés, Word, OCR</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- FireSync -->
+          <article class="case reveal">
+            <div class="case-visual" aria-hidden="true">
+              <div class="mock" style="max-width:460px;">
+                <div class="mock-bar"><i></i><i></i><i></i><span>firesync sahel · saison des feux</span></div>
+                <div class="mock-body">
+                  <svg class="mini-chart" viewBox="0 0 440 230" role="presentation">
+                    <line class="grid" x1="30" y1="40" x2="420" y2="40"/>
+                    <line class="grid" x1="30" y1="90" x2="420" y2="90"/>
+                    <line class="grid" x1="30" y1="140" x2="420" y2="140"/>
+                    <line class="axis" x1="30" y1="190" x2="420" y2="190"/>
+                    <path class="area" d="M30 186 C 70 180, 100 150, 130 110 S 185 36, 215 44 S 280 140, 330 160 L330 190 L30 190 Z"/>
+                    <path class="line" d="M30 186 C 70 180, 100 150, 130 110 S 185 36, 215 44 S 280 140, 330 160"/>
+                    <path class="line-2" d="M330 160 C 355 168, 385 178, 415 184"/>
+                    <line class="axis" x1="330" y1="30" x2="330" y2="190" stroke-dasharray="3 4"/>
+                    <text x="30" y="210">OCT</text><text x="122" y="210">DÉC</text><text x="214" y="210">FÉV</text><text x="306" y="210">AVR</text>
+                    <text x="338" y="44">+4 SEM.</text>
+                  </svg>
+                </div>
+                <div class="mock-foot"><svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg>Saison type sur 25 ans · prévision IA à 4 semaines</div>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="case-meta"><span class="project-cat">Machine Learning · géospatial</span><span class="badge">NASA Space Apps · Dakar</span></div>
+              <h3>FireSync Sahel : le calendrier des feux harmonisé sur 25 ans</h3>
+              <p>Une plateforme qui fusionne les détections satellites MODIS et VIIRS en une série unique, puis calcule pour n'importe quelle zone la saison type des feux et une prévision à 4 semaines.</p>
+              <div class="case-facts">
+                <div><div class="fact-value">25 ans</div><div class="fact-label">de données satellites harmonisées</div></div>
+                <div><div class="fact-value">4 sem.</div><div class="fact-label">de prévision IA par département</div></div>
+                <div><div class="fact-value">FR · EN</div><div class="fact-label">plateforme bilingue</div></div>
+              </div>
+              <ul class="checklist">
+                <li>Début, pic et fin de saison, semaines critiques et <strong>incertitude à 90 % validée</strong></li>
+                <li>Zones « où agir en priorité » et <strong>alerte SMS / WhatsApp</strong> prête à transmettre</li>
+                <li>Espaces public, pro et admin · exports CSV / GeoJSON · bulletins FR / EN</li>
+              </ul>
+              <div class="case-links">
+                <a class="btn btn--primary" href="https://firesyncsahel.vercel.app" target="_blank" rel="noopener">Voir la plateforme <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- X-Road -->
+          <article class="case reveal">
+            <div class="case-visual" aria-hidden="true">
+              <svg class="xroad" viewBox="0 0 460 340" role="presentation">
+                <path class="ln" d="M156 48 H304"/>
+                <path class="ln" d="M156 292 H304"/>
+                <path class="ln" d="M86 76 L170 141"/>
+                <path class="ln" d="M374 76 L290 141"/>
+                <path class="ln" d="M86 264 L170 199"/>
+                <path class="ln" d="M374 264 L290 199"/>
+                <g class="node"><rect x="16" y="20" width="140" height="56" rx="14"/><text x="32" y="44">Fayma</text><text class="sub" x="32" y="62">SECURITY SERVER</text></g>
+                <g class="node"><rect x="304" y="20" width="140" height="56" rx="14"/><text x="320" y="44">Partenaire</text><text class="sub" x="320" y="62">SECURITY SERVER</text></g>
+                <g class="node"><rect x="16" y="264" width="140" height="56" rx="14"/><text x="32" y="288">Medicis</text><text class="sub" x="32" y="306">SECURITY SERVER</text></g>
+                <g class="node"><rect x="304" y="264" width="140" height="56" rx="14"/><text x="320" y="288">SamaRDV</text><text class="sub" x="320" y="306">SECURITY SERVER</text></g>
+                <g class="node core"><rect x="146" y="141" width="168" height="58" rx="16"/><text x="164" y="166">Central Server</text><text class="sub" x="164" y="185">CA · OCSP · HORODATAGE</text></g>
+                <text class="sub" x="230" y="38" text-anchor="middle" style="fill:var(--muted);font-family:var(--font-mono);font-size:9.5px">FACTURES UBL 2.1</text>
+                <text class="sub" x="230" y="282" text-anchor="middle" style="fill:var(--muted);font-family:var(--font-mono);font-size:9.5px">PATIENTS · RDV</text>
+              </svg>
+            </div>
+            <div class="case-body">
+              <div class="case-meta"><span class="project-cat">Data Engineering · Africa Blue Interaction</span><span class="badge badge--accent">Certifié X-Road</span></div>
+              <h3>Une infrastructure d'interopérabilité sécurisée entre plateformes</h3>
+              <p>Déploiement d'une infrastructure X-Road privée pour faire échanger, de façon sécurisée et traçable, une plateforme de facturation électronique et des systèmes de santé.</p>
+              <div class="case-facts">
+                <div><div class="fact-value">4</div><div class="fact-label">Security Servers déployés</div></div>
+                <div><div class="fact-value">3</div><div class="fact-label">services REST santé exposés</div></div>
+                <div><div class="fact-value">UBL 2.1</div><div class="fact-label">import de factures</div></div>
+              </div>
+              <ul class="checklist">
+                <li>Central Server, CA de test et horodatage <strong>entièrement conteneurisés</strong> sous Docker</li>
+                <li>Middleware <strong>FastAPI</strong> d'import de factures, sécurisé par Keycloak (OAuth2)</li>
+                <li>Intégration Medicis ↔ SamaRDV et <strong>documentation</strong> pour les partenaires</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="demo-strip reveal">
+          <span class="engage-icon"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg></span>
+          <div>
+            <div class="case-meta"><span class="project-cat">Prototype e-gouvernement</span><span class="badge badge--neutral">Démo en ligne</span></div>
+            <h3 style="margin-top:8px;">Renouvellement des cartes d'identité CEDEAO</h3>
+            <p>Un parcours 100 % en ligne : dépôt sans compte, photos prises à la caméra, récépissé à QR code, suivi de la demande et code de retrait par SMS.</p>
+          </div>
+          <a class="btn btn--ghost" href="https://cnirenouvelement.vercel.app/" target="_blank" rel="noopener">Voir le prototype <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MÉTHODE ============ -->
+    <section class="section" id="methode" aria-labelledby="method-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Méthode</span>
+          <h2 class="h-section" id="method-title">Une démarche simple, <em>sans effet tunnel</em>.</h2>
+          <p class="lead">Vous savez à chaque étape ce qui est livré, pourquoi, et comment vos équipes pourront le reprendre.</p>
+        </div>
+        <ol class="steps" style="list-style:none; padding:0;">
+          <li class="step reveal">
+            <span class="step-num">01</span>
+            <h3>Cadrer</h3>
+            <p>Un échange de 30 minutes pour comprendre l'enjeu, les données disponibles et la décision à éclairer.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">02</span>
+            <h3>Fiabiliser</h3>
+            <p>Collecte, nettoyage, contrôles qualité et modélisation : on part de données dignes de confiance.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">03</span>
+            <h3>Construire</h3>
+            <p>Tableau de bord, modèle, API ou assistant IA, livrés par itérations courtes et validés avec vous.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">04</span>
+            <h3>Transmettre</h3>
+            <p>Mise en production, documentation et formation de vos équipes pour qu'elles soient autonomes.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FORMATION ============ -->
+    <section class="section" id="formation" aria-labelledby="training-title" style="padding-top:0;">
+      <div class="container">
+        <div class="band reveal">
+          <div>
+            <span class="eyebrow">Formateur Data &amp; IA</span>
+            <h2 class="h-section" id="training-title" style="margin-top:18px;">Former vos équipes à la donnée, <em>par la pratique</em>.</h2>
+            <p class="lead" style="margin-top:18px;">Des formations construites à partir de cas réels, pour des équipes métier comme pour des profils techniques : on apprend en produisant de vrais livrables.</p>
+            <div class="band-actions">
+              <a class="btn btn--light" href="formations.html">Découvrir les formations <svg class="i i--move" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              <a class="btn btn--outline-light" href="contact.html?objet=formation&amp;demande=formation">Demander un programme</a>
+            </div>
+            <div class="band-orgs">
+              <span class="mono-label">Déjà formé pour</span>
+              <ul><li>GrowAcademy</li><li>UNCHK</li><li>ISM</li><li>FORCE-N</li></ul>
+            </div>
+          </div>
+          <ol class="module-list">
+            <li><span class="n">01</span><div><strong>Excel &amp; Power BI orientés métier</strong><span>Préparer, modéliser et restituer des KPI utiles</span></div></li>
+            <li><span class="n">02</span><div><strong>Python pour l'analyse de données</strong><span>pandas, visualisation, automatisation de rapports</span></div></li>
+            <li><span class="n">03</span><div><strong>Statistique &amp; reporting décisionnel</strong><span>Relier l'analyse à la décision</span></div></li>
+            <li><span class="n">04</span><div><strong>Machine Learning appliqué</strong><span>Du jeu de données au modèle en production</span></div></li>
+            <li><span class="n">05</span><div><strong>IA générative &amp; RAG</strong><span>Usages, limites, garde-fous et données personnelles</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RECHERCHE & DISTINCTIONS ============ -->
+    <section class="section section--alt" id="recherche" aria-labelledby="research-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Recherche &amp; distinctions</span>
+          <h2 class="h-section" id="research-title">Une rigueur <em>éprouvée</em> par la recherche et la compétition.</h2>
+        </div>
+        <div class="research-grid">
+          <div class="card reveal">
+            <span class="mono-label">Publications scientifiques</span>
+            <div style="margin-top:20px;">
+              <article class="pub">
+                <div class="case-meta"><span class="badge">Springer · 2026</span><span class="badge badge--neutral">Chapitre d'ouvrage</span></div>
+                <h3>SenTumorNet: A Lightweight 3D U-Net Model for Brain Tumor Segmentation in Sub-Saharan African MRI Data</h3>
+                <p class="pub-authors">Wane, P. S. et al. · DOI 10.1007/978-3-032-16365-3_19</p>
+                <p>Un modèle 3D U-Net allégé pour segmenter les gliomes sur IRM, pensé pour des environnements à ressources limitées.</p>
+              </article>
+              <article class="pub">
+                <div class="case-meta"><span class="badge">OpenReview</span><span class="badge badge--neutral">Jeu de données</span></div>
+                <h3>SKDrepaData: A Multisite West African Blood Smear Dataset for Automated Sickle Cell Disease Detection and Classification</h3>
+                <p class="pub-authors">Baldé A., Sall O., Okalas Ossami D. D., … Wane P. S.</p>
+                <p>1&nbsp;861 images de frottis sanguins, 33&nbsp;832 cellules annotées sur 3 sites cliniques · kappa de Fleiss de 0,90.</p>
+              </article>
+              <article class="pub">
+                <div class="case-meta"><span class="badge badge--accent">2026 – 2029</span><span class="badge badge--neutral">Doctorat en cours</span></div>
+                <h3>Système intelligent multimodal de diagnostic automatisé des maladies hématologiques</h3>
+                <p class="pub-authors">École doctorale · Université Assane Seck de Ziguinchor</p>
+                <p>Analyse conjointe d'images microscopiques de cellules sanguines et de données cliniques.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <div class="award-photo">
+              <blockquote>« J'ai représenté le Sénégal à la finale régionale en Tunisie. »<cite>Huawei ICT Competition 2024</cite></blockquote>
+              <img src="assets/img/huawei-ict.webp" width="272" height="439" alt="Papa Seydou WANE tenant le panneau Huawei ICT Academy" loading="lazy">
+            </div>
+            <div class="awards">
+              <div class="award">
+                <div class="award-rank">2<sup>e</sup></div>
+                <div>
+                  <h3>Huawei ICT Competition · Cloud Track 2024</h3>
+                  <p>1<sup>er</sup> ex-aequo à l'examen préliminaire, 2<sup>e</sup> à la finale nationale, représentant du Sénégal en Tunisie.</p>
+                  <a class="link-arrow" href="https://youtube.com/clip/UgkxXdacPRyWwfriz3VOkkBLTN4PwAQDVp0G?si=5Ba9CU5s6WSQQOyX" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Félicitations lors de la remise des diplômes</a>
+                </div>
+              </div>
+              <div class="award">
+                <div class="award-rank">3<sup>e</sup></div>
+                <div>
+                  <h3>Zindi · classement Sénégal</h3>
+                  <p>3<sup>e</sup> au Sénégal sur la plateforme africaine de compétitions de data science (janvier 2025).</p>
+                </div>
+              </div>
+              <div class="award">
+                <div class="award-rank">17<sup>e</sup></div>
+                <div>
+                  <h3>Deep Learning Indaba 2024</h3>
+                  <p>17<sup>e</sup> au hackathon LLM en individuel, 23<sup>e</sup> au challenge NLP en équipe.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ À PROPOS ============ -->
+    <section class="section" id="apropos" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="reveal">
+          <span class="eyebrow">À propos</span>
+          <div class="about-head" style="margin-top:22px;">
+            <picture>
+              <source type="image/webp" srcset="assets/img/avatar-480.webp">
+              <img class="avatar" src="assets/img/avatar-480.jpg" width="76" height="76" alt="" loading="lazy">
+            </picture>
+            <h2 class="h-section" id="about-title" style="font-size:clamp(1.8rem,3.4vw,2.6rem);">Rendre la donnée <em>utile</em>.</h2>
+          </div>
           <div class="about-text">
-            <p>
-              Natif de <strong>Mbour, Sénégal</strong>, je suis titulaire d'un Master en Big Data Analytics de l'Université Numérique Cheikh Hamidou Kane. Ma passion : transformer les données brutes en solutions concrètes et impactantes.
-            </p>
-            <p>
-              J'interviens sur toute la chaîne de valeur de la donnée : de la <strong>collecte et l'ingestion</strong> jusqu'à la <strong>modélisation IA</strong> et la <strong>visualisation</strong>, en passant par le développement de plateformes web avec Python.
-            </p>
-            <p>
-              Compétiteur sur <strong>Zindi</strong> (3ème au Sénégal), participant à <strong>Deep Learning Indaba 2024</strong> et lauréat <strong>Huawei ICT Competition</strong>, je pousse constamment mes limites dans l'écosystème IA mondial.
-            </p>
-            <p>
-              Formateur engagé, j'ai accompagné des <strong>dizaines de jeunes</strong> (dont des femmes via GROW ACADEMY) à maîtriser Excel, Power BI et Python pour décrocher leur autonomie numérique.
-            </p>
+            <p>Originaire de <strong>Mbour</strong>, je suis titulaire d'un <strong>Master Big Data Analytics</strong> (UNCHK) et doctorant à l'Université Assane Seck de Ziguinchor, où je travaille sur le diagnostic automatisé des maladies hématologiques par IA multimodale.</p>
+            <p>Mon fil rouge : que la donnée serve vraiment, que ce soit dans un tableau de bord qui éclaire une décision, dans un assistant IA utilisé par des milliers de personnes ou dans une salle de formation.</p>
+            <p>J'aime les projets à impact, en Afrique et au-delà, et les équipes qui veulent comprendre ce qu'on construit pour elles.</p>
           </div>
+          <dl class="facts">
+            <div><dt>Basé à</dt><dd>Mbour, Sénégal</dd></div>
+            <div><dt>Intervention</dt><dd>Sur site ou à distance</dd></div>
+            <div><dt>Langues</dt><dd>Français · Anglais</dd></div>
+            <div><dt>Formation</dt><dd>Master Big Data · Doctorant</dd></div>
+          </dl>
+        </div>
 
-          <div class="about-highlights">
-            <div class="highlight-item">
-              <div class="hi-icon">🎓</div>
-              <div>
-                <div class="hi-title">Master Big Data Analytics</div>
-                <div class="hi-sub">Université Numérique Cheikh Hamidou Kane · 2021–2023</div>
+        <div class="reveal">
+          <span class="mono-label">Parcours en bref</span>
+          <ol class="mini-timeline" style="margin-top:24px;">
+            <li class="is-now"><span class="when">Depuis oct. 2024</span><strong>FORCE-N · UNCHK × Fondation Mastercard</strong><span>Data Analyst, Data Scientist &amp; développeur Python</span></li>
+            <li><span class="when">~ 1 an</span><strong>Africa Blue Interaction</strong><span>Intégration &amp; traitement de données transactionnelles</span></li>
+            <li><span class="when">Depuis 2024</span><strong>LASPAD · Université Gaston Berger</strong><span>Développeur Python &amp; Data Analyst</span></li>
+            <li><span class="when">Depuis 2023</span><strong>GrowAcademy · UNCHK · ISM · FORCE-N</strong><span>Coach &amp; formateur Data Analyst</span></li>
+            <li><span class="when">2021 – 2023</span><strong>Master Big Data Analytics · UNCHK</strong><span>Machine Learning, Big Data, statistique</span></li>
+          </ol>
+          <a class="btn btn--ghost" href="resume.html" style="margin-top:32px;">Parcours détaillé <svg class="i i--move" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section section--alt" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div class="section-head reveal" style="margin-bottom:0;">
+          <span class="eyebrow">Questions fréquentes</span>
+          <h2 class="h-section" id="faq-title">Avant de <em>se lancer</em>.</h2>
+          <p class="lead">Une autre question ? Écrivez-moi, je réponds sous 24 h.</p>
+        </div>
+        <div class="faq reveal">
+          <details>
+            <summary>Travaillez-vous à distance ?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Oui. Je suis basé à Mbour (Sénégal) et j'interviens sur site au Sénégal ou à distance pour des organisations en Afrique et à l'international (fuseau GMT).</p>
+          </details>
+          <details>
+            <summary>Quels types d'engagement proposez-vous ?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Des missions au forfait avec des livrables définis, de la régie ou du temps partagé, des contrats (CDD, CDI, freelance longue durée) et des formations sur mesure.</p>
+          </details>
+          <details>
+            <summary>Comment se passe un premier échange ?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Vous décrivez votre besoin via le formulaire ou WhatsApp. Je vous réponds sous 24 h et nous fixons un appel de cadrage de 30 minutes. Vous recevez ensuite une proposition écrite : périmètre, planning et budget.</p>
+          </details>
+          <details>
+            <summary>Vos solutions d'IA protègent-elles les données ?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>C'est un prérequis : masquage des données personnelles, protection contre l'injection de prompt, gestion des cas d'échec et déploiement possible sur votre propre infrastructure (Docker).</p>
+          </details>
+          <details>
+            <summary>Pouvez-vous former des équipes non techniques ?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Oui. Une grande partie de mes formations s'adresse aux équipes métier (Excel, Power BI, reporting). Chaque programme part de leurs cas réels et de leur niveau.</p>
+          </details>
+          <details>
+            <summary>Pouvez-vous m'envoyer votre CV ?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Bien sûr. Mon CV à jour est envoyé sur demande, adapté au poste ou à la mission : <a class="link-arrow" href="contact.html?objet=mission&amp;demande=cv">faire la demande</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <span class="eyebrow eyebrow--plain">Contact</span>
+          <h2 class="cta-title" id="contact-title">Parlons de votre <em>projet</em>.</h2>
+          <p class="lead">Consultance, mission, contrat ou formation : décrivez votre besoin, je vous réponds sous 24 h.</p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="form-card reveal">
+            <h2>Envoyer un message</h2>
+            <p>Le message m'arrive directement par e-mail.</p>
+
+            <div class="alert alert--success" data-alert="success" role="status" tabindex="-1">
+              <span class="alert-icon"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div><strong>Message envoyé, merci !</strong><p>Je vous réponds sous 24 h à <span data-reply-email>votre adresse</span>.</p></div>
+            </div>
+            <div class="alert alert--error" data-alert="error" role="alert" tabindex="-1">
+              <span class="alert-icon"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span>
+              <div><strong>L'envoi a échoué</strong><p><span data-error-text>Le message n'a pas pu être envoyé.</span> Vous pouvez <a data-fallback-mail href="mailto:papaseydou.wane@unchk.edu.sn">l'envoyer depuis votre messagerie</a> ou <a href="https://wa.me/221774532238" target="_blank" rel="noopener">m'écrire sur WhatsApp</a>.</p></div>
+            </div>
+
+            <form class="form" data-contact-form novalidate>
+              <fieldset class="field" data-field="objet">
+                <legend>Votre demande <span class="req">*</span></legend>
+                <div class="choice-grid">
+                  <div class="choice"><input type="radio" name="objet" id="o-consultance" value="consultance"><label for="o-consultance"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg>Consultance</label></div>
+                  <div class="choice"><input type="radio" name="objet" id="o-mission" value="mission"><label for="o-mission"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg>Mission ou contrat</label></div>
+                  <div class="choice"><input type="radio" name="objet" id="o-formation" value="formation"><label for="o-formation"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg>Formation</label></div>
+                  <div class="choice"><input type="radio" name="objet" id="o-autre" value="autre"><label for="o-autre"><svg class="i" aria-hidden="true"><use href="#i-message"/></svg>Autre</label></div>
+                </div>
+                <span class="field-error">Choisissez le type de demande.</span>
+              </fieldset>
+
+              <div class="form-row">
+                <div class="field" data-field="from_name">
+                  <label for="f-name">Nom complet <span class="req">*</span></label>
+                  <input class="input" id="f-name" name="from_name" type="text" autocomplete="name" maxlength="80" placeholder="Prénom Nom" aria-describedby="err-name">
+                  <span class="field-error" id="err-name">Indiquez votre nom.</span>
+                </div>
+                <div class="field" data-field="reply_to">
+                  <label for="f-email">E-mail <span class="req">*</span></label>
+                  <input class="input" id="f-email" name="reply_to" type="email" autocomplete="email" maxlength="120" placeholder="vous@organisation.com" aria-describedby="err-email">
+                  <span class="field-error" id="err-email">Indiquez une adresse e-mail valide.</span>
+                </div>
               </div>
-            </div>
-            <div class="highlight-item">
-              <div class="hi-icon">📰</div>
-              <div>
-                <div class="hi-title">2 publications scientifiques</div>
-                <div class="hi-sub">SenTumorNet (segmentation de tumeurs cérébrales, IRM africaines) & SKDrepaData (détection de la drépanocytose)</div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="f-org">Organisation <span class="opt">(facultatif)</span></label>
+                  <input class="input" id="f-org" name="organisation" type="text" autocomplete="organization" maxlength="100" placeholder="Entreprise, ONG, université…">
+                </div>
+                <div class="field">
+                  <label for="f-phone">Téléphone / WhatsApp <span class="opt">(facultatif)</span></label>
+                  <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+221 …">
+                </div>
               </div>
-            </div>
-            <div class="highlight-item">
-              <div class="hi-icon">🌍</div>
-              <div>
-                <div class="hi-title">Représentant du Sénégal</div>
-                <div class="hi-sub">Huawei ICT Competition – Finale Régionale, Tunisie 2024</div>
+
+              <div class="field">
+                <label for="f-delai">Échéance <span class="opt">(facultatif)</span></label>
+                <select class="input" id="f-delai" name="delai">
+                  <option value="">Choisir…</option>
+                  <option>Dès que possible</option>
+                  <option>Dans le mois</option>
+                  <option>Dans 1 à 3 mois</option>
+                  <option>Pas de date fixe</option>
+                </select>
               </div>
-            </div>
-          </div>
-        </div>
 
-        <div>
-          <div class="info-cards">
-            <div class="info-card">
-              <div class="info-card-label">Localisation</div>
-              <div class="info-card-value">Mbour, Sénégal 🇸🇳</div>
-            </div>
-            <div class="info-card">
-              <div class="info-card-label">Disponibilité</div>
-              <div class="info-card-value" style="color: var(--accent);">Disponible</div>
-            </div>
-            <div class="info-card">
-              <div class="info-card-label">Langues</div>
-              <div class="info-card-value">Français · Anglais</div>
-            </div>
-            <div class="info-card">
-              <div class="info-card-label">Expérience</div>
-              <div class="info-card-value">5+ ans</div>
-            </div>
-            <div class="info-card">
-              <div class="info-card-label">Téléphone</div>
-              <div class="info-card-value">+221 77 453 2238</div>
-            </div>
-            <div class="info-card">
-              <div class="info-card-label">Email</div>
-              <div class="info-card-value" style="font-size: 0.72rem;">papaseydou.wane<br>@unchk.edu.sn</div>
-            </div>
+              <div class="field" data-field="message">
+                <label for="f-message">Votre message <span class="req">*</span></label>
+                <textarea class="input" id="f-message" name="message" maxlength="3000" placeholder="Contexte, objectifs, données disponibles, échéance…" aria-describedby="err-message"></textarea>
+                <div class="field-hint"><span>20 caractères minimum</span><span data-counter>0 / 3000</span></div>
+                <span class="field-error" id="err-message">Décrivez votre besoin en quelques phrases (20 caractères minimum).</span>
+              </div>
+
+              <div class="hp-field" aria-hidden="true">
+                <label for="f-website">Ne pas remplir</label>
+                <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="form-foot">
+                <p class="form-legal">Vos informations servent uniquement à vous répondre. Elles ne sont jamais partagées ni utilisées à d'autres fins.</p>
+                <button class="btn btn--primary btn--lg" type="submit"><span class="spinner" aria-hidden="true"></span><span data-label>Envoyer le message</span><svg class="i i--move" aria-hidden="true"><use href="#i-send"/></svg></button>
+              </div>
+            </form>
           </div>
 
-          <div class="socials-block">
-            <div class="socials-title">Retrouvez-moi sur</div>
-            <div class="socials-list">
-              <a href="https://www.linkedin.com/in/papa-seydou-wane-37abaa1a1/" target="_blank" class="social-link">
-                <span class="social-icon">💼</span>
-                <span>LinkedIn</span>
-                <span class="social-handle">papa-seydou-wane</span>
-              </a>
-              <a href="https://github.com/SeydouWane" target="_blank" class="social-link">
-                <span class="social-icon">⌨️</span>
-                <span>GitHub</span>
-                <span class="social-handle">SeydouWane</span>
-              </a>
-              <a href="https://zindi.africa/users/PapaSeydouWANE" target="_blank" class="social-link">
-                <span class="social-icon">🏆</span>
-                <span>Zindi</span>
-                <span class="social-handle">PapaSeydouWANE · 3ème SN</span>
-              </a>
-              <a href="https://wa.me/221774532238" target="_blank" class="social-link">
-                <span class="social-icon">💬</span>
-                <span>WhatsApp</span>
-                <span class="social-handle">+221 77 453 2238</span>
-              </a>
-              <a href="mailto:papaseydou.wane@unchk.edu.sn" class="social-link">
-                <span class="social-icon">📧</span>
-                <span>Email direct</span>
-                <span class="social-handle">papaseydou.wane@unchk.edu.sn</span>
-              </a>
+          <aside class="contact-aside reveal" aria-label="Autres moyens de contact">
+            <div class="side-card">
+              <h2>Contact direct</h2>
+              <ul class="channel-list">
+                <li><a class="channel" href="mailto:papaseydou.wane@unchk.edu.sn"><span class="channel-icon"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span><span><strong>E-mail</strong><span>papaseydou.wane@unchk.edu.sn</span></span><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+                <li><a class="channel" href="https://wa.me/221774532238" target="_blank" rel="noopener"><span class="channel-icon"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><strong>WhatsApp</strong><span>+221 77 453 22 38 · réponse rapide</span></span><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+                <li><a class="channel" href="https://www.linkedin.com/in/papa-seydou-wane-37abaa1a1/" target="_blank" rel="noopener"><span class="channel-icon"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg></span><span><strong>LinkedIn</strong><span>Papa Seydou WANE</span></span><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+              </ul>
             </div>
-          </div>
+            <div class="side-card">
+              <h2>Et ensuite ?</h2>
+              <ol class="next-steps">
+                <li><span><strong>Je lis votre message</strong>et vous réponds sous 24 h.</span></li>
+                <li><span><strong>Appel de cadrage</strong>de 30 minutes pour préciser le besoin.</span></li>
+                <li><span><strong>Proposition écrite</strong>avec périmètre, planning et budget.</span></li>
+              </ol>
+            </div>
+          </aside>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- ── SKILLS OVERVIEW ───────────────────────── -->
-  <section class="skills-section">
+  <footer class="site-footer">
     <div class="container">
-      <p class="section-label reveal">Compétences</p>
-      <h2 class="section-title reveal">Ce que je maîtrise</h2>
-      <div class="skills-grid">
-        <div class="skill-card reveal" data-roles="fullstack data-engineer">
-          <div class="skill-card-icon">🐍</div>
-          <div class="skill-card-title">Développement Python</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">Flask</span>
-            <span class="skill-tag">FastAPI</span>
-            <span class="skill-tag">Django</span>
-            <span class="skill-tag">Pandas</span>
-            <span class="skill-tag">Matplotlib</span>
-            <span class="skill-tag">NumPy</span>
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html" aria-label="Papa Seydou WANE — accueil">
+            <span class="brand-mark" aria-hidden="true">PS</span>
+            <span class="brand-text"><strong>Papa Seydou WANE</strong><span>Data &amp; IA · Consultant</span></span>
+          </a>
+          <p>Data Analyst et ingénieur IA, consultant et formateur. Basé à Mbour, Sénégal, sur site ou à distance.</p>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/papa-seydou-wane-37abaa1a1/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+            <a href="https://github.com/SeydouWane" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a>
+            <a href="https://www.kaggle.com/papaseydouwane" target="_blank" rel="noopener" aria-label="Kaggle"><svg class="i" aria-hidden="true"><use href="#i-kaggle"/></svg></a>
+            <a href="https://zindi.africa/users/PapaSeydouWANE" target="_blank" rel="noopener" aria-label="Zindi"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg></a>
           </div>
         </div>
-        <div class="skill-card reveal" data-roles="data-scientist">
-          <div class="skill-card-icon">🤖</div>
-          <div class="skill-card-title">Machine Learning & Deep Learning</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Scikit-learn</span>
-            <span class="skill-tag">PyTorch</span>
-            <span class="skill-tag">TensorFlow</span>
-            <span class="skill-tag">Computer Vision</span>
-            <span class="skill-tag">NLP</span>
-            <span class="skill-tag">LLM / RAG</span>
-            <span class="skill-tag">Embeddings</span>
-          </div>
+        <div class="footer-col">
+          <h2>Navigation</h2>
+          <ul>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="projects.html">Réalisations</a></li>
+            <li><a href="formations.html">Formations</a></li>
+            <li><a href="resume.html">Parcours</a></li>
+          </ul>
         </div>
-        <div class="skill-card reveal" data-roles="data-analyst bi">
-          <div class="skill-card-icon">📊</div>
-          <div class="skill-card-title">Data Analytics & BI</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Power BI</span>
-            <span class="skill-tag">Excel</span>
-            <span class="skill-tag">Jotform</span>
-            <span class="skill-tag">KPI</span>
-            <span class="skill-tag">ETL</span>
-            <span class="skill-tag">Reporting</span>
-            <span class="skill-tag">QGIS</span>
-          </div>
+        <div class="footer-col">
+          <h2>Collaborer</h2>
+          <ul>
+            <li><a href="contact.html?objet=consultance">Consultance</a></li>
+            <li><a href="contact.html?objet=mission">Mission ou contrat</a></li>
+            <li><a href="contact.html?objet=formation">Formation</a></li>
+            <li><a href="contact.html?objet=mission&amp;demande=cv">Demander mon CV</a></li>
+          </ul>
         </div>
-        <div class="skill-card reveal" data-roles="data-engineer fullstack">
-          <div class="skill-card-icon">🗄️</div>
-          <div class="skill-card-title">Bases de données & Cloud</div>
-          <div class="skill-tags">
-            <span class="skill-tag">PostgreSQL</span>
-            <span class="skill-tag">MongoDB</span>
-            <span class="skill-tag">SQL</span>
-            <span class="skill-tag">AWS</span>
-            <span class="skill-tag">Huawei Cloud</span>
-            <span class="skill-tag">Oracle Cloud</span>
-          </div>
-        </div>
-        <div class="skill-card reveal" data-roles="data-engineer data-scientist">
-          <div class="skill-card-icon">⚡</div>
-          <div class="skill-card-title">Big Data</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Spark</span>
-            <span class="skill-tag">Hadoop</span>
-            <span class="skill-tag">MapReduce</span>
-            <span class="skill-tag">Scala</span>
-            <span class="skill-tag">R</span>
-          </div>
-        </div>
-        <div class="skill-card reveal" data-roles="data-analyst data-scientist">
-          <div class="skill-card-icon">🛠️</div>
-          <div class="skill-card-title">Collecte & Annotation</div>
-          <div class="skill-tags">
-            <span class="skill-tag">KoboToolbox</span>
-            <span class="skill-tag">Jotform</span>
-            <span class="skill-tag">Roboflow</span>
-            <span class="skill-tag">CRM</span>
-            <span class="skill-tag">TTS / NLP</span>
-          </div>
-        </div>
-        <div class="skill-card reveal" data-roles="data-engineer data-scientist">
-          <div class="skill-card-icon">🧩</div>
-          <div class="skill-card-title">MLOps & IA en production</div>
-          <div class="skill-tags">
-            <span class="skill-tag">MLflow</span>
-            <span class="skill-tag">DVC</span>
-            <span class="skill-tag">Docker</span>
-            <span class="skill-tag">FastAPI</span>
-            <span class="skill-tag">Monitoring drift</span>
-            <span class="skill-tag">RAG</span>
-            <span class="skill-tag">FAISS / Chroma / pgvector</span>
-          </div>
+        <div class="footer-col">
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:papaseydou.wane@unchk.edu.sn">E-mail</a></li>
+            <li><a href="https://wa.me/221774532238" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="contact.html">Formulaire</a></li>
+          </ul>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ── ACHIEVEMENTS ──────────────────────────── -->
-  <section class="achievements">
-    <div class="container">
-      <p class="section-label reveal">Distinctions</p>
-      <h2 class="section-title reveal">Compétitions & Reconnaissance</h2>
-
-      <div class="achiev-grid reveal">
-        <div class="achiev-card">
-          <div class="achiev-icon">🥇</div>
-          <div class="achiev-num">1er</div>
-          <div class="achiev-label">Ex-aequo Préliminaire<br>Huawei ICT – Cloud Track</div>
-        </div>
-        <div class="achiev-card">
-          <div class="achiev-icon">🥈</div>
-          <div class="achiev-num">2ème</div>
-          <div class="achiev-label">Finale Nationale<br>Huawei ICT Sénégal 2024</div>
-        </div>
-        <div class="achiev-card">
-          <div class="achiev-icon">🌍</div>
-          <div class="achiev-num">3ème</div>
-          <div class="achiev-label">Au Sénégal<br>Plateforme Zindi (jan. 2025)</div>
-        </div>
-        <div class="achiev-card">
-          <div class="achiev-icon">🧠</div>
-          <div class="achiev-num">17ème</div>
-          <div class="achiev-label">Hackathon LLM Individuel<br>Deep Learning Indaba 2024</div>
-        </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Papa Seydou WANE. Tous droits réservés.</span>
+        <span>Conçu et développé à Mbour, Sénégal</span>
       </div>
-
-      <div class="comp-grid reveal">
-        <div class="comp-card">
-          <div class="comp-top">
-            <div class="comp-medal">🏆</div>
-            <div class="comp-year">2024</div>
-          </div>
-          <div class="comp-name">Huawei ICT Competition</div>
-          <div class="comp-result">1er ex-aequo · 2ème National · Représentant SN</div>
-          <div class="comp-detail">Cloud Track – Sénégal. Déploiement et optimisation sur Huawei Cloud. Finale régionale en Tunisie.</div>
-        </div>
-        <div class="comp-card">
-          <div class="comp-top">
-            <div class="comp-medal">🧠</div>
-            <div class="comp-year">Sept 2024</div>
-          </div>
-          <div class="comp-name">Deep Learning Indaba 2024</div>
-          <div class="comp-result">17ème individuel (LLM) · 23ème équipe (NLP)</div>
-          <div class="comp-detail">6ème édition du plus grand rassemblement IA d'Afrique. Hackathon LLM et NLP.</div>
-        </div>
-        <div class="comp-card">
-          <div class="comp-top">
-            <div class="comp-medal">📈</div>
-            <div class="comp-year">Janv 2025</div>
-          </div>
-          <div class="comp-name">Zindi Africa</div>
-          <div class="comp-result">3ème au Sénégal</div>
-          <div class="comp-detail">Plateforme de compétitions Data Science dédiée aux défis africains. Classement national.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── CTA ──────────────────────────────────── -->
-  <section class="cta-section">
-    <div class="container">
-      <div class="cta-box reveal">
-        <div class="cta-label">Collaboration</div>
-        <h2 class="cta-title">Construisons quelque chose<br>d'intelligent ensemble</h2>
-        <p class="cta-sub">Projet data, solution IA, tableau de bord, formation… discutons de vos besoins.</p>
-        <div class="cta-actions">
-          <a href="contact.html" class="btn-primary">Me contacter ↗</a>
-          <a href="CV Papa Seydou WANE OCTOBRE 2025.pdf" target="_blank" class="btn-ghost">↓ Télécharger mon CV</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── FOOTER ───────────────────────────────── -->
-  <footer>
-    <div class="footer-brand">PSW<span>.</span> Papa Seydou WANE</div>
-    <div class="footer-copy">© 2025 — Mbour, Sénégal 🇸🇳</div>
-    <div class="footer-links">
-      <a href="resume.html">CV</a>
-      <a href="projects.html">Projets</a>
-      <a href="contact.html">Contact</a>
     </div>
   </footer>
-
-  <script src="js/roles.js"></script>
-  <script>
-    // Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((e, i) => {
-        if (e.isIntersecting) {
-          setTimeout(() => e.target.classList.add('visible'), i * 80);
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Role switch — adapte le hero, les tags et les compétences au profil ciblé
-    function refreshRoleUI(role) {
-      PSWRoles.applyHero(role);
-      PSWRoles.reorder('.tech-cloud', '.tech-pill', role);
-      PSWRoles.reorder('.skills-grid', '.skill-card', role);
-    }
-    const currentRole = PSWRoles.get();
-    PSWRoles.applyPills(currentRole);
-    refreshRoleUI(currentRole);
-    PSWRoles.initPillBar('#roleSwitch', refreshRoleUI);
-  </script>
 </body>
 </html>

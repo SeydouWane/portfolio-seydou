@@ -1,848 +1,368 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="CV complet de Papa Seydou WANE – Expériences, Compétences, Certifications, Formations." />
-  <title>Papa Seydou WANE — CV & Compétences</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #080c10;
-      --surface: #0d1117;
-      --surface2: #131b24;
-      --surface3: #192130;
-      --border: rgba(255,255,255,0.07);
-      --border-hover: rgba(0,229,160,0.3);
-      --accent: #00e5a0;
-      --accent2: #0ea5e9;
-      --accent3: #f59e0b;
-      --text: #e8edf3;
-      --muted: #6b7fa3;
-      --font-display: 'Syne', sans-serif;
-      --font-body: 'DM Sans', sans-serif;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.4;
-    }
-
-    /* ─── NAV ───────────────────────────────────── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 1.25rem 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(8,12,16,0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-logo { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
-    .nav-logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-    .nav-links a { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-    .nav-cta { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--bg); background: var(--accent); border: none; padding: 0.55rem 1.4rem; border-radius: 100px; text-decoration: none; transition: opacity 0.2s; }
-    .nav-cta:hover { opacity: 0.85; }
-
-    /* ─── ROLE SWITCH ───────────────────────────── */
-    .role-switch { position: relative; margin-top: 64px; background: rgba(8,12,16,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 0.85rem 2.5rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-    .role-switch-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; }
-    .role-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .role-pill { font-family: var(--font-body); font-size: 0.76rem; font-weight: 600; color: var(--muted); background: transparent; border: 1px solid var(--border); padding: 0.4rem 0.9rem; border-radius: 100px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
-    .role-pill:hover { border-color: var(--accent); color: var(--accent); }
-    .role-pill.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-    .role-featured { border-color: var(--border-hover) !important; box-shadow: 0 0 0 1px rgba(0,229,160,0.15); }
-
-    /* ─── PAGE HEADER ───────────────────────────── */
-    .page-header {
-      padding: 3rem 2.5rem 4rem;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: relative; overflow: hidden;
-    }
-    .page-header::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
-    .page-header::before { content: ''; position: absolute; top: 0; right: -5%; width: 600px; height: 400px; background: radial-gradient(ellipse, rgba(0,229,160,0.06) 0%, transparent 70%); pointer-events: none; }
-
-    .page-header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-    .page-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
-    .page-title { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
-    .page-subtitle { font-size: 1rem; color: var(--muted); margin-top: 0.75rem; max-width: 500px; }
-    .download-btn { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; font-weight: 600; color: var(--bg); background: var(--accent); padding: 0.9rem 2rem; border-radius: 100px; text-decoration: none; white-space: nowrap; box-shadow: 0 0 30px rgba(0,229,160,0.2); transition: transform 0.2s, box-shadow 0.2s; }
-    .download-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(0,229,160,0.35); }
-
-    /* ─── LAYOUT ────────────────────────────────── */
-    .resume-layout { max-width: 1200px; margin: 0 auto; padding: 4rem 2.5rem; display: grid; grid-template-columns: 1fr 340px; gap: 4rem; align-items: start; }
-
-    /* ─── SECTION HELPERS ───────────────────────── */
-    .resume-section { margin-bottom: 4rem; }
-    .rs-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
-    .rs-title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
-
-    /* ─── TIMELINE ──────────────────────────────── */
-    .timeline { position: relative; display: flex; flex-direction: column; }
-    .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 0; width: 1px; background: var(--border); }
-    .tl-item { position: relative; padding-left: 2rem; margin-bottom: 2.5rem; }
-    .tl-item::before { content: ''; position: absolute; left: -4px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); box-shadow: 0 0 0 3px rgba(0,229,160,0.15); }
-    .tl-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem; transition: border-color 0.25s; }
-    .tl-card:hover { border-color: var(--border-hover); }
-    .tl-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
-    .tl-role { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text); }
-    .tl-period { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); background: rgba(0,229,160,0.08); border: 1px solid rgba(0,229,160,0.18); padding: 0.3rem 0.8rem; border-radius: 100px; white-space: nowrap; }
-    .tl-period.current { background: rgba(0,229,160,0.12); }
-    .tl-org { font-size: 0.88rem; font-weight: 600; color: var(--accent2); margin-bottom: 0.3rem; }
-    .tl-location { font-size: 0.78rem; color: var(--muted); margin-bottom: 1rem; }
-    .tl-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem; font-weight: 300; }
-    .tl-tasks { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
-    .tl-tasks li { font-size: 0.85rem; color: var(--muted); padding-left: 1.2rem; position: relative; }
-    .tl-tasks li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; }
-    .tl-tasks li strong { color: var(--text); font-weight: 500; }
-    .tl-link { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; font-weight: 600; color: var(--accent2); text-decoration: none; margin-top: 0.75rem; transition: color 0.2s; }
-    .tl-link:hover { color: var(--accent); }
-    .tl-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
-    .tl-tag { font-size: 0.68rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 6px; background: rgba(255,255,255,0.04); color: var(--muted); border: 1px solid var(--border); }
-
-    /* ─── VIDEO EMBED ───────────────────────────── */
-    .video-block {
-      margin-top: 1.5rem;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid rgba(245,158,11,0.2);
-      background: var(--surface2);
-      position: relative;
-    }
-
-    /* Label above video */
-    .video-label {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.75rem 1rem;
-      background: rgba(245,158,11,0.07);
-      border-bottom: 1px solid rgba(245,158,11,0.15);
-    }
-    .video-label-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--accent3);
-      box-shadow: 0 0 6px rgba(245,158,11,0.7);
-      animation: pulse-vid 2s ease-in-out infinite;
-    }
-    @keyframes pulse-vid {
-      0%, 100% { box-shadow: 0 0 5px rgba(245,158,11,0.7); }
-      50%       { box-shadow: 0 0 14px rgba(245,158,11,0.5); }
-    }
-    .video-label-text {
-      font-size: 0.75rem; font-weight: 700;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--accent3);
-    }
-    .video-label-sub {
-      font-size: 0.72rem; color: var(--muted); margin-left: auto;
-    }
-
-    /* Responsive 16:9 wrapper */
-    .video-wrapper {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-    }
-    .video-wrapper iframe {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      border: none;
-      display: block;
-    }
-
-    /* Fallback link below */
-    .video-fallback {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.65rem 1rem;
-      background: rgba(8,12,16,0.6);
-      border-top: 1px solid rgba(245,158,11,0.1);
-    }
-    .video-fallback-txt { font-size: 0.72rem; color: var(--muted); }
-    .video-fallback-link {
-      font-size: 0.72rem; font-weight: 600;
-      color: var(--accent3); text-decoration: none;
-      display: flex; align-items: center; gap: 0.3rem;
-      transition: opacity 0.2s;
-    }
-    .video-fallback-link:hover { opacity: 0.8; }
-
-    /* ─── EDUCATION CARDS ───────────────────────── */
-    .edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem; margin-bottom: 1.5rem; display: flex; gap: 1.5rem; align-items: flex-start; transition: border-color 0.25s; }
-    .edu-card:hover { border-color: var(--border-hover); }
-    .edu-icon { font-size: 2rem; min-width: 3rem; text-align: center; margin-top: 0.1rem; }
-    .edu-degree { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 0.2rem; }
-    .edu-school { font-size: 0.88rem; color: var(--accent2); font-weight: 600; margin-bottom: 0.2rem; }
-    .edu-period { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.75rem; }
-    .edu-details { font-size: 0.82rem; color: var(--muted); }
-
-    /* Video pill inside edu card */
-    .edu-video-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      margin-top: 0.85rem;
-      padding: 0.35rem 0.9rem;
-      border-radius: 100px;
-      background: rgba(245,158,11,0.08);
-      border: 1px solid rgba(245,158,11,0.25);
-      font-size: 0.73rem; font-weight: 600;
-      color: var(--accent3);
-      text-decoration: none;
-      transition: background 0.2s, border-color 0.2s;
-    }
-    .edu-video-pill:hover { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.45); }
-    .edu-video-pill span { font-size: 0.85rem; }
-
-    /* ─── SIDEBAR ───────────────────────────────── */
-    .sidebar { position: sticky; top: 5rem; }
-    .sidebar-section { margin-bottom: 2.5rem; }
-    .sb-title { font-family: var(--font-display); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
-
-    /* Skill bars */
-    .skill-bars { display: flex; flex-direction: column; gap: 0.9rem; }
-    .skill-bar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; }
-    .skill-bar-name { font-size: 0.82rem; font-weight: 500; color: var(--text); }
-    .skill-bar-pct { font-size: 0.72rem; color: var(--muted); }
-    .skill-bar-track { height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
-    .skill-bar-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transform-origin: left; transform: scaleX(0); transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
-    .skill-bar-fill.animated { transform: scaleX(1); }
-
-    /* Certif list */
-    .certif-list { display: flex; flex-direction: column; gap: 0.6rem; }
-    .certif-item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.9rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; transition: border-color 0.2s; }
-    .certif-item:hover { border-color: rgba(245,158,11,0.3); }
-    .certif-icon { font-size: 1.1rem; min-width: 1.5rem; text-align: center; }
-    .certif-name { font-size: 0.78rem; font-weight: 600; color: var(--text); line-height: 1.3; }
-    .certif-org { font-size: 0.7rem; color: var(--muted); margin-top: 0.1rem; }
-
-    /* Languages */
-    .lang-list { display: flex; flex-direction: column; gap: 0.75rem; }
-    .lang-item { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
-    .lang-name { font-size: 0.85rem; font-weight: 600; }
-    .lang-level { font-size: 0.72rem; font-weight: 600; color: var(--accent); background: rgba(0,229,160,0.08); border: 1px solid rgba(0,229,160,0.18); padding: 0.2rem 0.6rem; border-radius: 100px; }
-
-    /* Contact quick */
-    .contact-list { display: flex; flex-direction: column; gap: 0.5rem; }
-    .contact-item { display: flex; align-items: center; gap: 0.75rem; font-size: 0.8rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-    .contact-item:hover { color: var(--accent); }
-    .contact-item span:first-child { font-size: 0.9rem; }
-
-    /* Tools grid */
-    .tools-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .tool-chip { font-size: 0.7rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 6px; background: var(--surface2); border: 1px solid var(--border); color: var(--muted); transition: border-color 0.2s, color 0.2s; }
-    .tool-chip:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* ─── FOOTER ────────────────────────────────── */
-    footer { padding: 2rem 2.5rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-    .footer-brand { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color: var(--muted); }
-    .footer-brand span { color: var(--accent); }
-    .footer-copy { font-size: 0.78rem; color: var(--muted); }
-    .footer-links { display: flex; gap: 1.5rem; }
-    .footer-links a { font-size: 0.78rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--accent); }
-
-    /* ─── ANIMATE ───────────────────────────────── */
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-
-    /* ─── RESPONSIVE ────────────────────────────── */
-    @media (max-width: 1024px) { .resume-layout { grid-template-columns: 1fr; gap: 3rem; } .sidebar { position: static; } }
-    @media (max-width: 768px) { nav { padding: 1rem 1.5rem; } .nav-links { display: none; } .resume-layout { padding: 2.5rem 1.5rem; } .page-header { padding: 2.5rem 1.5rem 3rem; } .role-switch { margin-top: 56px; padding: 0.75rem 1.5rem; } .role-switch-label { width: 100%; } }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parcours — Papa Seydou WANE · Data Analyst &amp; ingénieur IA</title>
+  <meta name="description" content="Parcours de Papa Seydou WANE : expériences FORCE-N, Africa Blue Interaction, LASPAD, formateur Data ; Master Big Data Analytics ; certifications Oracle, NVIDIA, AWS, X-Road.">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="canonical" href="https://portfolio-seydouwane.onrender.com/resume.html">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Parcours — Papa Seydou WANE">
+  <meta property="og:description" content="Data Analyst & ingénieur IA : expériences, formation, compétences et certifications.">
+  <meta property="og:url" content="https://portfolio-seydouwane.onrender.com/resume.html">
+  <meta property="og:image" content="https://portfolio-seydouwane.onrender.com/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('psw-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;}catch(e){d.dataset.theme='light';}})();</script>
+  <script defer src="js/site.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
 
-  <!-- ── NAV ─────────────────────────────────── -->
-  <nav>
-    <a href="index.html" class="nav-logo">PSW<span>.</span></a>
-    <ul class="nav-links">
-      <li><a href="index.html">Accueil</a></li>
-      <li><a href="resume.html" class="active">CV</a></li>
-      <li><a href="projects.html">Projets</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <a href="CV Papa Seydou WANE OCTOBRE 2025.pdf" target="_blank" class="nav-cta">↓ Télécharger CV</a>
-  </nav>
-
-  <!-- ── ROLE SWITCH ─────────────────────────── -->
-  <div class="role-switch" id="roleSwitch">
-    <span class="role-switch-label">Je consulte ce profil en tant que :</span>
-    <div class="role-pills">
-      <button class="role-pill active" data-role="all">Vue complète</button>
-      <button class="role-pill" data-role="fullstack">Dev Full Stack Python</button>
-      <button class="role-pill" data-role="data-analyst">Data Analyst</button>
-      <button class="role-pill" data-role="bi">Business Analyst BI</button>
-      <button class="role-pill" data-role="data-scientist">Data Scientist</button>
-      <button class="role-pill" data-role="data-engineer">Data Engineer</button>
-    </div>
-  </div>
-
-  <!-- ── PAGE HEADER ─────────────────────────── -->
-  <div class="page-header">
-    <div class="page-header-inner">
-      <div>
-        <div class="page-eyebrow">Curriculum Vitae</div>
-        <h1 class="page-title">Mon Expérience<br>& Compétences</h1>
-        <p class="page-subtitle" id="pageSubtitle">Développeur Python · Data Analyst · Data Scientist · Formateur — Basé à Mbour, Sénégal 🇸🇳</p>
-      </div>
-      <a href="CV Papa Seydou WANE OCTOBRE 2025.pdf" target="_blank" class="download-btn">
-        ↓ Télécharger le CV (PDF)
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Papa Seydou WANE — accueil">
+        <span class="brand-mark" aria-hidden="true">PS</span>
+        <span class="brand-text"><strong>Papa Seydou WANE</strong><span>Data &amp; IA · Consultant</span></span>
       </a>
+      <nav class="nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="projects.html">Réalisations</a></li>
+          <li><a href="formations.html">Formations</a></li>
+          <li><a href="resume.html" aria-current="page">Parcours</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="nav-cta-mobile"><a class="btn btn--primary btn--block" href="contact.html">Discutons de votre projet</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Changer de thème">
+          <svg class="i i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="i i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm header-cta" href="contact.html">Discutons de votre projet</a>
+        <button class="icon-btn menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Ouvrir le menu">
+          <svg class="i i-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="i i-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <!-- ── MAIN LAYOUT ──────────────────────────── -->
-  <div class="resume-layout">
-
-    <!-- LEFT : MAIN CONTENT -->
-    <main>
-
-      <!-- ── EXPÉRIENCES PROFESSIONNELLES ───────── -->
-      <div class="resume-section reveal">
-        <div class="rs-label">Parcours</div>
-        <h2 class="rs-title">Expériences Professionnelles</h2>
-
-        <div class="timeline" id="expTimeline">
-
-          <!-- FORCE-N Consultant -->
-          <div class="tl-item" data-roles="data-scientist data-analyst fullstack">
-            <div class="tl-card">
-              <div class="tl-header">
-                <div class="tl-role">Data Scientist & Analyst · Consultant</div>
-                <div class="tl-period current">Avril 2025 → Aujourd'hui</div>
-              </div>
-              <div class="tl-org">FORCE-N (UNCHK + Mastercard Foundation)</div>
-              <div class="tl-location">📍 Sénégal</div>
-              <ul class="tl-tasks">
-                <li>Mise en place de solutions <strong>IA</strong> pour les RH : système <strong>ATS</strong> de scoring automatique de CV et classement des candidats par compétences</li>
-                <li>Conception et mise en production d'un <strong>chatbot d'IA conversationnelle</strong> pour le programme FORCE-N</li>
-                <li><strong>RAG</strong> plutôt que fine-tuning sur les procédures internes : chunking, embeddings, base vectorielle (<strong>FAISS, Chroma, pgvector</strong>), reranking, qualité des embeddings en français</li>
-                <li>Traitement de documents hétérogènes : <strong>PDF scannés, Word, OCR</strong></li>
-                <li>Pipelines reproductibles (scikit-learn Pipeline), versioning des modèles/expériences avec <strong>MLflow, DVC</strong></li>
-                <li>Exposition des modèles via <strong>FastAPI / Docker</strong>, monitoring du drift et de la dégradation des performances</li>
-                <li>Tableaux de bord dynamiques <strong>Power BI</strong> pour le suivi des KPI</li>
-                <li>Projets & plateformes digitales <strong>OnlyCodeur</strong> : Manakaan (tests de personnalité, en cours), plateforme d'entrepreneuriat numérique, plateforme de vote sécurisée et plateforme de hackathon</li>
-              </ul>
-              <div class="tl-tags">
-                <span class="tl-tag">Python</span><span class="tl-tag">PyTorch</span><span class="tl-tag">Scikit-learn</span>
-                <span class="tl-tag">Power BI</span><span class="tl-tag">PostgreSQL</span><span class="tl-tag">LLM/RAG</span>
-                <span class="tl-tag">MLflow</span><span class="tl-tag">DVC</span><span class="tl-tag">Docker</span><span class="tl-tag">FastAPI</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- LASPAD -->
-          <div class="tl-item" data-roles="data-analyst bi">
-            <div class="tl-card">
-              <div class="tl-header">
-                <div class="tl-role">Data Analyst</div>
-                <div class="tl-period current">Avril 2025 → Aujourd'hui</div>
-              </div>
-              <div class="tl-org">LASPAD</div>
-              <div class="tl-location">📍 Sénégal</div>
-              <ul class="tl-tasks">
-                <li>Analyse statistique, reporting et suivi des indicateurs <strong>KPI</strong></li>
-                <li>Collecte et gestion des données dans un contexte de recherche interdisciplinaire</li>
-                <li>Création de tableaux de bord dynamiques <strong>Power BI</strong></li>
-                <li>Capitalisation et gestion des connaissances</li>
-                <li>Administration de la base de données</li>
-              </ul>
-              <div class="tl-tags">
-                <span class="tl-tag">Power BI</span><span class="tl-tag">Excel</span>
-                <span class="tl-tag">Statistiques</span><span class="tl-tag">KPI</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- FORCE-N Stage -->
-          <div class="tl-item" data-roles="data-engineer data-scientist">
-            <div class="tl-card">
-              <div class="tl-header">
-                <div class="tl-role">Data Engineer — Stage</div>
-                <div class="tl-period">Oct 2024 → Mars 2025</div>
-              </div>
-              <div class="tl-org">FORCE-N</div>
-              <div class="tl-location">📍 Sénégal</div>
-              <ul class="tl-tasks">
-                <li>Suivi des indicateurs de performance (<strong>KPI</strong>)</li>
-                <li>Création des formulaires de candidatures (apprenants, mentors, consultants) sur <strong>Jotform</strong></li>
-                <li>Collecte et gestion des données depuis les composantes</li>
-                <li>Analyse statistique, reporting et tableaux de bord <strong>Power BI</strong></li>
-                <li>Mise en place d'une solution <strong>ATS</strong> pour les RH</li>
-                <li>Développement d'un <strong>Chatbot RAG / LLM</strong> du programme</li>
-                <li>Développement de la <strong>plateforme de vote ALUMNI</strong> de A à Z avec Python</li>
-              </ul>
-              <a href="https://vote.force-n.sn/admin/dashboard" target="_blank" class="tl-link">
-                🔗 vote.force-n.sn/admin/dashboard ↗
-              </a>
-              <div class="tl-tags">
-                <span class="tl-tag">Python</span><span class="tl-tag">Flask</span><span class="tl-tag">Jotform</span>
-                <span class="tl-tag">Power BI</span><span class="tl-tag">LLM</span><span class="tl-tag">RAG</span>
-                <span class="tl-tag">ATS</span><span class="tl-tag">PostgreSQL</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Africa Blue Interaction -->
-          <div class="tl-item" data-roles="data-engineer fullstack">
-            <div class="tl-card">
-              <div class="tl-header">
-                <div class="tl-role">Ingénieur Intégration & Infrastructure X-Road</div>
-                <div class="tl-period current">Depuis 2025 · En cours (~1 an)</div>
-              </div>
-              <div class="tl-org" style="display:flex; align-items:center; gap:0.6rem;">
-                <img src="assets/abi-logo.png" alt="Africa Blue Interaction" style="height:20px; width:auto; background:#fff; border-radius:5px; padding:3px 6px;" />
-                Africa Blue Interaction — Intégration & Traitement de Données Transactionnelles
-              </div>
-              <div class="tl-location">📍 Sénégal</div>
-              <ul class="tl-tasks">
-                <li>Conception et déploiement d'une <strong>infrastructure X-Road privée</strong> (instance identifier ABI) : Central Server, <strong>4 Security Servers</strong> (Fayma, Partenaire, Medicis, SamaRDV), CA de test et service de timestamping — entièrement <strong>containerisée sous Docker</strong></li>
-                <li><strong>Administration X-Road</strong> : enregistrement des membres, gestion des certificats AUTH/SIGN, OCSP, configuration globale, droits d'accès et gestion des clés PIN</li>
-                <li>Développement d'un <strong>middleware FastAPI (Python)</strong> exposant une API REST pour l'import de factures au format <strong>UBL 2.1</strong> dans la plateforme Fayma e-Invoice — intégration <strong>Keycloak (OAuth2)</strong>, validation XML, résolution contrat/BDC</li>
-                <li>Intégration <strong>Medicis ↔ SamaRDV via X-Road</strong> : exposition de 3 services REST (recherche patient, création RDV, annulation RDV)</li>
-                <li>Rédaction de la <strong>documentation technique d'intégration</strong> à destination des partenaires</li>
-              </ul>
-              <div class="tl-tags">
-                <span class="tl-tag">X-Road 7.4.0</span><span class="tl-tag">Docker</span>
-                <span class="tl-tag">FastAPI</span><span class="tl-tag">Python</span>
-                <span class="tl-tag">PostgreSQL</span><span class="tl-tag">Keycloak</span>
-                <span class="tl-tag">UBL 2.1</span><span class="tl-tag">REST</span>
-                <span class="tl-tag">Spring Boot</span><span class="tl-tag">Java</span>
-                <span class="tl-tag">Ubuntu 22.04</span><span class="tl-tag">OVH VPS</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- LASPAD Stage -->
-          <div class="tl-item" data-roles="fullstack data-analyst">
-            <div class="tl-card">
-              <div class="tl-header">
-                <div class="tl-role">Développeur Python & Data — Stage</div>
-                <div class="tl-period">Jan 2024 → Sept 2024</div>
-              </div>
-              <div class="tl-org">LASPAD</div>
-              <div class="tl-location">📍 Sénégal</div>
-              <ul class="tl-tasks">
-                <li>Administration de la base de données</li>
-                <li>Collecte, gestion et analyse statistique des données</li>
-                <li>Mise en place de tableaux de bord dynamiques <strong>Power BI</strong></li>
-                <li>Développement de la plateforme <strong>Global Africa</strong> (en équipe) & de la <strong>plateforme de podcast du Labo</strong></li>
-                <li>Mise en place d'un <strong>chatbot</strong> du laboratoire</li>
-                <li>Événementiel <strong>Only Coder</strong> et capitalisation des connaissances</li>
-              </ul>
-              <a href="https://santaane.mansatoulo.fr/" target="_blank" class="tl-link">
-                🔗 santaane.mansatoulo.fr ↗
-              </a>
-              <div class="tl-tags">
-                <span class="tl-tag">Python</span><span class="tl-tag">Power BI</span>
-                <span class="tl-tag">Chatbot</span><span class="tl-tag">SQL</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- GROW ACADEMY -->
-          <div class="tl-item" data-roles="bi data-analyst">
-            <div class="tl-card">
-              <div class="tl-header">
-                <div class="tl-role">Formateur en Informatique</div>
-                <div class="tl-period">Jan 2023 → Nov 2024</div>
-              </div>
-              <div class="tl-org">GROW ACADEMY</div>
-              <div class="tl-location">📍 Sénégal · Programme de formation de jeunes femmes</div>
-              <ul class="tl-tasks">
-                <li>Formations en <strong>Excel</strong> et <strong>Power BI Desktop</strong></li>
-                <li>Data Analytics avec <strong>Python</strong></li>
-                <li>Analyse statistique et reporting</li>
-                <li>Accompagnement à l'obtention de <strong>certifications</strong> sur plateformes en ligne</li>
-              </ul>
-              <div class="tl-tags">
-                <span class="tl-tag">Excel</span><span class="tl-tag">Power BI</span>
-                <span class="tl-tag">Python</span><span class="tl-tag">Formation</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Assistant IT -->
-          <div class="tl-item" data-always="last">
-            <div class="tl-card">
-              <div class="tl-header">
-                <div class="tl-role">Assistant IT — Salle Informatique</div>
-                <div class="tl-period">Année scolaire 2023/2024</div>
-              </div>
-              <div class="tl-org">Lycée Demba Diop — Mbour</div>
-              <div class="tl-location">📍 Mbour, Sénégal</div>
-              <ul class="tl-tasks">
-                <li>Gestion de la salle informatique et saisie des notes et épreuves</li>
-                <li>Assurer la coordination des ressources numériques</li>
-                <li>Formation des professeurs sur la saisie de documents scientifiques</li>
-                <li>Orientation des élèves vers des concours et opportunités</li>
-              </ul>
-            </div>
-          </div>
-
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>Parcours</span></nav>
+        <h1 class="page-title">Parcours, compétences <em>&amp; certifications</em>.</h1>
+        <p class="lead">Data Analyst et ingénieur IA, je couvre toute la chaîne de valeur de la donnée : collecte et fiabilisation, modélisation, restitution décisionnelle et IA générative en production.</p>
+        <div class="page-hero-actions">
+          <a class="btn btn--primary" href="contact.html?objet=mission&amp;demande=cv">Recevoir mon CV à jour <svg class="i i--move" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="btn btn--ghost" href="projects.html">Voir les réalisations</a>
         </div>
       </div>
+    </section>
 
-      <!-- ── FORMATIONS ──────────────────────────── -->
-      <div class="resume-section reveal">
-        <div class="rs-label">Éducation</div>
-        <h2 class="rs-title">Formations Académiques</h2>
+    <div class="focus-bar" data-focus-bar>
+      <div class="container focus-inner">
+        <span class="mono-label">Mettre en avant</span>
+        <div class="segmented" role="group" aria-label="Profil à mettre en avant">
+          <button type="button" data-focus="all" aria-pressed="true" data-summary="Data Analyst et ingénieur IA : collecte et fiabilisation des données, modélisation, restitution décisionnelle et IA générative en production, avec une solide expérience de formateur.">Vue complète</button>
+          <button type="button" data-focus="analyst" aria-pressed="false" data-summary="SQL avancé, modélisation, Power BI / Looker et suivi de KPI : je transforme des données dispersées en indicateurs fiables, partagés par toute l'organisation.">Data Analyst &amp; BI</button>
+          <button type="button" data-focus="scientist" aria-pressed="false" data-summary="Machine Learning, Deep Learning et LLM/RAG : des modèles évalués rigoureusement, publiés (Springer) et mis en production auprès de plus de 10 000 utilisateurs.">Data Scientist &amp; IA</button>
+          <button type="button" data-focus="engineer" aria-pressed="false" data-summary="Pipelines ETL Python vers PostgreSQL, API FastAPI, Docker et interopérabilité X-Road : des flux de données fiables, sécurisés et documentés.">Data Engineer</button>
+          <button type="button" data-focus="dev" aria-pressed="false" data-summary="Back-end Python (FastAPI, Flask, Django), PostgreSQL et authentification Keycloak / OAuth2 : des plateformes conçues de A à Z et déployées en production.">Développeur Python</button>
+          <button type="button" data-focus="trainer" aria-pressed="false" data-summary="Formateur Data pour GrowAcademy, UNCHK, ISM et FORCE-N : Excel, Power BI, Python et IA, enseignés à partir de cas d'usage réels.">Formateur</button>
+        </div>
+      </div>
+    </div>
 
-        <div class="edu-card">
-          <div class="edu-icon">🔬</div>
+    <section class="section" style="padding-top:clamp(32px,4vw,48px);">
+      <div class="container">
+        <p class="focus-summary" data-focus-summary aria-live="polite">Data Analyst et ingénieur IA : collecte et fiabilisation des données, modélisation, restitution décisionnelle et IA générative en production, avec une solide expérience de formateur.</p>
+
+        <div class="resume-layout" style="margin-top:clamp(40px,5vw,56px);">
           <div>
-            <div class="edu-degree">Doctorat — Système Intelligent Multimodal de Diagnostic Automatisé des Maladies Hématologiques</div>
-            <div class="edu-school">École Doctorale · Université Assane Seck de Ziguinchor</div>
-            <div class="edu-period">2026 – 2029</div>
-            <div class="edu-details">
-              Analyse conjointe d'images microscopiques et de données cliniques. Collecte d'images microscopiques de cellules sanguines via des partenariats avec des centres de santé, réseaux de neurones convolutionnels (CNN) pour le traitement d'image, fusion de données par techniques d'analyse avancées et modèles prédictifs.<br><br>
-              <strong style="color: var(--text);">Équipe d'encadrement :</strong> Pr Edouard Ngor Sarr (encadreur principal) · Pr Mamadou Soumboundou · Pr Cheikh Sall · Pr Ousmane Sall (co-encadreurs) · Dr Dieu-Donné Okalas Ossami (USTM, Gabon)
-            </div>
-          </div>
-        </div>
+            <!-- Expériences -->
+            <section class="resume-block" aria-labelledby="exp-title">
+              <span class="eyebrow">Expériences</span>
+              <h2 id="exp-title">Expériences professionnelles</h2>
+              <div class="timeline" data-focus-scope>
 
-        <div class="edu-card">
-          <div class="edu-icon">🎓</div>
-          <div>
-            <div class="edu-degree">Master — Big Data Analytics</div>
-            <div class="edu-school">Université Numérique Cheikh Hamidou Kane (UNCHK)</div>
-            <div class="edu-period">2021 – 2023</div>
-            <div class="edu-details">
-              Réseaux de neurones et Deep Learning · Traitement de données avec QGIS, R & Python · 
-              Base de données NoSQL · Machine Learning · Programmation fonctionnelle avancée (Scala, Spark, Hadoop, MapReduce) · Langage R & Python<br><br>
-              <strong style="color: var(--text);">Mémoires :</strong><br>
-              · Mise en place d'algorithmes d'IA pour l'analyse de données et la génération d'itinéraires techniques dans le secteur agricole<br>
-              · Étude et Conception d'un crawler et scraper intelligents large spectre
-            </div>
-          </div>
-        </div>
+                <article class="tl" data-roles="analyst scientist engineer dev">
+                  <span class="tl-mark" aria-hidden="true">FN</span>
+                  <div class="tl-body">
+                    <div class="tl-head"><h3 class="tl-role">Data Analyst &amp; Data Scientist · Développeur Python</h3><span class="tl-date">Depuis oct. 2024</span></div>
+                    <div class="tl-org">FORCE-N · UNCHK × Fondation Mastercard</div>
+                    <p class="tl-note">Stage Data Engineer (oct. 2024 – mars 2025), puis consultant Data Scientist &amp; Analyst depuis avril 2025.</p>
+                    <div class="tl-group">
+                      <h4>Données, SQL &amp; BI</h4>
+                      <ul>
+                        <li>Pipelines d'ingestion et de transformation Python (API REST, Jotform, sources multiformats) vers <strong>PostgreSQL</strong> : contrôles qualité, journalisation, fiabilisation.</li>
+                        <li>Requêtes SQL analytiques (CTE, fenêtrage) et modèles <strong>LookML</strong> pour une définition unique et partagée des indicateurs.</li>
+                        <li>Tableaux de bord <strong>Power BI</strong> de suivi des KPI en temps réel ; formulaires de candidature Jotform (apprenants, mentors, consultants).</li>
+                      </ul>
+                    </div>
+                    <div class="tl-group">
+                      <h4>IA générative &amp; MLOps</h4>
+                      <ul>
+                        <li>Assistant conversationnel <strong>LLM/RAG</strong> en production auprès de plus de 10&nbsp;000 utilisateurs (Docker, FastAPI).</li>
+                        <li>Système <strong>ATS</strong> : scoring automatique de CV et classement des candidats par compétences.</li>
+                        <li>Garde-fous LLM (injection de prompt, données personnelles, cas d'échec) ; MLflow, DVC et suivi de dérive.</li>
+                      </ul>
+                    </div>
+                    <div class="tl-group">
+                      <h4>Plateformes (OnlyCodeur)</h4>
+                      <ul>
+                        <li>Module IA de classement de la plateforme d'incubation <strong>FODE</strong> ; plateforme de vote sécurisée ; Manakaan (en cours) ; plateforme d'entrepreneuriat numérique.</li>
+                      </ul>
+                    </div>
+                    <div class="chips"><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">Looker</span><span class="chip">Power BI</span><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">LLM / RAG</span><span class="chip">MLflow</span></div>
+                  </div>
+                </article>
 
-        <!-- Licence — avec lien vidéo graduation -->
-        <div class="edu-card">
-          <div class="edu-icon">💻</div>
-          <div>
-            <div class="edu-degree">Licence — Mathématiques Appliquées & Informatique</div>
-            <div class="edu-school">Université Numérique Cheikh Hamidou Kane (UNCHK)</div>
-            <div class="edu-period">2018 – 2021</div>
-            <div class="edu-details">
-              POO & Python · Programmation Java · PHP · Projet de Fin d'Étude : Mise en place d'une plateforme de Gestion d'une Clinique
-            </div>
-            <!-- Pill lien vidéo -->
-            <a href="https://youtube.com/clip/UgkxXdacPRyWwfriz3VOkkBLTN4PwAQDVp0G?si=5Ba9CU5s6WSQQOyX"
-               target="_blank" rel="noopener" class="edu-video-pill">
-              <span>▶</span>
-              Cérémonie de remise des diplômes — Félicitations pour Huawei ICT par M. LO ↗
-            </a>
-          </div>
-        </div>
+                <article class="tl" data-roles="engineer dev">
+                  <span class="tl-mark" aria-hidden="true">ABI</span>
+                  <div class="tl-body">
+                    <div class="tl-head"><h3 class="tl-role">Ingénieur intégration &amp; traitement de données transactionnelles</h3><span class="tl-date">2025 · ~ 1 an</span></div>
+                    <div class="tl-org">Africa Blue Interaction</div>
+                    <ul>
+                      <li>Conception et déploiement d'une <strong>infrastructure X-Road privée</strong> : Central Server, 4 Security Servers (Fayma, Partenaire, Medicis, SamaRDV), CA de test et horodatage, conteneurisés sous Docker.</li>
+                      <li>Administration X-Road : enregistrement des membres, certificats AUTH/SIGN, OCSP, configuration globale, droits d'accès, clés PIN.</li>
+                      <li>Middleware <strong>FastAPI</strong> d'import de factures UBL 2.1 dans Fayma e-Invoice : Keycloak (OAuth2), validation XML, résolution contrat / bon de commande.</li>
+                      <li>Intégration Medicis ↔ SamaRDV : 3 services REST (recherche patient, création et annulation de rendez-vous) et documentation pour les partenaires.</li>
+                    </ul>
+                    <div class="chips"><span class="chip">X-Road 7.4</span><span class="chip">Docker</span><span class="chip">FastAPI</span><span class="chip">Keycloak</span><span class="chip">UBL 2.1</span><span class="chip">Spring Boot</span><span class="chip">Ubuntu 22.04</span></div>
+                  </div>
+                </article>
 
-        <div class="edu-card">
-          <div class="edu-icon">📚</div>
-          <div>
-            <div class="edu-degree">Baccalauréat Série Sciences Expérimentales (S2)</div>
-            <div class="edu-school">Lycée Demba Diop — Mbour</div>
-            <div class="edu-period">Juillet 2018</div>
-          </div>
-        </div>
+                <article class="tl" data-roles="analyst dev">
+                  <span class="tl-mark" aria-hidden="true">LS</span>
+                  <div class="tl-body">
+                    <div class="tl-head"><h3 class="tl-role">Développeur Python &amp; Data Analyst</h3><span class="tl-date">Depuis janv. 2024</span></div>
+                    <div class="tl-org">LASPAD · Université Gaston Berger</div>
+                    <p class="tl-note">Stage (janv. – sept. 2024), puis Data Analyst depuis avril 2025.</p>
+                    <ul>
+                      <li>Administration de la base de données, collecte et gestion des données de recherche.</li>
+                      <li>Analyse statistique, reporting et <strong>tableaux de bord Power BI</strong> pour les équipes du laboratoire.</li>
+                      <li>Développement du <strong>chatbot</strong> du laboratoire, de la plateforme Global Africa (en équipe), de la plateforme événementielle et de la plateforme de podcasts.</li>
+                    </ul>
+                    <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">Statistique</span><span class="chip">Django</span></div>
+                  </div>
+                </article>
 
-        <div class="edu-card">
-          <div class="edu-icon">🧠</div>
-          <div>
-            <div class="edu-degree">Formation — Imagerie Médicale & IA</div>
-            <div class="edu-school">SPARK ACADEMY</div>
-            <div class="edu-period">Janvier 2025 – Septembre 2025</div>
-            <div class="edu-details">
-              Annotation de jeux de données médicales · Traitement de données IRM · Entraînement de modèles de prédiction de tumeur cérébrale<br><br>
-              <strong style="color: var(--accent);">Article publié :</strong> SenTumorNet: A Lightweight 3D U-Net Model for Brain Tumor Segmentation in Sub-Saharan African MRI Data
-            </div>
-          </div>
-        </div>
+                <article class="tl" data-roles="trainer analyst">
+                  <span class="tl-mark" aria-hidden="true">FD</span>
+                  <div class="tl-body">
+                    <div class="tl-head"><h3 class="tl-role">Coach &amp; formateur Data Analyst</h3><span class="tl-date">Depuis 2023</span></div>
+                    <div class="tl-org">GrowAcademy · UNCHK · ISM · FORCE-N</div>
+                    <p class="tl-note">Dont GrowAcademy (janv. 2023 – nov. 2024) : programme de formation de jeunes femmes.</p>
+                    <ul>
+                      <li>Enseignement d'<strong>Excel et Power BI</strong> orienté métier et efficacité opérationnelle.</li>
+                      <li>Initiation à <strong>Python pour la data</strong> à partir de cas d'usage réels.</li>
+                      <li>Articulation entre statistique et reporting au service de l'aide à la décision.</li>
+                      <li>Accompagnement des apprenants vers les <strong>certifications</strong>.</li>
+                    </ul>
+                  </div>
+                </article>
 
-      </div>
-
-      <!-- ── COMPÉTITIONS ────────────────────────── -->
-      <div class="resume-section reveal">
-        <div class="rs-label">Compétitions & Hackathons</div>
-        <h2 class="rs-title">Distinctions & Palmarès</h2>
-
-        <div class="timeline">
-
-          <!-- HUAWEI ICT — avec vidéo embarquée -->
-          <div class="tl-item">
-            <div class="tl-card">
-              <div class="tl-header">
-                <div class="tl-role">🏆 Huawei ICT Competition — Cloud Track</div>
-                <div class="tl-period">2024</div>
+                <article class="tl" data-roles="trainer" data-last="true">
+                  <span class="tl-mark" aria-hidden="true">DD</span>
+                  <div class="tl-body">
+                    <div class="tl-head"><h3 class="tl-role">Assistant IT · salle informatique</h3><span class="tl-date">2023 – 2024</span></div>
+                    <div class="tl-org">Lycée Demba Diop, Mbour</div>
+                    <ul>
+                      <li>Gestion de la salle informatique et coordination des ressources numériques.</li>
+                      <li>Formation des professeurs à la saisie de documents scientifiques ; orientation des élèves vers des concours.</li>
+                    </ul>
+                  </div>
+                </article>
               </div>
-              <ul class="tl-tasks">
-                <li><strong>1er ex-aequo</strong> à l'Examen Préliminaire · Sénégal</li>
-                <li><strong>2ème</strong> à la Finale Nationale · Sénégal</li>
-                <li>Représentant du Sénégal à la <strong>Finale Régionale en Tunisie</strong></li>
-                <li>Création et déploiement de services sur <strong>Huawei Cloud</strong></li>
-                <li>Analyse des performances et optimisation avec services IA</li>
-              </ul>
+            </section>
 
-            </div>
-          </div>
-
-          <!-- Deep Learning Indaba -->
-          <div class="tl-item">
-            <div class="tl-card">
-              <div class="tl-header">
-                <div class="tl-role">🧠 Deep Learning Indaba 2024</div>
-                <div class="tl-period">Sept 2024</div>
+            <!-- Formation -->
+            <section class="resume-block" aria-labelledby="edu-title">
+              <span class="eyebrow">Formation</span>
+              <h2 id="edu-title">Formation académique</h2>
+              <div class="card edu">
+                <div class="edu-item">
+                  <span class="tl-date">2026 – 2029</span>
+                  <div>
+                    <h3>Doctorat · système intelligent multimodal de diagnostic des maladies hématologiques</h3>
+                    <div class="school">École doctorale · Université Assane Seck de Ziguinchor</div>
+                    <p>Analyse conjointe d'images microscopiques de cellules sanguines et de données cliniques (CNN, fusion de données, modèles prédictifs).</p>
+                  </div>
+                </div>
+                <div class="edu-item">
+                  <span class="tl-date">2021 – 2023</span>
+                  <div>
+                    <h3>Master Big Data Analytics</h3>
+                    <div class="school">Université Numérique Cheikh Hamidou Kane (UNCHK)</div>
+                    <p>Machine Learning, Deep Learning, NoSQL, R, Python, QGIS, Scala, Spark, Hadoop. Mémoires : IA pour la génération d'itinéraires techniques agricoles ; conception d'un crawler et scraper intelligents.</p>
+                  </div>
+                </div>
+                <div class="edu-item">
+                  <span class="tl-date">Janv. – sept. 2025</span>
+                  <div>
+                    <h3>Imagerie médicale : tumeurs cérébrales (IRM)</h3>
+                    <div class="school">Spark Academy</div>
+                    <p>Annotation de données médicales, traitement d'IRM et entraînement de modèles, à l'origine de la publication SenTumorNet.</p>
+                  </div>
+                </div>
+                <div class="edu-item">
+                  <span class="tl-date">2018 – 2021</span>
+                  <div>
+                    <h3>Licence Mathématiques appliquées et informatique</h3>
+                    <div class="school">Université Numérique Cheikh Hamidou Kane (UNCHK)</div>
+                    <p>POO et Python, Java, PHP. Projet de fin d'études : plateforme de gestion d'une clinique.</p>
+                  </div>
+                </div>
+                <div class="edu-item">
+                  <span class="tl-date">2018</span>
+                  <div>
+                    <h3>Baccalauréat scientifique (S2)</h3>
+                    <div class="school">Lycée Demba Diop, Mbour</div>
+                  </div>
+                </div>
               </div>
-              <ul class="tl-tasks">
-                <li>6ème édition du plus grand rassemblement IA du continent africain</li>
-                <li><strong>17ème en individuel</strong> — Hackathon LLM</li>
-                <li><strong>23ème en équipe</strong> — NLP</li>
-              </ul>
-            </div>
-          </div>
+            </section>
 
-          <!-- Zindi -->
-          <div class="tl-item">
-            <div class="tl-card">
-              <div class="tl-header">
-                <div class="tl-role">📈 Zindi Africa — Compétitions Data Science</div>
-                <div class="tl-period">Jan 2025</div>
+            <!-- Distinctions -->
+            <section class="resume-block" aria-labelledby="awards-title">
+              <span class="eyebrow">Recherche &amp; compétitions</span>
+              <h2 id="awards-title">Publications et distinctions</h2>
+              <div class="card">
+                <div class="awards">
+                  <div class="award"><div class="award-rank" style="font-size:1.4rem;">2026</div><div><h3>SenTumorNet · Springer</h3><p>Lightweight 3D U-Net for Brain Tumor Segmentation in Sub-Saharan African MRI Data. Wane, P. S. et al. DOI 10.1007/978-3-032-16365-3_19.</p></div></div>
+                  <div class="award"><div class="award-rank" style="font-size:1.4rem;">Data</div><div><h3>SKDrepaData · OpenReview</h3><p>Jeu de données multisite ouest-africain pour la détection de la drépanocytose : 1&nbsp;861 images, 33&nbsp;832 cellules annotées.</p></div></div>
+                  <div class="award"><div class="award-rank">2<sup>e</sup></div><div><h3>Huawei ICT Competition 2024 · Cloud</h3><p>1<sup>er</sup> ex-aequo à l'examen préliminaire, 2<sup>e</sup> national, finale régionale en Tunisie.</p></div></div>
+                  <div class="award"><div class="award-rank">3<sup>e</sup></div><div><h3>Zindi · Sénégal</h3><p>3<sup>e</sup> au classement national (janvier 2025).</p></div></div>
+                  <div class="award"><div class="award-rank">17<sup>e</sup></div><div><h3>Deep Learning Indaba 2024</h3><p>17<sup>e</sup> au hackathon LLM (individuel), 23<sup>e</sup> au challenge NLP (équipe).</p></div></div>
+                </div>
               </div>
-              <ul class="tl-tasks">
-                <li><strong>3ème au Sénégal</strong> sur la plateforme de compétitions ZINDI</li>
+            </section>
+          </div>
+
+          <!-- Barre latérale -->
+          <aside class="resume-side" aria-label="Compétences et informations">
+            <div class="side-card">
+              <h2>Compétences</h2>
+              <div class="skills-list" data-focus-scope>
+                <div class="skill-group" data-roles="analyst engineer"><h3>SQL &amp; modélisation</h3><p>SQL avancé (CTE, fenêtrage, optimisation), PostgreSQL, modélisation relationnelle, NoSQL</p></div>
+                <div class="skill-group" data-roles="analyst trainer"><h3>BI &amp; analytics</h3><p>Power BI, Looker / LookML, Excel avancé, définition et suivi de KPI, CRM</p></div>
+                <div class="skill-group" data-roles="scientist"><h3>IA générative</h3><p>LLM, RAG (chunking, embeddings FR, BGE-m3, reranking), FAISS, ChromaDB, pgvector, garde-fous, TTS</p></div>
+                <div class="skill-group" data-roles="scientist"><h3>Machine &amp; Deep Learning</h3><p>scikit-learn, XGBoost, Random Forest, LSTM, TensorFlow, PyTorch, vision (3D U-Net, détection, Roboflow)</p></div>
+                <div class="skill-group" data-roles="engineer analyst"><h3>Data Engineering</h3><p>ETL Python, API REST, ingestion multiformat (PDF scannés, Word, OCR), KoboToolbox, Jotform</p></div>
+                <div class="skill-group" data-roles="scientist engineer"><h3>MLOps</h3><p>FastAPI, Docker, MLflow, DVC, suivi de dérive, inférence batch et temps réel</p></div>
+                <div class="skill-group" data-roles="dev engineer"><h3>Back-end &amp; intégration</h3><p>Python (FastAPI, Flask, Django), X-Road 7.4, Keycloak (OAuth2), UBL 2.1 / XML, Spring Boot, Java, PHP</p></div>
+                <div class="skill-group" data-roles="engineer scientist"><h3>Big Data</h3><p>Spark, Hadoop, MapReduce, Scala</p></div>
+                <div class="skill-group" data-roles="engineer dev"><h3>Cloud &amp; systèmes</h3><p>Huawei Cloud, AWS, Oracle Cloud, Docker, Ubuntu, OVH</p></div>
+                <div class="skill-group" data-roles="analyst scientist trainer"><h3>Statistique</h3><p>Analyse statistique et reporting, R, Python, QGIS</p></div>
+                <div class="skill-group" data-roles="trainer dev"><h3>Méthodes</h3><p>Git, tests, logging, documentation technique, Scrum, pédagogie</p></div>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <h2>Certifications</h2>
+              <ul class="cert-list">
+                <li><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><div>X-Road® Central Server Administrator<span>NIIS</span></div></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><div>X-Road® Fundamentals<span>NIIS</span></div></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><div>OCI 2024 Generative AI Professional<span>Oracle · 1Z0-1127-24</span></div></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><div>OCI 2023 AI Foundations Associate<span>Oracle</span></div></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><div>Fundamentals of Deep Learning<span>NVIDIA</span></div></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><div>AWS Academy Educator<span>Amazon Web Services</span></div></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><div>Computer Vision<span>Kaggle</span></div></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><div>Artificial Intelligence Fundamentals<span>IBM SkillsBuild</span></div></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><div>Introduction to Data Science<span>Cisco Networking Academy</span></div></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><div>Generative AI Overview for Project Managers<span>PMI</span></div></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><div>The Basics of Scrum<span>PMI</span></div></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><div>AWS Educate : Cloud Computing 101 et parcours Getting Started<span>Amazon Web Services</span></div></li>
               </ul>
             </div>
-          </div>
 
+            <div class="side-card">
+              <h2>Langues</h2>
+              <dl class="lang-list">
+                <div><dt>Français</dt><dd>Langue maternelle</dd></div>
+                <div><dt>Anglais</dt><dd>Niveau académique</dd></div>
+              </dl>
+            </div>
+
+            <div class="side-card">
+              <h2>Profils en ligne</h2>
+              <ul class="side-links">
+                <li><a href="https://www.linkedin.com/in/papa-seydou-wane-37abaa1a1/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+                <li><a href="https://github.com/SeydouWane" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+                <li><a href="https://www.kaggle.com/papaseydouwane" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-kaggle"/></svg>Kaggle</a></li>
+                <li><a href="https://zindi.africa/users/PapaSeydouWANE" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg>Zindi</a></li>
+              </ul>
+            </div>
+
+            <div class="side-card">
+              <h2>Références</h2>
+              <p class="muted" style="font-size:.94rem;">Références professionnelles (FORCE-N, Africa Blue Interaction, LASPAD, formation) et académiques communiquées sur demande.</p>
+              <a class="link-arrow" href="contact.html?objet=mission&amp;demande=cv" style="margin-top:14px;">Demander CV et références <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </aside>
         </div>
       </div>
+    </section>
+  </main>
 
-    </main>
-
-    <!-- RIGHT : SIDEBAR -->
-    <aside class="sidebar">
-
-      <!-- COMPÉTENCES TECHNIQUES -->
-      <div class="sidebar-section reveal">
-        <div class="sb-title">Compétences Techniques</div>
-        <div class="skill-bars">
-          <div class="skill-bar-item" data-roles="fullstack data-scientist data-engineer">
-            <div class="skill-bar-top"><span class="skill-bar-name">Python & Data Science</span><span class="skill-bar-pct">95%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.95"></div></div>
-          </div>
-          <div class="skill-bar-item" data-roles="data-scientist">
-            <div class="skill-bar-top"><span class="skill-bar-name">Machine Learning / DL</span><span class="skill-bar-pct">88%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.88"></div></div>
-          </div>
-          <div class="skill-bar-item" data-roles="data-analyst bi">
-            <div class="skill-bar-top"><span class="skill-bar-name">Power BI & Visualisation</span><span class="skill-bar-pct">90%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.90"></div></div>
-          </div>
-          <div class="skill-bar-item" data-roles="data-scientist">
-            <div class="skill-bar-top"><span class="skill-bar-name">NLP / LLM / RAG</span><span class="skill-bar-pct">82%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.82"></div></div>
-          </div>
-          <div class="skill-bar-item" data-roles="data-engineer fullstack">
-            <div class="skill-bar-top"><span class="skill-bar-name">SQL / NoSQL</span><span class="skill-bar-pct">85%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.85"></div></div>
-          </div>
-          <div class="skill-bar-item" data-roles="fullstack">
-            <div class="skill-bar-top"><span class="skill-bar-name">Développement Web (Flask/FastAPI)</span><span class="skill-bar-pct">80%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.80"></div></div>
-          </div>
-          <div class="skill-bar-item" data-roles="data-engineer">
-            <div class="skill-bar-top"><span class="skill-bar-name">Big Data (Spark, Hadoop)</span><span class="skill-bar-pct">75%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.75"></div></div>
-          </div>
-          <div class="skill-bar-item" data-roles="data-engineer fullstack">
-            <div class="skill-bar-top"><span class="skill-bar-name">Cloud (AWS, Huawei, Oracle)</span><span class="skill-bar-pct">78%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.78"></div></div>
-          </div>
-          <div class="skill-bar-item" data-roles="data-engineer data-scientist">
-            <div class="skill-bar-top"><span class="skill-bar-name">MLOps (MLflow, DVC, Docker)</span><span class="skill-bar-pct">76%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.76"></div></div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html" aria-label="Papa Seydou WANE — accueil">
+            <span class="brand-mark" aria-hidden="true">PS</span>
+            <span class="brand-text"><strong>Papa Seydou WANE</strong><span>Data &amp; IA · Consultant</span></span>
+          </a>
+          <p>Data Analyst et ingénieur IA, consultant et formateur. Basé à Mbour, Sénégal, sur site ou à distance.</p>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/papa-seydou-wane-37abaa1a1/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+            <a href="https://github.com/SeydouWane" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a>
+            <a href="https://www.kaggle.com/papaseydouwane" target="_blank" rel="noopener" aria-label="Kaggle"><svg class="i" aria-hidden="true"><use href="#i-kaggle"/></svg></a>
+            <a href="https://zindi.africa/users/PapaSeydouWANE" target="_blank" rel="noopener" aria-label="Zindi"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg></a>
           </div>
         </div>
-      </div>
-
-      <!-- OUTILS & TECHNOLOGIES -->
-      <div class="sidebar-section reveal">
-        <div class="sb-title">Outils & Technologies</div>
-        <div class="tools-grid">
-          <span class="tool-chip">Python</span><span class="tool-chip">PyTorch</span>
-          <span class="tool-chip">TensorFlow</span><span class="tool-chip">Scikit-learn</span>
-          <span class="tool-chip">Pandas</span><span class="tool-chip">Flask</span>
-          <span class="tool-chip">FastAPI</span><span class="tool-chip">Django</span>
-          <span class="tool-chip">Power BI</span><span class="tool-chip">Excel</span>
-          <span class="tool-chip">PostgreSQL</span><span class="tool-chip">MongoDB</span>
-          <span class="tool-chip">Spark</span><span class="tool-chip">Hadoop</span>
-          <span class="tool-chip">Scala</span><span class="tool-chip">R</span>
-          <span class="tool-chip">QGIS</span><span class="tool-chip">Roboflow</span>
-          <span class="tool-chip">KoboToolbox</span><span class="tool-chip">Jotform</span>
-          <span class="tool-chip">AWS</span><span class="tool-chip">Huawei Cloud</span>
-          <span class="tool-chip">Oracle Cloud</span><span class="tool-chip">Tailwind CSS</span>
-          <span class="tool-chip">Git / GitHub</span><span class="tool-chip">Docker</span>
-          <span class="tool-chip">X-Road</span><span class="tool-chip">Keycloak</span>
-          <span class="tool-chip">Java / Spring Boot</span>
+        <div class="footer-col">
+          <h2>Navigation</h2>
+          <ul>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="projects.html">Réalisations</a></li>
+            <li><a href="formations.html">Formations</a></li>
+            <li><a href="resume.html">Parcours</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Collaborer</h2>
+          <ul>
+            <li><a href="contact.html?objet=consultance">Consultance</a></li>
+            <li><a href="contact.html?objet=mission">Mission ou contrat</a></li>
+            <li><a href="contact.html?objet=formation">Formation</a></li>
+            <li><a href="contact.html?objet=mission&amp;demande=cv">Demander mon CV</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:papaseydou.wane@unchk.edu.sn">E-mail</a></li>
+            <li><a href="https://wa.me/221774532238" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="contact.html">Formulaire</a></li>
+          </ul>
         </div>
       </div>
-
-      <!-- CERTIFICATIONS -->
-      <div class="sidebar-section reveal">
-        <div class="sb-title">Certifications</div>
-        <div class="certif-list">
-          <div class="certif-item">
-            <span class="certif-icon">🔐</span>
-            <div><div class="certif-name">X-Road® Central Server Administrator</div><div class="certif-org">Nordic Institute for Interoperability Solutions</div></div>
-          </div>
-          <div class="certif-item">
-            <span class="certif-icon">🔐</span>
-            <div><div class="certif-name">X-Road® Fundamentals</div><div class="certif-org">Nordic Institute for Interoperability Solutions</div></div>
-          </div>
-          <div class="certif-item">
-            <span class="certif-icon">☁️</span>
-            <div><div class="certif-name">Oracle Cloud Infrastructure 2024 — Generative AI Professional</div><div class="certif-org">Oracle · 1Z0-1127-24</div></div>
-          </div>
-          <div class="certif-item">
-            <span class="certif-icon">🏫</span>
-            <div><div class="certif-name">AWS Academy Educator</div><div class="certif-org">Amazon Web Services</div></div>
-          </div>
-          <div class="certif-item">
-            <span class="certif-icon">🧠</span>
-            <div><div class="certif-name">Fundamentals of Deep Learning</div><div class="certif-org">NVIDIA</div></div>
-          </div>
-          <div class="certif-item">
-            <span class="certif-icon">☁️</span>
-            <div><div class="certif-name">Oracle Cloud Infrastructure 2023 — AI Certified Foundations Associate</div><div class="certif-org">Oracle</div></div>
-          </div>
-          <div class="certif-item">
-            <span class="certif-icon">👁️</span>
-            <div><div class="certif-name">Computer Vision</div><div class="certif-org">Kaggle</div></div>
-          </div>
-          <div class="certif-item">
-            <span class="certif-icon">📋</span>
-            <div><div class="certif-name">Generative AI Overview for Project Managers</div><div class="certif-org">PMI</div></div>
-          </div>
-          <div class="certif-item">
-            <span class="certif-icon">📋</span>
-            <div><div class="certif-name">The Basics of Scrum</div><div class="certif-org">PMI</div></div>
-          </div>
-          <div class="certif-item">
-            <span class="certif-icon">🔧</span>
-            <div><div class="certif-name">Introduction to OpenStack and Kubernetes Orchestrators</div><div class="certif-org">Coursera</div></div>
-          </div>
-        </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Papa Seydou WANE. Tous droits réservés.</span>
+        <span>Conçu et développé à Mbour, Sénégal</span>
       </div>
-
-      <!-- LANGUES -->
-      <div class="sidebar-section reveal">
-        <div class="sb-title">Langues</div>
-        <div class="lang-list">
-          <div class="lang-item"><span class="lang-name">🇫🇷 Français</span><span class="lang-level">Langue maternelle</span></div>
-          <div class="lang-item"><span class="lang-name">🇬🇧 Anglais</span><span class="lang-level">Académique</span></div>
-        </div>
-      </div>
-
-      <!-- CONTACT RAPIDE -->
-      <div class="sidebar-section reveal">
-        <div class="sb-title">Contact</div>
-        <div class="contact-list">
-          <a href="tel:+221774532238" class="contact-item"><span>📞</span><span>+221 77 453 2238</span></a>
-          <a href="mailto:papaseydou.wane@unchk.edu.sn" class="contact-item"><span>📧</span><span>papaseydou.wane@unchk.edu.sn</span></a>
-          <a href="https://portfolio-seydouwane.onrender.com/" target="_blank" class="contact-item"><span>🌐</span><span>portfolio-seydouwane.onrender.com</span></a>
-          <a href="https://github.com/SeydouWane" target="_blank" class="contact-item"><span>⌨️</span><span>github.com/SeydouWane</span></a>
-          <a href="https://www.linkedin.com/in/papa-seydou-wane-37abaa1a1/" target="_blank" class="contact-item"><span>💼</span><span>LinkedIn</span></a>
-          <a href="https://zindi.africa/users/PapaSeydouWANE" target="_blank" class="contact-item"><span>🏆</span><span>Zindi — 3ème au Sénégal</span></a>
-        </div>
-      </div>
-
-    </aside>
-  </div>
-
-  <!-- ── FOOTER ───────────────────────────────── -->
-  <footer>
-    <div class="footer-brand">PSW<span>.</span> Papa Seydou WANE</div>
-    <div class="footer-copy">© 2025 — Mbour, Sénégal 🇸🇳</div>
-    <div class="footer-links">
-      <a href="index.html">Accueil</a>
-      <a href="projects.html">Projets</a>
-      <a href="contact.html">Contact</a>
     </div>
   </footer>
-
-  <script src="js/roles.js"></script>
-  <script>
-    // Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((e, i) => {
-        if (e.isIntersecting) {
-          setTimeout(() => e.target.classList.add('visible'), i * 100);
-        }
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Role switch — adapte le sous-titre, les compétences et l'expérience mise en avant
-    function refreshRoleUI(role) {
-      PSWRoles.applyText('pageSubtitle', role, 'resumeSubtitle');
-      PSWRoles.reorder('.skill-bars', '.skill-bar-item', role);
-      PSWRoles.reorder('#expTimeline', '.tl-item', role);
-    }
-    const currentRole = PSWRoles.get();
-    PSWRoles.applyPills(currentRole);
-    refreshRoleUI(currentRole);
-    PSWRoles.initPillBar('#roleSwitch', refreshRoleUI);
-
-    // Animate skill bars when visible
-    const barObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const fills = entry.target.querySelectorAll('.skill-bar-fill');
-          fills.forEach((fill, i) => {
-            const w = parseFloat(fill.style.getPropertyValue('--w'));
-            setTimeout(() => {
-              fill.style.transform = `scaleX(${w})`;
-            }, i * 80);
-          });
-          barObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.2 });
-
-    const skillSection = document.querySelector('.skill-bars');
-    if (skillSection) barObserver.observe(skillSection.closest('.sidebar-section'));
-  </script>
 </body>
 </html>
