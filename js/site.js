@@ -12,7 +12,7 @@
   var EMAILJS = {
     publicKey: 'jmpEOeOOXPtI_9bo2',
     serviceId: 'service_qfhrf3s',
-    templateId: 'template_uskcwq1'
+    templateId: 'template_l1twk2m'
   };
   var CONTACT_EMAIL = 'papaseydou.wane@unchk.edu.sn';
 
@@ -307,6 +307,8 @@
         show(success);
       }, function (err) {
         setLoading(false);
+        // Détail technique pour le diagnostic (console du navigateur, F12).
+        if (window.console) console.error('EmailJS a refusé l\'envoi :', err && err.status, err && err.text);
         var tooFast = err && (err.status === 429 || /limit/i.test(String(err.text || '')));
         if (errorText) {
           errorText.textContent = tooFast
