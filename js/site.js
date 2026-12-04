@@ -460,7 +460,7 @@
       fetch(ASSISTANT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: history.slice(-8) }),
+        body: JSON.stringify({ messages: history.slice(-8), lang: LANG }),
         signal: ctrl ? ctrl.signal : undefined
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (data) { return { status: r.status, data: data }; });

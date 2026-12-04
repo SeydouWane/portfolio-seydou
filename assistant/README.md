@@ -26,7 +26,9 @@ Le site n'a pas besoin d'être republié : il appelle toujours la même adresse
 ## Si l'assistant ne répond plus
 
 Le site affiche alors un message de repli et les questions suggérées continuent de
-fonctionner. Causes probables : quota gratuit du jour épuisé (il se réinitialise chaque
-jour), clé révoquée, ou modèle retiré par Google. Dans ce dernier cas, définir la variable
-`GEMINI_MODELS` dans Vercel (par exemple `gemini-3.5-flash,gemini-3.5-flash-lite`) avec des
-modèles disponibles, puis redéployer.
+fonctionner. Causes probables : quota gratuit du jour épuisé (il se réinitialise à minuit,
+heure du Pacifique ; environ 500 requêtes par jour pour Flash-Lite, 20 pour Flash), clé
+révoquée, ou modèle retiré par Google. Dans ce dernier cas, définir la variable
+`GEMINI_MODELS` dans Vercel (par défaut `gemini-3.5-flash-lite,gemini-3.5-flash`, dans
+l'ordre d'essai) avec des modèles disponibles, puis redéployer. Les journaux Vercel
+(`vercel logs`) indiquent le code d'erreur de Google, sans le contenu des questions.

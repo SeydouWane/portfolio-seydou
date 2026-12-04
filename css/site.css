@@ -369,7 +369,14 @@ details.ix[hidden], .feature[hidden] { display: none; }
 .ask-a a { font-weight: 600; }
 .ask-form { display: flex; align-items: flex-end; gap: 16px; margin-top: 28px; }
 .ask-form .f-in { flex: 1; min-width: 0; }
-.ask-note { margin-top: 14px; max-width: 70ch; font-size: 0.8125rem; color: var(--muted); }
+/* Mise en avant sur fond jaune (accueil) */
+.sec--accent { background: var(--accent); }
+.sec--accent .sec-label span, .sec--accent .ask-a.is-loading { color: var(--ink-2); }
+.sec--accent .ask-intro, .sec--accent .ask-a { color: var(--ink); }
+.sec--accent .ask-item { border-top-color: rgba(17, 17, 17, 0.35); }
+.sec--accent .ask-chip:hover { background: var(--ink); color: #fff; }
+.sec--accent .btn:hover { background: #fff; border-color: #fff; color: var(--ink); }
+.sec--accent .f-in::placeholder { color: rgba(17, 17, 17, 0.55); }
 
 /* ---------- Contact ---------- */
 .contact-top { margin-bottom: clamp(40px, 5vw, 64px); }
