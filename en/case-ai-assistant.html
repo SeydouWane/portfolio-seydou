@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM + RAG AI assistant, case study — Papa Seydou Wane</title>
+  <meta name="description" content="Case study: an LLM + RAG assistant that answers from the FORCE-N programme's official documents, in production for more than 10,000 users.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://portfolio-seydouwane.onrender.com/en/case-ai-assistant.html">
+  <link rel="alternate" hreflang="fr" href="https://portfolio-seydouwane.onrender.com/cas-assistant-ia.html">
+  <link rel="alternate" hreflang="en" href="https://portfolio-seydouwane.onrender.com/en/case-ai-assistant.html">
+  <link rel="alternate" hreflang="x-default" href="https://portfolio-seydouwane.onrender.com/cas-assistant-ia.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="LLM + RAG AI assistant, case study — Papa Seydou Wane">
+  <meta property="og:description" content="An AI assistant on official documents, with safeguards, in production for more than 10,000 users.">
+  <meta property="og:url" content="https://portfolio-seydouwane.onrender.com/en/case-ai-assistant.html">
+  <meta property="og:image" content="https://portfolio-seydouwane.onrender.com/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hd">
+    <div class="wrap hd-in">
+      <a class="hd-name" href="index.html">Papa Seydou Wane</a>
+      <nav class="hd-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html#services">Services</a>
+        <a href="projects.html" aria-current="true">Projects</a>
+        <a href="training.html">Training</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <span class="hd-status"><span class="dot" aria-hidden="true"></span>Available</span>
+      <a class="hd-lang" href="../cas-assistant-ia.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+      <button class="hd-menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hd">
+      <div class="wrap">
+        <p class="crumb"><a href="index.html">Home</a> / <a href="projects.html">Projects</a> / Case study</p>
+        <h1 class="page-title">AI assistant</h1>
+        <div class="g12">
+          <p class="lede">A conversational assistant that answers users of the FORCE-N programme (UNCHK × Mastercard Foundation) from the programme's official documents. In production, for more than 10,000 users.</p>
+          <div class="page-actions"><a class="btn" href="contact.html?objet=autre">Request a demo <span class="arr" aria-hidden="true">→</span></a></div>
+        </div>
+        <dl class="g12 facts">
+          <div><dt>Programme</dt><dd>FORCE-N, UNCHK × Mastercard Foundation</dd></div>
+          <div><dt>Field</dt><dd>Generative AI, LLM + RAG</dd></div>
+          <div><dt>Status</dt><dd>In production</dd></div>
+          <div><dt>Users</dt><dd>More than 10,000</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="pb-t">
+      <div class="wrap">
+        <div class="g12 sec-head">
+          <p class="sec-label">The need</p>
+          <h2 class="sec-title" id="pb-t">Accurate answers, at scale</h2>
+        </div>
+        <div class="g12">
+          <div class="case-text">
+            <p class="lede">Users of a programme this size need fast, accurate answers. Those answers exist, but they are spread across official documents in very different formats: scanned PDFs, Word files and more.</p>
+            <p>The challenge: answer from those documents, and from them alone, without exposing personal data and without letting the assistant be diverted from its role.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--line" aria-labelledby="ch-t">
+      <div class="wrap">
+        <div class="g12 sec-head">
+          <p class="sec-label">The choice</p>
+          <h2 class="sec-title" id="ch-t">RAG rather than fine-tuning</h2>
+        </div>
+        <div class="g12">
+          <div class="case-text">
+            <p class="lede">Instead of retraining a model, the assistant retrieves the relevant passages from the programme's documents, then writes its answer from those passages.</p>
+            <p>Updating what the assistant knows then simply means updating the documents, with no new training.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--tint" aria-labelledby="pi-t">
+      <div class="wrap">
+        <div class="g12 sec-head">
+          <p class="sec-label">The pipeline</p>
+          <h2 class="sec-title" id="pi-t">From scanned document to answer</h2>
+        </div>
+        <div class="g12">
+          <ol class="case-steps">
+            <li><div><strong>Document ingestion</strong><span>Scanned PDFs, Word files and other formats, with optical character recognition (OCR) when the text cannot be read directly.</span></div></li>
+            <li><div><strong>Chunking and embeddings</strong><span>Documents are split into passages, then converted into vectors with embeddings suited to French.</span></div></li>
+            <li><div><strong>Vector indexing</strong><span>Passages are indexed so they can be found by closeness of meaning to the question asked.</span></div></li>
+            <li><div><strong>Retrieval and reranking</strong><span>For each question, the closest passages are retrieved, then reordered before being passed to the model.</span></div></li>
+            <li><div><strong>Guarded generation</strong><span>The LLM writes the answer from the selected passages, behind safeguards.</span></div></li>
+            <li><div><strong>Serving and monitoring</strong><span>Containerised with Docker, served through a FastAPI API, with drift monitoring over time.</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="gf-t">
+      <div class="wrap">
+        <div class="g12 sec-head">
+          <p class="sec-label">Safeguards</p>
+          <h2 class="sec-title" id="gf-t">Security as a prerequisite</h2>
+        </div>
+        <div class="g12">
+          <div class="case-text">
+            <ul class="case-list">
+              <li><strong>Prompt injection</strong>: protection against attempts to divert the assistant from its role.</li>
+              <li><strong>Personal data</strong>: masking of personal information.</li>
+              <li><strong>Failure cases</strong>: explicit handling of questions the documents do not answer.</li>
+              <li><strong>Hosting</strong>: this kind of assistant can be deployed on the client organisation's own infrastructure.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--line" aria-labelledby="re-t">
+      <div class="wrap">
+        <div class="g12 sec-head">
+          <p class="sec-label">The result</p>
+          <h2 class="sec-title" id="re-t">More than 10,000 users</h2>
+        </div>
+        <div class="g12">
+          <div class="case-text">
+            <p class="lede">The assistant is in production and serves more than 10,000 users of the FORCE-N programme.</p>
+            <p><b>Tools:</b> LLM, RAG, embeddings, reranking, FAISS, ChromaDB, pgvector, OCR, FastAPI, Docker, MLflow, DVC.</p>
+          </div>
+          <p class="case-note">Code, detailed architecture and a demo are available on request, in keeping with the programme's confidentiality.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="case-next" aria-label="Other case studies">
+        <span class="small">Next case study</span>
+        <a href="case-firesync.html">FireSync Sahel <span class="arr" aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+
+    <section class="cta-y" aria-labelledby="cta-t">
+      <div class="wrap g12">
+        <h2 id="cta-t">An AI assistant on your documents?</h2>
+        <div class="cta-act">
+          <p>I scope the need, build the assistant with its safeguards and train your teams to use it.</p>
+          <a class="btn" href="contact.html?objet=consultance">Let's talk <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft">
+    <div class="wrap">
+      <div class="g12 ft-top">
+        <p class="ft-name">Papa Seydou<br>Wane</p>
+        <p class="ft-tag">Python Developer, Data Analyst (BI) and AI Engineer. Consulting, assignments and training, from Mbour or remotely.</p>
+        <div class="ft-col">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="training.html">Training</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <h2>Work together</h2>
+          <ul>
+            <li><a href="contact.html?objet=consultance">Consulting</a></li>
+            <li><a href="contact.html?objet=mission">Assignment or contract</a></li>
+            <li><a href="contact.html?objet=formation">Training</a></li>
+            <li><a href="contact.html?objet=mission&amp;demande=cv">Request my CV</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <h2>Elsewhere</h2>
+          <ul>
+            <li><a href="https://www.linkedin.com/in/papa-seydou-wane-37abaa1a1/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/SeydouWane" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://www.kaggle.com/papaseydouwane" target="_blank" rel="noopener">Kaggle ↗</a></li>
+            <li><a href="https://zindi.africa/users/PapaSeydouWANE" target="_blank" rel="noopener">Zindi ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-bottom">
+        <span>© <span data-year>2026</span> Papa Seydou Wane</span>
+        <a href="mailto:papaseydou.wane@unchk.edu.sn">papaseydou.wane@unchk.edu.sn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

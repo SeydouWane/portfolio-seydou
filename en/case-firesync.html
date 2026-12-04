@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FireSync Sahel, case study — Papa Seydou Wane</title>
+  <meta name="description" content="FireSync Sahel case study: 25 years of harmonised satellite data and a four-week AI forecast of bushfires in Senegal and the Gambia.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://portfolio-seydouwane.onrender.com/en/case-firesync.html">
+  <link rel="alternate" hreflang="fr" href="https://portfolio-seydouwane.onrender.com/cas-firesync.html">
+  <link rel="alternate" hreflang="en" href="https://portfolio-seydouwane.onrender.com/en/case-firesync.html">
+  <link rel="alternate" hreflang="x-default" href="https://portfolio-seydouwane.onrender.com/cas-firesync.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="FireSync Sahel, case study — Papa Seydou Wane">
+  <meta property="og:description" content="Harmonising 25 years of satellite data and forecasting bushfires four weeks ahead.">
+  <meta property="og:url" content="https://portfolio-seydouwane.onrender.com/en/case-firesync.html">
+  <meta property="og:image" content="https://portfolio-seydouwane.onrender.com/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hd">
+    <div class="wrap hd-in">
+      <a class="hd-name" href="index.html">Papa Seydou Wane</a>
+      <nav class="hd-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html#services">Services</a>
+        <a href="projects.html" aria-current="true">Projects</a>
+        <a href="training.html">Training</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <span class="hd-status"><span class="dot" aria-hidden="true"></span>Available</span>
+      <a class="hd-lang" href="../cas-firesync.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+      <button class="hd-menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hd">
+      <div class="wrap">
+        <p class="crumb"><a href="index.html">Home</a> / <a href="projects.html">Projects</a> / Case study</p>
+        <h1 class="page-title">FireSync Sahel</h1>
+        <div class="g12">
+          <p class="lede">Knowing where bushfires will strike, before they arrive. An early warning platform for Senegal and the Gambia, built for the NASA Space Apps Challenge in Dakar.</p>
+          <div class="page-actions"><a class="btn" href="https://firesyncsahel.vercel.app" target="_blank" rel="noopener">View the platform <span class="arr arr--ne" aria-hidden="true">↗</span></a></div>
+        </div>
+        <a class="case-shot" href="https://firesyncsahel.vercel.app" target="_blank" rel="noopener" aria-label="Open FireSync Sahel">
+          <picture>
+            <source type="image/webp" srcset="../assets/img/shot-firesync-800.webp 800w, ../assets/img/shot-firesync-1440.webp 1440w" sizes="(max-width: 1360px) 100vw, 1320px">
+            <img src="../assets/img/shot-firesync-1440.webp" width="1440" height="790" alt="FireSync Sahel home page: “Know where fires will strike, before they arrive”">
+          </picture>
+        </a>
+        <dl class="g12 facts">
+          <div><dt>Context</dt><dd>NASA Space Apps Challenge, Dakar</dd></div>
+          <div><dt>Area covered</dt><dd>Senegal and the Gambia</dd></div>
+          <div><dt>Data</dt><dd>5 NASA and NOAA satellites, since 2000</dd></div>
+          <div><dt>Status</dt><dd>Live, in French and English</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="kpis" aria-label="FireSync in figures">
+      <div class="wrap g12">
+        <p class="kpi"><b>25 years</b><span>of satellite observations made comparable</span></p>
+        <p class="kpi"><b>2.4 M</b><span>fire detections seen from space</span></p>
+        <p class="kpi"><b>21%</b><span>error per area and per week, against 73% without correction</span></p>
+        <p class="kpi"><b>90%</b><span>of actual values fall within the stated range</span></p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="pb-t">
+      <div class="wrap">
+        <div class="g12 sec-head">
+          <p class="sec-label">The problem</p>
+          <h2 class="sec-title" id="pb-t">Adding satellites together is not enough</h2>
+        </div>
+        <div class="g12">
+          <div class="case-text">
+            <p class="lede">The MODIS satellites have observed fires since 2000, the VIIRS satellites since 2012. The newer ones see many more small fires than the older ones.</p>
+            <p>Simply joining the two series would suggest that fires multiplied by 3.3 in 2012. That jump is not real: it is the arrival of a more precise sensor. Under those conditions, there is no way to tell whether a season is abnormal or to compare it with earlier ones.</p>
+            <p>Yet the people who act on the ground, bushfire committees and village chiefs, need simple answers: when the season reaches their area, whether this year is worse than usual, and where to act first.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--tint" aria-labelledby="me-t">
+      <div class="wrap">
+        <div class="g12 sec-head">
+          <p class="sec-label">The method</p>
+          <h2 class="sec-title" id="me-t">Make 25 years of data comparable, then forecast</h2>
+        </div>
+        <div class="g12">
+          <ol class="case-steps">
+            <li><div><strong>Ingestion</strong><span>FIRMS yearly archives (MODIS C6.1, VIIRS S-NPP and NOAA-20) and near-real-time data, filtered by detection type and confidence level.</span></div></li>
+            <li><div><strong>Hexagonal grid</strong><span>Weekly aggregation on an H3 grid: cells of about 5&nbsp;km² for queries and about 250&nbsp;km² for the model.</span></div></li>
+            <li><div><strong>Sensor availability</strong><span>Detection of outages and end-of-mission periods, correction of incomplete weeks.</span></div></li>
+            <li><div><strong>Overpass matching</strong><span>Comparison of satellite overpasses within 60 minutes of each other, over areas observed by both.</span></div></li>
+            <li><div><strong>Harmonisation model</strong><span>Poisson gradient boosting, bootstrap ensemble over years, priors by cell, season and land cover (MCD12Q1).</span></div></li>
+            <li><div><strong>Calibrated uncertainty</strong><span>A 90% range built from the ensemble and negative binomial noise, calibrated so that the true value falls inside it 90% of the time.</span></div></li>
+            <li><div><strong>Forecast and alert</strong><span>Every week: a four-week risk map by department, a ranking of the areas where action is needed, an SMS or WhatsApp message and PDF bulletins.</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="va-t">
+      <div class="wrap">
+        <div class="g12 sec-head">
+          <p class="sec-label">Validation</p>
+          <h2 class="sec-title" id="va-t">Reliability measured honestly</h2>
+        </div>
+        <div class="g12">
+          <div class="case-text">
+            <p class="lede">Each method is tested on entire seasons it never saw during training: leave-years-out cross-validation.</p>
+            <ul class="case-list">
+              <li><strong>21% error</strong> per area and per week, against 73% for simply joining the series.</li>
+              <li><strong>False 2012 jump corrected</strong>: ×1.04 instead of ×3.32, the ideal being ×1.</li>
+              <li><strong>Range holds</strong>: the true value falls within the 90% interval in 90% of cases.</li>
+              <li><strong>Independent test</strong> on MCD64A1 burned areas, a product that does not change sensor in 2012.</li>
+              <li><strong>Orbital drift years</strong> (2021 onwards) excluded from training and kept for an out-of-window test.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--line" aria-labelledby="re-t">
+      <div class="wrap">
+        <div class="g12 sec-head">
+          <p class="sec-label">The result</p>
+          <h2 class="sec-title" id="re-t">Plain answers for the people who act</h2>
+        </div>
+        <div class="g12">
+          <div class="case-text">
+            <p class="lede">FireSync answers four questions, with no technical knowledge required.</p>
+            <ul class="case-list">
+              <li><strong>What is the risk over the next four weeks?</strong> The risk map, the departments where action comes first and an alert message ready to send.</li>
+              <li><strong>When does my area burn, each year?</strong> Start, peak and end of the season over 25 years, for a department, a classified forest or a hand-drawn area.</li>
+              <li><strong>Is this season normal?</strong> The current season compared with the last 25, region by region.</li>
+              <li><strong>How do I get warned?</strong> Printable PDF bulletins and a free professional space to follow one's own areas.</li>
+            </ul>
+            <p>The platform is bilingual, with public, professional and administrator spaces. Alert messages are written to be passed on directly to bushfire committees and village chiefs.</p>
+            <p><a class="lnk" href="https://firesyncsahel.vercel.app" target="_blank" rel="noopener">View the platform <span class="arr arr--ne" aria-hidden="true">↗</span></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="case-next" aria-label="Other case studies">
+        <span class="small">Next case study</span>
+        <a href="case-ai-assistant.html">LLM + RAG conversational assistant <span class="arr" aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+
+    <section class="cta-y" aria-labelledby="cta-t">
+      <div class="wrap g12">
+        <h2 id="cta-t">A similar data or AI project?</h2>
+        <div class="cta-act">
+          <p>Satellite data, time series, forecasting, alerting: describe your need and I will reply within 24 hours.</p>
+          <a class="btn" href="contact.html?objet=consultance">Let's talk <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft">
+    <div class="wrap">
+      <div class="g12 ft-top">
+        <p class="ft-name">Papa Seydou<br>Wane</p>
+        <p class="ft-tag">Python Developer, Data Analyst (BI) and AI Engineer. Consulting, assignments and training, from Mbour or remotely.</p>
+        <div class="ft-col">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="training.html">Training</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <h2>Work together</h2>
+          <ul>
+            <li><a href="contact.html?objet=consultance">Consulting</a></li>
+            <li><a href="contact.html?objet=mission">Assignment or contract</a></li>
+            <li><a href="contact.html?objet=formation">Training</a></li>
+            <li><a href="contact.html?objet=mission&amp;demande=cv">Request my CV</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <h2>Elsewhere</h2>
+          <ul>
+            <li><a href="https://www.linkedin.com/in/papa-seydou-wane-37abaa1a1/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/SeydouWane" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://www.kaggle.com/papaseydouwane" target="_blank" rel="noopener">Kaggle ↗</a></li>
+            <li><a href="https://zindi.africa/users/PapaSeydouWANE" target="_blank" rel="noopener">Zindi ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-bottom">
+        <span>© <span data-year>2026</span> Papa Seydou Wane</span>
+        <a href="mailto:papaseydou.wane@unchk.edu.sn">papaseydou.wane@unchk.edu.sn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

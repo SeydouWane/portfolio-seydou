@@ -1,0 +1,63 @@
+# Vérifie chaque mois que le formulaire de contact (EmailJS) envoie toujours.
+# Un e-mail de test arrive dans la boîte de réception le 1er du mois.
+# Si l'envoi échoue (par exemple, accès Gmail expiré dans EmailJS),
+# le workflow passe en échec et GitHub vous prévient par e-mail.
+name: Vérification du formulaire de contact
+
+on:
+  schedule:
+    - cron: '0 8 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  envoi-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lire la configuration EmailJS du site
+        id: cfg
+        run: |
+          get() { grep -oE "$1: '[^']+'" js/site.js | head -1 | sed -E "s/.*: '([^']+)'/\1/"; }
+          echo "public_key=$(get publicKey)" >> "$GITHUB_OUTPUT"
+          echo "service_id=$(get serviceId)" >> "$GITHUB_OUTPUT"
+          echo "template_id=$(get templateId)" >> "$GITHUB_OUTPUT"
+
+      - name: Envoyer un message de test
+        env:
+          PUBLIC_KEY: ${{ steps.cfg.outputs.public_key }}
+          SERVICE_ID: ${{ steps.cfg.outputs.service_id }}
+          TEMPLATE_ID: ${{ steps.cfg.outputs.template_id }}
+        run: |
+          if [ -z "$PUBLIC_KEY" ] || [ -z "$SERVICE_ID" ] || [ -z "$TEMPLATE_ID" ]; then
+            echo "::error::Configuration EmailJS introuvable dans js/site.js."
+            exit 1
+          fi
+          payload=$(jq -n \
+            --arg s "$SERVICE_ID" --arg t "$TEMPLATE_ID" --arg u "$PUBLIC_KEY" \
+            --arg date "$(date -u +'%d/%m/%Y')" \
+            '{service_id: $s, template_id: $t, user_id: $u, template_params: {
+                from_name: "Vérification automatique",
+                reply_to: "papaseydou.wane@unchk.edu.sn",
+                subject: "[Portfolio] Vérification mensuelle du formulaire",
+                objet: "Test",
+                organisation: "GitHub Actions",
+                delai: "Non précisé",
+                phone: "Non renseigné",
+                page: "https://portfolio-seydouwane.onrender.com/contact.html",
+                message: ("Message de test envoyé automatiquement le " + $date + ".\nSi vous le recevez, le formulaire de contact du portfolio fonctionne. Aucune action à faire.")
+            }}')
+          code=$(curl -sS -o response.txt -w '%{http_code}' \
+            -X POST https://api.emailjs.com/api/v1.0/email/send \
+            -H 'Content-Type: application/json' \
+            -H 'Origin: https://portfolio-seydouwane.onrender.com' \
+            -d "$payload")
+          echo "Réponse EmailJS : HTTP $code — $(cat response.txt)"
+          if [ "$code" != "200" ]; then
+            echo "::error::Le formulaire de contact n'envoie plus (HTTP $code : $(cat response.txt)). Ouvrez EmailJS > Email Services, reconnectez le compte Gmail, puis relancez ce workflow."
+            exit 1
+          fi

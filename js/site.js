@@ -16,6 +16,39 @@
   };
   var CONTACT_EMAIL = 'papaseydou.wane@unchk.edu.sn';
 
+  /* Textes de l'interface selon la langue de la page (<html lang="fr|en">).
+     Les e-mails reçus restent en français ; les demandes venues du site anglais
+     sont signalées dans l'objet par « [Portfolio · EN] ». */
+  var LANG = document.documentElement.lang === 'en' ? 'en' : 'fr';
+  var T = {
+    fr: {
+      menu: 'Menu', close: 'Fermer', copied: 'Copié',
+      project: ' projet', projects: ' projets',
+      sending: 'Envoi en cours…', send: 'Envoyer le message',
+      noService: "Le service d'envoi n'a pas pu être chargé (connexion ou bloqueur de contenu).",
+      tooFast: 'Trop de messages en peu de temps. Patientez quelques secondes puis réessayez.',
+      failed: "Le message n'a pas pu être envoyé. Ce que vous avez écrit est conservé.",
+      subjectTag: '[Portfolio] ',
+      prefill: {
+        cv: "Bonjour,\n\nPourriez-vous m'envoyer votre CV à jour ?\n\nPoste ou mission envisagé : \nOrganisation : \n",
+        formation: "Bonjour,\n\nNous souhaitons organiser une formation.\n\nPublic (nombre, niveau) : \nThèmes : \nFormat (présentiel / en ligne) : \n"
+      }
+    },
+    en: {
+      menu: 'Menu', close: 'Close', copied: 'Copied',
+      project: ' project', projects: ' projects',
+      sending: 'Sending…', send: 'Send message',
+      noService: 'The messaging service could not be loaded (connection or content blocker).',
+      tooFast: 'Too many messages in a short time. Please wait a few seconds and try again.',
+      failed: 'Your message could not be sent. What you wrote has been kept.',
+      subjectTag: '[Portfolio · EN] ',
+      prefill: {
+        cv: "Hello,\n\nCould you send me your up-to-date CV?\n\nRole or assignment: \nOrganisation: \n",
+        formation: "Hello,\n\nWe would like to organise a training course.\n\nAudience (number, level): \nTopics: \nFormat (on site / online): \n"
+      }
+    }
+  }[LANG];
+
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
@@ -28,7 +61,7 @@
     var setOpen = function (open) {
       document.documentElement.classList.toggle('menu-open', open);
       btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open ? 'Fermer' : 'Menu';
+      btn.textContent = open ? T.close : T.menu;
     };
     btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
     $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
@@ -49,7 +82,7 @@
         var text = btn.dataset.copy;
         var label = btn.textContent;
         var done = function () {
-          btn.textContent = 'Copié';
+          btn.textContent = T.copied;
           setTimeout(function () { btn.textContent = label; }, 1600);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -101,7 +134,7 @@
         if (match) shown++;
       });
       buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === key)); });
-      if (status) status.textContent = shown + (shown > 1 ? ' projets' : ' projet');
+      if (status) status.textContent = shown + (shown > 1 ? T.projects : T.project);
       if (updateUrl && window.history.replaceState) {
         var url = new URL(window.location.href);
         if (key === 'all') url.searchParams.delete('cat'); else url.searchParams.set('cat', key);
@@ -167,10 +200,7 @@
     formation: 'Formation',
     autre: 'Autre demande'
   };
-  var PREFILL = {
-    cv: "Bonjour,\n\nPourriez-vous m'envoyer votre CV à jour ?\n\nPoste ou mission envisagé : \nOrganisation : \n",
-    formation: "Bonjour,\n\nNous souhaitons organiser une formation.\n\nPublic (nombre, niveau) : \nThèmes : \nFormat (présentiel / en ligne) : \n"
-  };
+  var PREFILL = T.prefill;
 
   function initContactForms() {
     $$('form[data-contact-form]').forEach(setupForm);
@@ -247,7 +277,7 @@
       submitBtn.disabled = on;
       submitBtn.classList.toggle('is-loading', on);
       var label = $('[data-label]', submitBtn);
-      if (label) label.textContent = on ? 'Envoi en cours…' : 'Envoyer le message';
+      if (label) label.textContent = on ? T.sending : T.send;
     };
 
     form.addEventListener('submit', function (e) {
@@ -271,9 +301,10 @@
         page: window.location.href
       };
       var body = form.elements.message.value.trim();
-      data.subject = '[Portfolio] ' + data.objet + (data.organisation !== 'Non renseignée' ? ' — ' + data.organisation : '');
+      data.subject = T.subjectTag + data.objet + (data.organisation !== 'Non renseignée' ? ' — ' + data.organisation : '');
       data.message =
         'Objet : ' + data.objet + '\n' +
+        'Langue du site : ' + (LANG === 'en' ? 'anglais (répondre en anglais)' : 'français') + '\n' +
         'Organisation : ' + data.organisation + '\n' +
         'Échéance : ' + data.delai + '\n' +
         'Téléphone : ' + data.phone + '\n' +
@@ -291,7 +322,7 @@
       }
 
       if (!window.emailjs || typeof window.emailjs.send !== 'function') {
-        if (errorText) errorText.textContent = "Le service d'envoi n'a pas pu être chargé (connexion ou bloqueur de contenu).";
+        if (errorText) errorText.textContent = T.noService;
         show(error);
         return;
       }
@@ -311,9 +342,7 @@
         if (window.console) console.error('EmailJS a refusé l\'envoi :', err && err.status, err && err.text);
         var tooFast = err && (err.status === 429 || /limit/i.test(String(err.text || '')));
         if (errorText) {
-          errorText.textContent = tooFast
-            ? 'Trop de messages en peu de temps. Patientez quelques secondes puis réessayez.'
-            : "Le message n'a pas pu être envoyé. Ce que vous avez écrit est conservé.";
+          errorText.textContent = tooFast ? T.tooFast : T.failed;
         }
         show(error);
       });
