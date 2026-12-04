@@ -549,6 +549,18 @@ fieldset.f { border: 0; margin: 0; padding: 0; min-width: 0; }
 .two-col li { break-inside: avoid; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); }
 .two-col li span { display: block; font-size: 0.875rem; color: var(--muted); }
 
+/* Certifications : tableau vérifiable, puis accréditations et formations */
+.cv-intro { margin-top: 20px; max-width: 66ch; color: var(--ink-2); }
+.cv-sub { margin-top: 40px; font-size: 1.0625rem; letter-spacing: -0.01em; }
+.cv-sub + .two-col { margin-top: 6px; }
+.certs { width: 100%; margin-top: 24px; border-collapse: collapse; font-size: 0.9375rem; }
+.certs th { padding: 0 16px 10px 0; border-bottom: 1px solid var(--rule); font-size: 0.8125rem; font-weight: 600; color: var(--muted); text-align: left; }
+.certs td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule-soft); vertical-align: top; color: var(--ink-2); }
+.certs td:first-child { width: 42%; font-weight: 600; color: var(--ink); }
+.certs th:last-child, .certs td:last-child { padding-right: 0; }
+.certs .id { font-size: 0.875rem; overflow-wrap: anywhere; }
+.certs .nil { color: var(--muted); }
+
 /* Formations */
 .themes { border-bottom: 1px solid var(--rule); }
 .theme { padding-block: 28px 32px; border-top: 1px solid var(--rule); row-gap: 14px; }
@@ -640,6 +652,13 @@ fieldset.f { border: 0; margin: 0; padding: 0; min-width: 0; }
   .choice:nth-child(3) { border-left: 0; }
   .choice:nth-child(n + 3) { border-top: 1px solid var(--ink); }
   .two-col { columns: 1; }
+  .certs, .certs tbody { display: block; }
+  .certs thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .certs tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--rule-soft); }
+  .certs td, .certs td:first-child { display: block; width: auto; padding: 0; border: 0; }
+  .certs td + td { margin-top: 2px; font-size: 0.875rem; color: var(--muted); }
+  .certs .nil { display: none; }
+  .certs .id::before { content: attr(data-label) " "; }
   .path li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .ft-top > div:nth-of-type(n) { grid-column: span 6; }
   .hero-text, .hero-photo { grid-column: 1 / 13; }

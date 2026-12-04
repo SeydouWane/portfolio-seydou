@@ -69,10 +69,11 @@ const PROFILE = `# Fiche : Papa Seydou Wane
 - LASPAD, Université Gaston Berger, depuis janvier 2024 : développeur Python et Data Analyst (stage de janvier à septembre 2024, puis Data Analyst depuis avril 2025). Administration de bases de données, collecte et gestion des données de recherche ; analyses statistiques, reporting et tableaux de bord Power BI pour les équipes du laboratoire ; chatbot du laboratoire ; plateforme Global Africa (en équipe), plateforme événementielle et plateforme de podcasts. Outils : Python, SQL, Power BI, statistique, Django.
 - Formateur et coach Data Analyst, depuis 2023, pour GrowAcademy, l'UNCHK, l'ISM et FORCE-N. Chez GrowAcademy, de janvier 2023 à novembre 2024, dans un programme de formation destiné aux jeunes femmes. Excel et Power BI orientés métier, initiation à Python pour la donnée à partir de cas réels, statistique et reporting décisionnel, accompagnement des apprenants vers les certifications.
 - Lycée Demba Diop, Mbour, 2023-2024 : assistant informatique, gestion de la salle informatique et coordination des ressources numériques ; formation des enseignants à la saisie de documents scientifiques ; orientation des élèves vers les concours.
+- ANSD (Agence nationale de la statistique et de la démographie), région de Thiès, du 15 mai au 14 juin 2023 : contrôleur au 5e Recensement général de la population et de l'habitat (RGPH-5), contrôle de la collecte des données sur le terrain dans une opération statistique nationale.
 
 ## Diplômes et formation
 - Doctorat en cours (2026-2029), Université Assane Seck de Ziguinchor : diagnostic automatisé des maladies hématologiques par IA multimodale (analyse conjointe d'images microscopiques de cellules sanguines et de données cliniques).
-- Master Big Data Analytics, UNCHK (ex-UVS), 2021-2023 : Machine Learning, deep learning, NoSQL, R, Python, QGIS, Scala, Spark, Hadoop. Mémoires : IA pour générer des plans de gestion des cultures ; conception d'un crawler et scraper intelligent.
+- Master Big Data Analytics, UNCHK (ex-UVS), 2021-2023, mention Très Bien : Machine Learning, deep learning, NoSQL, R, Python, QGIS, Scala, Spark, Hadoop. Mémoires : IA pour générer des plans de gestion des cultures ; conception d'un crawler et scraper intelligent.
 - Spark Academy, janvier à septembre 2025 : imagerie médicale, tumeurs cérébrales sur IRM (annotation de données médicales, traitement d'IRM, entraînement de modèles). À l'origine de la publication SenTumorNet.
 - Licence Mathématiques appliquées et informatique, UNCHK (ex-UVS), 2018-2021 : POO et Python, Java, PHP. Projet de fin d'études : plateforme de gestion de clinique.
 - Baccalauréat scientifique (S2), 2018, Lycée Demba Diop de Mbour.
@@ -114,8 +115,23 @@ const PROFILE = `# Fiche : Papa Seydou Wane
 - Zindi : 3e du classement Sénégal (janvier 2025).
 - Deep Learning Indaba (septembre 2024) : 17e au hackathon LLM en individuel, 23e au challenge NLP en équipe.
 
-## Certifications
-X-Road Central Server Administrator et X-Road Fundamentals (NIIS) ; OCI 2024 Generative AI Professional et OCI 2023 AI Foundations Associate (Oracle) ; Fundamentals of Deep Learning (NVIDIA) ; AWS Academy Educator et AWS Educate Cloud Computing 101 (Amazon Web Services) ; Computer Vision (Kaggle) ; Artificial Intelligence Fundamentals (IBM SkillsBuild) ; Introduction to Data Science (Cisco Networking Academy) ; Generative AI Overview for Project Managers et The Basics of Scrum (PMI).
+## Certifications (obtenues après examen)
+- Oracle Cloud Infrastructure 2024 Generative AI Certified Professional (Oracle, juillet 2024, examen 1Z0-1127-24, identifiant 100716688OCI2024GAIOCP) : la principale, pour l'IA générative.
+- Oracle Cloud Infrastructure 2023 AI Certified Foundations Associate (Oracle, 2023).
+- X-Road Central Server Administrator (NIIS, 2026).
+- Dataiku Core Designer (Dataiku, octobre 2025, identifiant zzja5asqf955).
+- Ethical Hacker (Cisco, août 2024) ; Python Essentials 1 et Introduction to Data Science (Cisco Networking Academy, août 2024) ; CCNA Switching and Routing, 91 % (Cisco Networking Academy, mars 2021).
+- Oracle Database Foundations, Oracle Database Design, Oracle Database Programming with SQL (Oracle Academy).
+- Les attestations sont consultables depuis la page Parcours.
+
+## Accréditations et badges (ce ne sont pas des certifications à examen)
+- AWS Academy Educator (accréditation d'instructeur AWS Academy) et six badges AWS Educate (Introduction to Cloud 101 ; Getting Started with Compute, Storage, Databases, Networking, Security). Il n'a pas de certification du programme AWS Certification : ne jamais dire « certifié AWS » ; dire « AWS Academy Educator ».
+- Badges Huawei : HCIA-AI V3.0, HCIA-Big Data V3.0 et V3.5, HCIE-Storage V2.5.
+- PMI : Generative AI Overview for Project Managers, The Basics of Scrum. IBM SkillsBuild : AI Fundamentals, Artificial Intelligence Fundamentals. Attestation ANSSI (France).
+
+## Formations suivies
+- Spécialisées (IA, data, santé) : Applied AI Lab: Deep Learning for Computer Vision (WorldQuant University, août 2025) ; AI, medical imaging and deep learning fundamentals (SPARK Academy, novembre 2025) ; Data Analytics for Climate and Health (Ashoka University, juillet 2025) ; Fundamentals of Deep Learning (NVIDIA) ; Spatial Data Science: The New Frontier in Analytics (2024) ; Gemini API (Google) ; Kaggle (Computer Vision, Feature Engineering, Intermediate Machine Learning, Intro to Machine Learning, Pandas) ; Data Science & Analytics (HP) ; Google Analytics pour les débutants (Google Atelier Numérique) ; Data Structures and OOP with C++ ; Architecting Solutions on AWS ; formation AWS Essentials FAE-01 (LeCloudFacile, septembre 2023, ce n'est pas une certification AWS) ; X-Road Fundamentals (NIIS) ; participation au Global Health Innovation Challenge (IRESSEF, mars 2026).
+- Socle technique : 20 parcours OpenClassrooms (Python, SQL, NoSQL, API REST, Git, Docker, AWS, Linux, Java, analyse de données) et 45 ateliers pratiques cloud et DevOps (Coursera Project Network : AWS, Azure, Google Cloud, Terraform, Kubernetes).
 
 ## Ce que la fiche ne contient pas
 Tarifs, date de disponibilité précise, prétentions salariales, âge, situation familiale, religion, opinions, adresse précise. Pour tout cela, renvoyer vers la page Contact.`;
