@@ -1,0 +1,5 @@
+# Liens et secrets locaux : ne jamais publier
+.vercel/
+.env
+.env.*
+node_modules/

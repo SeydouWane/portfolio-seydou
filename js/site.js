@@ -1,7 +1,7 @@
 /* ==========================================================================
    Papa Seydou Wane — portfolio · scripts partagés
    Menu mobile · filtres des projets · mise en avant du profil (Parcours)
-   · formulaire de contact (EmailJS) · copie de l'e-mail
+   · formulaire de contact (EmailJS) · copie de l'e-mail · assistant IA (accueil)
    ========================================================================== */
 (function () {
   'use strict';
@@ -16,6 +16,10 @@
   };
   var CONTACT_EMAIL = 'papaseydou.wane@unchk.edu.sn';
 
+  /* Assistant IA de l'accueil : fonction serveur hébergée sur Vercel (dossier assistant/).
+     La clé Gemini reste sur Vercel ; le site n'envoie que la conversation en cours. */
+  var ASSISTANT_URL = 'https://seydou-assistant.vercel.app/api/ask';
+
   /* Textes de l'interface selon la langue de la page (<html lang="fr|en">).
      Les e-mails reçus restent en français ; les demandes venues du site anglais
      sont signalées dans l'objet par « [Portfolio · EN] ». */
@@ -29,6 +33,10 @@
       tooFast: 'Trop de messages en peu de temps. Patientez quelques secondes puis réessayez.',
       failed: "Le message n'a pas pu être envoyé. Ce que vous avez écrit est conservé.",
       subjectTag: '[Portfolio] ',
+      askWait: 'Réflexion en cours…',
+      askDown: "L'assistant ne peut pas répondre pour le moment. Choisissez une question ci-dessus ou ",
+      askRate: 'Beaucoup de questions en peu de temps. Réessayez dans quelques minutes ou ',
+      askContact: 'écrivez-moi',
       prefill: {
         cv: "Bonjour,\n\nPourriez-vous m'envoyer votre CV à jour ?\n\nPoste ou mission envisagé : \nOrganisation : \n",
         formation: "Bonjour,\n\nNous souhaitons organiser une formation.\n\nPublic (nombre, niveau) : \nThèmes : \nFormat (présentiel / en ligne) : \n"
@@ -42,6 +50,10 @@
       tooFast: 'Too many messages in a short time. Please wait a few seconds and try again.',
       failed: 'Your message could not be sent. What you wrote has been kept.',
       subjectTag: '[Portfolio · EN] ',
+      askWait: 'Thinking…',
+      askDown: "The assistant can't answer right now. Pick a question above or ",
+      askRate: 'Many questions in a short time. Try again in a few minutes or ',
+      askContact: 'write to me',
       prefill: {
         cv: "Hello,\n\nCould you send me your up-to-date CV?\n\nRole or assignment: \nOrganisation: \n",
         formation: "Hello,\n\nWe would like to organise a training course.\n\nAudience (number, level): \nTopics: \nFormat (on site / online): \n"
@@ -349,6 +361,128 @@
     });
   }
 
+  /* ---------- Assistant IA (accueil) ----------
+     Questions suggérées : réponses écrites à l'avance dans la page (aucun appel réseau).
+     Questions libres : envoyées à ASSISTANT_URL avec les derniers échanges ;
+     en cas d'échec, message de repli et lien vers le formulaire. Rien n'est conservé
+     après la fermeture de la page. */
+  function initAssistant() {
+    var box = $('[data-ask]');
+    if (!box) return;
+    var log = $('[data-ask-log]', box);
+    var form = $('[data-ask-form]', box);
+    var input = form && $('input', form);
+    var btn = form && $('button[type="submit"]', form);
+    if (!log || !input || !btn) return;
+    var history = [];
+    var busy = false;
+
+    // Texte brut → paragraphes et listes à tirets (aucun HTML venant du modèle n'est interprété).
+    var render = function (el, text) {
+      el.textContent = '';
+      var list = null, para = null;
+      String(text).replace(/\*\*/g, '').split('\n').forEach(function (raw) {
+        var line = raw.trim();
+        var item = line.match(/^[-•*]\s+(.*)$/);
+        if (!line) { list = null; para = null; return; }
+        if (item) {
+          para = null;
+          if (!list) { list = document.createElement('ul'); el.appendChild(list); }
+          var li = document.createElement('li');
+          li.textContent = item[1];
+          list.appendChild(li);
+        } else {
+          list = null;
+          if (!para) { para = document.createElement('p'); el.appendChild(para); }
+          else para.appendChild(document.createTextNode(' '));
+          para.appendChild(document.createTextNode(line));
+        }
+      });
+    };
+
+    var addItem = function (question) {
+      var li = document.createElement('li');
+      li.className = 'ask-item';
+      var q = document.createElement('p');
+      q.className = 'ask-q';
+      q.textContent = question;
+      var a = document.createElement('div');
+      a.className = 'ask-a';
+      li.appendChild(q);
+      li.appendChild(a);
+      log.appendChild(li);
+      return a;
+    };
+
+    var fail = function (a, message) {
+      a.textContent = '';
+      var p = document.createElement('p');
+      p.appendChild(document.createTextNode(message));
+      var link = document.createElement('a');
+      link.href = '#contact';
+      link.textContent = T.askContact;
+      p.appendChild(link);
+      p.appendChild(document.createTextNode('.'));
+      a.appendChild(p);
+    };
+
+    var setBusy = function (on) {
+      busy = on;
+      btn.disabled = on;
+      btn.classList.toggle('is-loading', on);
+    };
+
+    $$('[data-answer]', box).forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        if (busy) return;
+        var question = chip.textContent.trim();
+        var answer = chip.getAttribute('data-answer');
+        render(addItem(question), answer);
+        history.push({ role: 'user', text: question }, { role: 'assistant', text: answer });
+        log.lastChild.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var question = input.value.trim().slice(0, 500);
+      if (!question || busy) return;
+      var a = addItem(question);
+      a.classList.add('is-loading');
+      a.textContent = T.askWait;
+      log.lastChild.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+      input.value = '';
+      setBusy(true);
+      history.push({ role: 'user', text: question });
+
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 35000);
+      fetch(ASSISTANT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history.slice(-8) }),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (data) { return { status: r.status, data: data }; });
+      }).then(function (res) {
+        if (res.status === 200 && res.data && res.data.answer) {
+          render(a, res.data.answer);
+          history.push({ role: 'assistant', text: res.data.answer });
+        } else {
+          history.pop();
+          fail(a, res.status === 429 ? T.askRate : T.askDown);
+        }
+      }).catch(function () {
+        history.pop();
+        fail(a, T.askDown);
+      }).then(function () {
+        clearTimeout(timer);
+        a.classList.remove('is-loading');
+        setBusy(false);
+      });
+    });
+  }
+
   initMenu();
   initYear();
   initCopy();
@@ -356,4 +490,5 @@
   initFilters();
   initFocus();
   initContactForms();
+  initAssistant();
 })();

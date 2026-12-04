@@ -1,0 +1,7 @@
+{
+  "name": "portfolio-assistant",
+  "private": true,
+  "description": "Fonction serveur de l'assistant du portfolio (Vercel). Aucune dépendance.",
+  "type": "commonjs",
+  "engines": { "node": ">=20" }
+}

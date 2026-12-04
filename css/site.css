@@ -350,6 +350,27 @@ details.ix[hidden], .feature[hidden] { display: none; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { padding: 0 0 24px; max-width: 64ch; color: var(--ink-2); }
 
+/* ---------- Assistant IA (accueil) ---------- */
+.ask { grid-column: 4 / 13; max-width: 880px; }
+.ask-intro { max-width: 62ch; color: var(--ink-2); }
+.ask-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.ask-chip { padding: 9px 14px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: inherit; font-size: 0.9375rem; font-weight: 600; text-align: left; cursor: pointer; }
+.ask-chip:hover { background: var(--accent); }
+.ask-log { margin-top: 32px; }
+.ask-log:empty { display: none; }
+.ask-item { padding: 22px 0; border-top: 1px solid var(--rule); }
+.ask-q { font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.01em; }
+.ask-a { margin-top: 10px; max-width: 68ch; color: var(--ink-2); }
+.ask-a > * + * { margin-top: 10px; }
+.ask-a li { position: relative; padding-left: 1.6rem; }
+.ask-a li + li { margin-top: 6px; }
+.ask-a li::before { content: "—"; position: absolute; left: 0; color: var(--muted); }
+.ask-a.is-loading { color: var(--muted); }
+.ask-a a { font-weight: 600; }
+.ask-form { display: flex; align-items: flex-end; gap: 16px; margin-top: 28px; }
+.ask-form .f-in { flex: 1; min-width: 0; }
+.ask-note { margin-top: 14px; max-width: 70ch; font-size: 0.8125rem; color: var(--muted); }
+
 /* ---------- Contact ---------- */
 .contact-top { margin-bottom: clamp(40px, 5vw, 64px); }
 .contact-title { font-size: clamp(2.6rem, 7.4vw, 6.4rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.95; }
@@ -591,7 +612,7 @@ fieldset.f { border: 0; margin: 0; padding: 0; min-width: 0; }
   .page-hd-main { padding-bottom: 32px; }
   .page-hd-photo { min-height: 0; aspect-ratio: 3 / 2; }
   .page-hd-photo img { object-position: var(--pos-m, 50% 4%); }
-  .faq { grid-column: 1 / 13; }
+  .faq, .ask { grid-column: 1 / 13; }
   .contact-info, .form-wrap { grid-column: 1 / 13; }
   .page-hd .lede, .page-hd .page-actions { grid-column: 1 / 13; justify-content: flex-start; }
   .xp-when, .xp-what { grid-column: 1 / 13; }
@@ -617,6 +638,7 @@ fieldset.f { border: 0; margin: 0; padding: 0; min-width: 0; }
   .hero-text, .hero-photo { grid-column: 1 / 13; }
   .mast { font-size: clamp(3rem, 17vw, 5.5rem); }
   .hero-cta .btn { width: 100%; }
+  .ask-form { flex-direction: column; align-items: stretch; }
   .clients ul { gap: 6px 18px; }
   .clients li + li::before { display: none; }
   .award-photo { grid-template-columns: minmax(0, 1fr) 90px; }

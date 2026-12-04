@@ -361,7 +361,34 @@
     </section>
 
     <!-- FAQ -->
-    <section class="sec" id="faq" aria-label="Questions fréquentes">
+    <section class="sec" id="assistant" aria-labelledby="ask-t">
+      <div class="wrap">
+        <div class="g12 sec-head">
+          <p class="sec-label">Assistant <span>IA</span></p>
+          <h2 class="sec-title" id="ask-t">Une question sur mon parcours&nbsp;?</h2>
+        </div>
+        <div class="g12">
+          <div class="ask" data-ask>
+            <p class="ask-intro">Un assistant IA répond à partir de mon parcours, de mes projets et de mes formations, en français ou en anglais. Pour une demande précise, écrivez-moi.</p>
+            <div class="ask-chips" role="group" aria-label="Questions suggérées">
+              <button class="ask-chip" type="button" data-answer="Papa Seydou Wane est développeur Python, Data Analyst (BI) et ingénieur IA, basé à Mbour, au Sénégal. Il aide les organisations à fiabiliser leurs données, à piloter par les indicateurs et à mettre l'IA générative en production, puis il forme leurs équipes pour qu'elles prennent le relais. Il travaille notamment pour FORCE-N (UNCHK × Fondation Mastercard) depuis 2024.">Que fait-il, en bref&nbsp;?</button>
+              <button class="ask-chip" type="button" data-answer="Oui. Chez FORCE-N, il a mis en production un assistant LLM + RAG qui répond à plus de 10 000 utilisateurs à partir des documents officiels du programme, avec des garde-fous contre l'injection de prompt et pour la protection des données personnelles. Il a aussi développé le module IA qui évalue les candidatures de la plateforme d'incubation FODE, par laquelle plus de 800 porteurs de projets ont été financés.">A-t-il déjà mis de l'IA en production&nbsp;?</button>
+              <button class="ask-chip" type="button" data-answer="Six thèmes à combiner : Excel avancé et Power BI, Python pour l'analyse de données, SQL et modélisation, statistique et reporting décisionnel, Machine Learning appliqué, IA générative et RAG. Sur site au Sénégal ou en ligne, à partir des cas réels de l'équipe. Il a déjà formé pour GrowAcademy, l'UNCHK, l'ISM et FORCE-N.">Quelles formations propose-t-il&nbsp;?</button>
+              <button class="ask-chip" type="button" data-answer="Trois formats : consultance (au forfait ou en régie), mission ou contrat (CDD, CDI, freelance) et formation. Décrivez votre besoin dans le formulaire de contact : il répond sous 24 heures, propose un appel de 30 minutes pour cadrer le besoin, puis envoie une proposition écrite avec périmètre, planning et budget.">Comment travailler avec lui&nbsp;?</button>
+            </div>
+            <ol class="ask-log" data-ask-log aria-live="polite"></ol>
+            <form class="ask-form" data-ask-form>
+              <label class="sr-only" for="ask-q">Votre question</label>
+              <input class="f-in" id="ask-q" name="q" type="text" maxlength="500" autocomplete="off" placeholder="Par exemple : a-t-il déjà formé des équipes à Power BI ?">
+              <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span><span>Demander</span><span class="arr" aria-hidden="true">→</span></button>
+            </form>
+            <p class="ask-note">Réponses générées par IA (Google Gemini) à partir de mon parcours : elles peuvent contenir des erreurs. Les questions sont transmises à Google, n'y indiquez pas d'informations personnelles.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--line" id="faq" aria-label="Questions fréquentes">
       <div class="wrap g12">
         <p class="sec-label">Questions</p>
         <div class="faq">
