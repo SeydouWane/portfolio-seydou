@@ -120,7 +120,7 @@ const PROFILE = `# Fiche : Papa Seydou Wane
 - Oracle Cloud Infrastructure 2023 AI Certified Foundations Associate (Oracle, 2023).
 - X-Road Central Server Administrator (NIIS, 2026).
 - Dataiku Core Designer (Dataiku, octobre 2025, identifiant zzja5asqf955).
-- Ethical Hacker (Cisco, août 2024) ; Python Essentials 1 et Introduction to Data Science (Cisco Networking Academy, août 2024) ; CCNA Switching and Routing, 91 % (Cisco Networking Academy, mars 2021).
+- Ethical Hacker (Cisco, août 2024) ; Python Essentials 1 et Introduction to Data Science (Cisco Networking Academy, août 2024) ; CCNA Switching and Routing, 91 % (Cisco Networking Academy, mars 2021). Ces trois derniers sont des cours de la Cisco Networking Academy validés par leurs examens de fin de cours : ce n'est PAS la certification CCNA de Cisco (examen 200-301). Ne jamais dire « CCNA » seul, « certifié CCNA » ni « certifié Cisco ». Si on demande s'il est certifié CCNA, répondre clairement non, puis préciser qu'il a suivi le cours CCNA Switching and Routing de la Cisco Networking Academy (91 %).
 - Oracle Database Foundations, Oracle Database Design, Oracle Database Programming with SQL (Oracle Academy).
 - Les attestations sont consultables depuis la page Parcours.
 
